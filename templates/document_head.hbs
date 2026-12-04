@@ -1,4 +1,38 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<script type="text/javascript">
+  // Monora: page-wide theme settings, applied before the page renders (see styles/_settings.scss).
+  (function () {
+    var root = document.documentElement;
+    var darkMode = {{json settings.dark_mode}};
+    root.setAttribute("data-preset", {{json settings.color_preset}});
+    root.setAttribute("data-dark-mode", darkMode);
+    root.setAttribute("data-buttons", {{json settings.button_shape}});
+    root.setAttribute("data-spacing", {{json settings.spacing}});
+    root.setAttribute("data-hero", {{json settings.hero_alignment}});
+    root.setAttribute("data-motion", {{#if settings.animations}}"on"{{else}}"off"{{/if}});
+    root.setAttribute("data-links", {{#if settings.underline_links}}"underline"{{else}}"plain"{{/if}});
+    {{#if settings.sticky_header}}root.setAttribute("data-sticky-header", "");{{/if}}
+    // A visitor's light or dark choice, only when the header switch is on
+    if (darkMode === "switch") {
+      try {
+        var mode = window.localStorage.getItem("monora-color-mode");
+        if (mode === "light" || mode === "dark") root.setAttribute("data-mode", mode);
+      } catch (e) {}
+    }
+  })();
+</script>
+{{#if settings.custom_css}}
+<!-- Custom CSS from the theme settings. The template decodes Zendesk's HTML escaping; it can't leave the style element. -->
+<template id="monora-custom-css">{{settings.custom_css}}</template>
+<script type="text/javascript">
+  (function () {
+    var source = document.getElementById("monora-custom-css");
+    var style = document.createElement("style");
+    style.textContent = source.content.textContent;
+    document.head.appendChild(style);
+  })();
+</script>
+{{/if}}
 <!-- Make the translated search clear button label available for use in JS -->
 <!-- See buildClearSearchButton() in script.js -->
 <script type="text/javascript">window.searchClearButtonLabelLocalized = "{{t 'search_clear'}}";</script>

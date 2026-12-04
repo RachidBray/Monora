@@ -28,6 +28,7 @@ yarn build
 | `yarn build` | Production build of `script.js`, `style.css` and `assets/*-bundle.js` |
 | `yarn test` | Unit tests |
 | `yarn eslint src` | Lints the JavaScript and TypeScript sources |
+| `yarn lint:manifest` | Checks the theme settings against Zendesk's limits and the translations |
 | `yarn package` | Zips the files Zendesk needs into `theme.zip`, for importing in Admin Center |
 | `yarn package:source` | Zips the source code of the last commit into `theme-source.zip`, without git history or internal files |
 
@@ -62,6 +63,20 @@ The preview shows your local files on a real help center, only in your browser. 
 | `assets/` | Fonts, images and the generated module bundles |
 | `settings/` | Default files for `file` settings (logo, favicon, images) |
 | `translations/` | Settings labels in each language |
+
+## Theme settings
+
+Everything a buyer can change lives in the settings panel, defined in `manifest.json` (103 settings in 18 groups; Zendesk allows 200).
+
+- **Look** (colors, presets, dark mode, fonts, sizes, corners, spacing, motion) becomes CSS custom properties in `styles/_settings.scss`. Styles use the `--mn-*` tokens, never the settings directly. Settings that are lists reach CSS as data attributes on `<html>`, set early in `templates/document_head.hbs`.
+- **Content and toggles** (links, texts, show/hide options) are read in the templates with `{{settings.name}}`.
+- **Custom CSS** is added after the theme styles by `templates/document_head.hbs`.
+
+To add a setting:
+
+1. Add it to `manifest.json`, with `<identifier>_label` and `<identifier>_description` keys.
+2. Add those keys to every `translations/*.json` (English in the other languages until translated).
+3. Run `yarn lint:manifest`. It checks Zendesk's limits and the translations, and fails on anything that would break the import.
 
 ## Fonts
 

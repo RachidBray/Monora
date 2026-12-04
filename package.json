@@ -9,6 +9,7 @@
     "package:source": "git archive --format=zip -o theme-source.zip HEAD",
     "prebuild": "rm -f assets/*-bundle.js",
     "eslint": "eslint src",
+    "lint:manifest": "node bin/check-manifest.mjs",
     "prepare": "husky install",
     "test": "TZ=UTC jest",
     "test-a11y": "node bin/lighthouse/index.js",

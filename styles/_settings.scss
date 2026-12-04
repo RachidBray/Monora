@@ -1,0 +1,193 @@
+// Monora design tokens, built from the theme settings.
+//
+// Every Monora style reads these CSS custom properties (--mn-*), never the
+// settings directly. Zendesk replaces each $setting below with its value when
+// it serves style.css. Sass leaves custom property values untouched, so the
+// $setting names survive the build.
+//
+// Lists (preset, dark mode, button shape, spacing, motion, links) arrive as
+// data attributes on <html>, set in templates/document_head.hbs before the
+// page renders.
+
+:root {
+  // Light colors: the "Your colors" settings
+  --mn-light-bg: $background_color;
+  --mn-light-surface: $surface_color;
+  --mn-light-border: $border_color;
+  --mn-light-text: $text_color;
+  --mn-light-accent: $brand_color;
+  --mn-light-on-accent: $brand_text_color;
+  --mn-light-link: $link_color;
+  --mn-light-link-hover: $hover_link_color;
+  --mn-light-link-visited: $visited_link_color;
+
+  // Dark colors
+  --mn-dark-bg: $dark_background_color;
+  --mn-dark-surface: $dark_surface_color;
+  --mn-dark-text: $dark_text_color;
+  --mn-dark-accent: $dark_brand_color;
+  --mn-dark-on-accent: $dark_background_color;
+  --mn-dark-border: color-mix(in srgb, var(--mn-dark-text) 16%, var(--mn-dark-bg));
+  --mn-dark-link: var(--mn-dark-text);
+  --mn-dark-link-hover: color-mix(in srgb, var(--mn-dark-text) 75%, var(--mn-dark-bg));
+  --mn-dark-link-visited: var(--mn-dark-text);
+
+  // Type
+  --mn-font-heading: $heading_font;
+  --mn-font-text: $text_font;
+  --mn-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mn-heading-weight: $heading_weight;
+  // rem keeps the visitor's browser font size preference
+  --mn-font-size-n: $base_font_size;
+  --mn-font-size: calc(var(--mn-font-size-n) / 16 * 1rem);
+
+  // Shape and layout (range settings arrive as plain numbers)
+  --mn-radius-n: $corner_radius;
+  --mn-radius: calc(var(--mn-radius-n) * 1px);
+  --mn-radius-field: calc(var(--mn-radius-n) * 0.8px);
+  --mn-radius-btn: calc(var(--mn-radius-n) * 0.8px);
+  --mn-container-n: $content_width;
+  --mn-container: calc(var(--mn-container-n) * 1px);
+  --mn-logo-height-n: $logo_height;
+  --mn-logo-height: calc(var(--mn-logo-height-n) * 1px);
+  --mn-section-space: clamp(3.5rem, 7vw, 6rem);
+
+  // Motion
+  --mn-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --mn-dur-fast: 150ms;
+  --mn-dur: 250ms;
+  --mn-dur-slow: 600ms;
+}
+
+// Color presets replace "Your colors" (light and dark)
+:root[data-preset="paper"] {
+  --mn-light-bg: #fbfaf7;
+  --mn-light-surface: #f2eee6;
+  --mn-light-border: #e4ded3;
+  --mn-light-text: #1f1b16;
+  --mn-light-accent: #1f1b16;
+  --mn-light-on-accent: #fbfaf7;
+  --mn-light-link: #1f1b16;
+  --mn-light-link-hover: #5a5047;
+  --mn-light-link-visited: #1f1b16;
+  --mn-dark-bg: #171411;
+  --mn-dark-surface: #221e1a;
+  --mn-dark-text: #f3efe8;
+  --mn-dark-accent: #f3efe8;
+  --mn-dark-on-accent: #171411;
+}
+
+:root[data-preset="slate"] {
+  --mn-light-bg: #ffffff;
+  --mn-light-surface: #f1f4f8;
+  --mn-light-border: #dde3ea;
+  --mn-light-text: #0f172a;
+  --mn-light-accent: #1e293b;
+  --mn-light-on-accent: #ffffff;
+  --mn-light-link: #0f172a;
+  --mn-light-link-hover: #475569;
+  --mn-light-link-visited: #0f172a;
+  --mn-dark-bg: #0b1120;
+  --mn-dark-surface: #121a2c;
+  --mn-dark-text: #e2e8f0;
+  --mn-dark-accent: #e2e8f0;
+  --mn-dark-on-accent: #0b1120;
+}
+
+:root[data-preset="graphite"] {
+  --mn-light-bg: #f4f4f5;
+  --mn-light-surface: #e8e8ea;
+  --mn-light-border: #d6d6d9;
+  --mn-light-text: #18181b;
+  --mn-light-accent: #18181b;
+  --mn-light-on-accent: #ffffff;
+  --mn-light-link: #18181b;
+  --mn-light-link-hover: #52525b;
+  --mn-light-link-visited: #18181b;
+  --mn-dark-bg: #121214;
+  --mn-dark-surface: #1c1c1f;
+  --mn-dark-text: #ededef;
+  --mn-dark-accent: #ededef;
+  --mn-dark-on-accent: #121214;
+}
+
+// Active colors: light by default
+@mixin mn-colors($scheme) {
+  color-scheme: $scheme;
+  --mn-bg: var(--mn-#{$scheme}-bg);
+  --mn-surface: var(--mn-#{$scheme}-surface);
+  --mn-border: var(--mn-#{$scheme}-border);
+  --mn-text: var(--mn-#{$scheme}-text);
+  --mn-accent: var(--mn-#{$scheme}-accent);
+  --mn-on-accent: var(--mn-#{$scheme}-on-accent);
+  --mn-link: var(--mn-#{$scheme}-link);
+  --mn-link-hover: var(--mn-#{$scheme}-link-hover);
+  --mn-link-visited: var(--mn-#{$scheme}-link-visited);
+}
+
+:root {
+  @include mn-colors(light);
+
+  // Derived colors (contrast checked for the presets and the defaults)
+  --mn-text-muted: color-mix(in srgb, var(--mn-text) 64%, var(--mn-bg));
+  --mn-surface-hover: color-mix(in srgb, var(--mn-text) 6%, var(--mn-surface));
+  --mn-border-strong: color-mix(in srgb, var(--mn-text) 22%, var(--mn-bg));
+  --mn-accent-hover: color-mix(in srgb, var(--mn-accent) 82%, var(--mn-bg));
+  --mn-focus: var(--mn-text);
+  --mn-danger: #b42318;
+}
+
+// Dark mode: "always", the visitor's choice, or their system setting
+:root[data-dark-mode="always"],
+:root:not([data-dark-mode="off"])[data-mode="dark"] {
+  @include mn-colors(dark);
+  --mn-text-muted: color-mix(in srgb, var(--mn-text) 68%, var(--mn-bg));
+  --mn-danger: #ff8a7a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:is([data-dark-mode="system"], [data-dark-mode="switch"]):not([data-mode="light"]) {
+    @include mn-colors(dark);
+    --mn-text-muted: color-mix(in srgb, var(--mn-text) 68%, var(--mn-bg));
+    --mn-danger: #ff8a7a;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --mn-text-muted: color-mix(in srgb, var(--mn-text) 85%, var(--mn-bg));
+    --mn-border: color-mix(in srgb, var(--mn-text) 45%, var(--mn-bg));
+  }
+}
+
+// Button shape and spacing
+:root[data-buttons="square"] {
+  --mn-radius-btn: 0px;
+}
+
+:root[data-buttons="pill"] {
+  --mn-radius-btn: 999px;
+}
+
+:root[data-spacing="compact"] {
+  --mn-section-space: clamp(2.5rem, 5vw, 4rem);
+}
+
+:root[data-spacing="airy"] {
+  --mn-section-space: clamp(4.5rem, 9vw, 8rem);
+}
+
+// No motion when the setting is off or the visitor prefers less motion
+:root[data-motion="off"] {
+  --mn-dur-fast: 0ms;
+  --mn-dur: 0ms;
+  --mn-dur-slow: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mn-dur-fast: 0ms;
+    --mn-dur: 0ms;
+    --mn-dur-slow: 0ms;
+  }
+}

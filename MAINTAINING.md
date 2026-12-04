@@ -34,7 +34,7 @@ git grep -i copenhagen -- ':!NOTICE' ':!MAINTAINING.md' ':!AGENTS.md'   # should
 
 ## Translations
 
-- Settings labels and descriptions: edit `translations/*.json` directly. Every locale needs the key, or the English text shows.
+- Settings labels and descriptions: edit `translations/*.json` directly. Every language file must have every key (`yarn lint:manifest` fails otherwise). New labels start in English; `yarn lint:manifest --verbose` lists the languages still waiting for translation.
 - React module strings: `yarn i18n:extract` updates the module's `translations/en-us.yml`. `yarn i18n:update-translations` downloads Zendesk's translations for its modules.
 
 ## Packages
