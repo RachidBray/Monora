@@ -1,0 +1,161 @@
+// Monora: request form page. The form itself is a React module styled by
+// the Garden theme in src/modules/shared/garden-theme (fonts, radius and
+// colors come from the design tokens there).
+
+.mn-request {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: var(--mn-section-space);
+}
+
+.mn-request__form {
+  min-width: 0;
+  max-width: 44rem;
+}
+
+@media (min-width: 64rem) {
+  .mn-request--aside {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    align-items: start;
+    column-gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .mn-request__aside {
+    position: sticky;
+    top: calc(4rem + 1.5rem);
+  }
+}
+
+.mn-request__aside {
+  display: grid;
+  gap: 1rem;
+}
+
+.mn-aside-block {
+  padding: 1.5rem;
+  border-radius: var(--mn-radius);
+  background-color: var(--mn-surface);
+}
+
+.mn-aside-block__title {
+  margin: 0 0 0.75rem;
+  font-family: var(--mn-font-text);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.mn-aside-block__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-inline-start: 1.125rem;
+  list-style: disc;
+
+  li::marker {
+    color: var(--mn-border-strong);
+  }
+}
+
+.mn-aside-block__list,
+.mn-aside-block__text {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--mn-text-muted);
+}
+
+.mn-aside-block__text {
+  margin: 0;
+}
+
+.mn-aside-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a,
+  a:visited {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.75rem;
+    border-bottom: 1px solid var(--mn-border);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--mn-text);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  li:last-child a {
+    border-bottom: 0;
+  }
+}
+
+// Rich text editor (request form, request comments): its own color
+// variables follow the design tokens, so it matches presets and dark mode.
+// Set on every editor element because the editor declares them on :root.
+.ck {
+  --ck-color-base-background: var(--mn-bg);
+  --ck-color-base-foreground: var(--mn-surface);
+  --ck-color-base-border: var(--mn-border-strong);
+  --ck-color-base-text: var(--mn-text);
+  --ck-color-base-hover: var(--mn-surface);
+  --ck-color-base-active: var(--mn-text);
+  --ck-color-base-focus: var(--mn-text);
+  --ck-color-text: var(--mn-text);
+  --ck-color-text-primary: var(--mn-text);
+  --ck-color-text-secondary: var(--mn-text-muted);
+  --ck-color-text-placeholder: var(--mn-text-muted);
+  --ck-color-focus-border: var(--mn-text);
+  --ck-color-toolbar-background: var(--mn-bg);
+  --ck-color-toolbar-border: var(--mn-border-strong);
+  --ck-color-button-default-background: transparent;
+  --ck-color-button-default-hover-background: var(--mn-surface);
+  --ck-color-button-default-active-background: var(--mn-surface-hover);
+  --ck-color-button-default-disabled-background: transparent;
+  --ck-color-button-on-background: var(--mn-surface-hover);
+  --ck-color-button-on-hover-background: var(--mn-surface-hover);
+  --ck-color-button-on-active-background: var(--mn-surface-hover);
+  --ck-color-button-on-disabled-background: transparent;
+  --ck-color-button-on-color: var(--mn-text);
+  --ck-color-dropdown-panel-background: var(--mn-bg);
+  --ck-color-dropdown-panel-border: var(--mn-border-strong);
+  --ck-color-panel-background: var(--mn-bg);
+  --ck-color-panel-border: var(--mn-border-strong);
+  --ck-color-input-background: var(--mn-bg);
+  --ck-color-input-border: var(--mn-border-strong);
+  --ck-color-input-text: var(--mn-text);
+  --ck-color-labeled-field-label-background: var(--mn-bg);
+  --ck-color-list-background: var(--mn-bg);
+  --ck-color-list-button-hover-background: var(--mn-surface);
+  --ck-color-list-button-on-background: var(--mn-surface-hover);
+  --ck-color-list-button-on-background-focus: var(--mn-surface-hover);
+  --ck-color-list-button-on-text: var(--mn-text);
+  --ck-color-link-default: var(--mn-link);
+  --ck-color-tooltip-background: var(--mn-text);
+  --ck-color-tooltip-text: var(--mn-bg);
+  --ck-color-surface-canvas: var(--mn-bg);
+  --ck-color-surface-container: var(--mn-bg);
+  --ck-color-surface-control: var(--mn-bg);
+  --ck-color-surface-overlay: var(--mn-bg);
+  --ck-color-surface-subtle: var(--mn-surface);
+  --ck-color-surface-inverse: var(--mn-text);
+  --ck-color-border-subtle: var(--mn-border);
+  --ck-color-border-container: var(--mn-border-strong);
+  --ck-color-border-control: var(--mn-border-strong);
+  --ck-color-border-accent: var(--mn-text);
+  --ck-editor-editable-background: var(--mn-bg);
+  --ck-editor-editable-focus-border-color: var(--mn-text);
+  --hc-wysiwyg-toolbar-separator-color: var(--mn-border);
+  --hc-wysiwyg-button-default-text-color: var(--mn-text-muted);
+  --hc-wysiwyg-button-default-hover-text-color: var(--mn-text);
+  --hc-wysiwyg-button-default-active-text-color: var(--mn-text);
+  --hc-wysiwyg-button-default-hover-border-color: var(--mn-border-strong);
+  --hc-wysiwyg-button-default-active-border-color: var(--mn-text-muted);
+  --hc-wysiwyg-list-item-active-indicator-color: var(--mn-text);
+}

@@ -2,6 +2,7 @@ import type { IButtonProps } from "@zendeskgarden/react-buttons";
 import type { IGardenTheme } from "@zendeskgarden/react-theming";
 import { DEFAULT_THEME, getColor } from "@zendeskgarden/react-theming";
 import { css } from "styled-components";
+import { withPageColors } from "./pageColors";
 
 export interface Settings {
   background_color: string;
@@ -46,10 +47,20 @@ const createAccessibleFormControlStyle = (isWrapper: boolean) => {
 const accessibleFormInputStyle = createAccessibleFormControlStyle(false);
 const accessibleFormWrapperStyle = createAccessibleFormControlStyle(true);
 
+// Colors come from the page's design tokens when it has them (presets and
+// dark mode included), with the settings as the fallback
 export function createTheme(settings: Settings): IGardenTheme {
-  return {
+  return withPageColors({
     ...DEFAULT_THEME,
     rtl: document.dir === "rtl",
+    fonts: {
+      ...DEFAULT_THEME.fonts,
+      system: `var(--mn-font-text, ${DEFAULT_THEME.fonts.system})`,
+    },
+    borderRadii: {
+      ...DEFAULT_THEME.borderRadii,
+      md: `var(--mn-radius-input, ${DEFAULT_THEME.borderRadii.md})`,
+    },
     colors: {
       ...DEFAULT_THEME.colors,
       primaryHue: settings.brand_color,
@@ -73,23 +84,28 @@ export function createTheme(settings: Settings): IGardenTheme {
     },
     components: {
       "buttons.anchor": css`
-        color: ${settings.link_color};
+        color: var(--mn-link, ${settings.link_color});
 
         :hover,
         :active,
         :focus {
-          color: ${settings.hover_link_color};
+          color: var(--mn-link-hover, ${settings.hover_link_color});
         }
 
         &:visited {
-          color: ${settings.visited_link_color};
+          color: var(--mn-link-visited, ${settings.visited_link_color});
         }
       `,
       "buttons.button": css`
         ${(props: IButtonProps) =>
+          !props.isLink &&
+          css`
+            border-radius: var(--mn-radius-btn, 4px);
+          `}
+        ${(props: IButtonProps) =>
           props.isPrimary &&
           css`
-            color: ${settings.brand_text_color};
+            color: var(--mn-on-accent, ${settings.brand_text_color});
           `}
       `,
       "forms.input": accessibleFormInputStyle,
@@ -97,5 +113,5 @@ export function createTheme(settings: Settings): IGardenTheme {
       "forms.faux_input": accessibleFormInputStyle,
       "dropdowns.combobox.trigger": accessibleFormWrapperStyle,
     },
-  };
+  });
 }

@@ -26,9 +26,10 @@
 
 .mn-hero__lead {
   margin: 1.25rem 0 0;
-  max-width: 40ch;
+  max-width: 40rem;
   font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
   line-height: 1.5;
+  text-wrap: pretty;
   color: var(--mn-text-muted);
 }
 

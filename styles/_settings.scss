@@ -46,6 +46,7 @@
   --mn-radius: calc(var(--mn-radius-n) * 1px);
   --mn-radius-field: calc(var(--mn-radius-n) * 0.8px);
   --mn-radius-btn: calc(var(--mn-radius-n) * 0.8px);
+  --mn-radius-input: calc(var(--mn-radius-n) * 0.6px);
   --mn-container-n: $content_width;
   --mn-container: calc(var(--mn-container-n) * 1px);
   --mn-logo-height-n: $logo_height;
@@ -168,6 +169,7 @@
 
 :root[data-buttons="pill"] {
   --mn-radius-btn: 999px;
+  --mn-radius-field: 999px;
 }
 
 :root[data-spacing="compact"] {

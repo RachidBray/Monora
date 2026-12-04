@@ -37,8 +37,10 @@ export function initModeToggle() {
       sync();
     };
     save(MODE_KEY, next);
-    if (document.startViewTransition && motionAllowed()) {
-      document.startViewTransition(apply);
+    // A hidden tab has no frames to animate, and the browser skips the
+    // transition there, so switch straight away
+    if (document.startViewTransition && motionAllowed() && !document.hidden) {
+      document.startViewTransition(apply).ready.catch(() => {});
     } else {
       apply();
     }

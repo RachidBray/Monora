@@ -5,11 +5,15 @@
     {{else}}
       <h1 class="mn-hero__title" id="mn-hero-title" data-mn-t="how_can_we_help">How can we help?</h1>
     {{/if}}
-    {{#if settings.hero_subtitle}}
-      <p class="mn-hero__lead">{{settings.hero_subtitle}}</p>
+    {{#if settings.show_hero_subtitle}}
+      {{#if settings.hero_subtitle}}
+        <p class="mn-hero__lead">{{settings.hero_subtitle}}</p>
+      {{else}}
+        <p class="mn-hero__lead" data-mn-t="hero_lead">Answers to common questions, guides and tips from our team.</p>
+      {{/if}}
     {{/if}}
 
-    <div class="mn-hero__search mn-search-box">
+    <div class="mn-hero__search mn-search-box"{{#unless settings.search_placeholder}} data-mn-t-placeholder="search_for_answers"{{/unless}}>
       <svg class="mn-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg>
       {{#if settings.search_placeholder}}
         {{search submit=true instant=settings.instant_search class='mn-search' placeholder=settings.search_placeholder}}

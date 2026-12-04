@@ -1,7 +1,7 @@
 {
   "name": "Monora",
   "author": "Addicted to Web",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "api_version": 4,
   "default_locale": "en-us",
   "settings": [
@@ -409,7 +409,7 @@
           "label": "corner_radius_label",
           "min": 0,
           "max": 24,
-          "value": 10
+          "value": 16
         },
         {
           "identifier": "button_shape",
@@ -430,7 +430,7 @@
               "value": "pill"
             }
           ],
-          "value": "rounded"
+          "value": "pill"
         },
         {
           "identifier": "content_width",
@@ -602,6 +602,13 @@
           "value": ""
         },
         {
+          "identifier": "show_hero_subtitle",
+          "type": "checkbox",
+          "description": "show_hero_subtitle_description",
+          "label": "show_hero_subtitle_label",
+          "value": true
+        },
+        {
           "identifier": "hero_subtitle",
           "type": "text",
           "description": "hero_subtitle_description",
@@ -643,7 +650,7 @@
           "type": "text",
           "description": "popular_searches_description",
           "label": "popular_searches_label",
-          "value": ""
+          "value": "Getting started, Account, Billing, Password"
         },
         {
           "identifier": "show_categories",

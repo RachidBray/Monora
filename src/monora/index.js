@@ -9,6 +9,7 @@ import {
 } from "./header";
 import { initPopularSearches, initTopicIcons, initReveal } from "./home";
 import { initSideNav } from "./sideNav";
+import { initFilterLists } from "./search";
 import {
   initToc,
   initReadTime,
@@ -39,5 +40,6 @@ window.addEventListener("DOMContentLoaded", () => {
   initReadTime();
   initCopyLink();
   initPager();
+  initFilterLists();
   initReveal();
 });

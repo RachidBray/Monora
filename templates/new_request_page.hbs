@@ -1,23 +1,56 @@
-<div class="container-divider"></div>
-<div class="container">
-  <div class="sub-nav">
+<div class="mn-subbar">
+  <div class="mn-container mn-subbar__inner">
     {{breadcrumbs}}
-    <div class="search-container">
-      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="search-icon" aria-hidden="true">
-        <circle cx="4.5" cy="4.5" r="4" fill="none" stroke="currentColor"/>
-        <path stroke="currentColor" stroke-linecap="round" d="M11 11L7.5 7.5"/>
-      </svg>
-      {{search submit=false}}
+    <div class="mn-subbar__search mn-search-box mn-search-box--sm"{{#unless settings.search_placeholder}} data-mn-t-placeholder="search_for_answers"{{/unless}}>
+      <svg class="mn-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg>
+      {{#if settings.search_placeholder}}
+        {{search submit=false class='mn-search' placeholder=settings.search_placeholder}}
+      {{else}}
+        {{search submit=false class='mn-search'}}
+      {{/if}}
     </div>
   </div>
+</div>
 
-  <h1>
-    {{t 'submit_a_request'}}
-  </h1>
+<div class="mn-container mn-page-head">
+  <h1 class="mn-page-title">{{t 'submit_a_request'}}</h1>
+  <p class="mn-page-lead" data-mn-t="request_lead">Tell us what's going on and we'll get back to you.</p>
+</div>
 
-  <div id="main-content" class="form">
+<div class="mn-container mn-request{{#if settings.show_request_aside}} mn-request--aside{{/if}}">
+  <div id="main-content" class="mn-request__form form">
     <div id="new-request-form"></div>
   </div>
+
+  {{#if settings.show_request_aside}}
+    <aside class="mn-request__aside" aria-labelledby="mn-request-tips-title">
+      <div class="mn-aside-block">
+        <h2 class="mn-aside-block__title" id="mn-request-tips-title" data-mn-t="before_you_send">Before you send</h2>
+        <ul class="mn-aside-block__list">
+          <li data-mn-t="tip_describe">Say what happened and what you expected instead.</li>
+          <li data-mn-t="tip_attach">Screenshots and files help us find the problem faster.</li>
+          <li data-mn-t="tip_one_request">One request per problem keeps things moving.</li>
+        </ul>
+      </div>
+
+      {{#if settings.reply_time_text}}
+        <div class="mn-aside-block">
+          <h2 class="mn-aside-block__title" data-mn-t="when_we_reply">When we reply</h2>
+          <p class="mn-aside-block__text">{{settings.reply_time_text}}</p>
+        </div>
+      {{/if}}
+
+      <div class="mn-aside-block">
+        <h2 class="mn-aside-block__title" data-mn-t="other_ways">Other ways to get help</h2>
+        <ul class="mn-aside-links" role="list">
+          <li>{{#link 'help_center'}}{{t 'knowledge_base'}}<svg class="mn-icon mn-icon--dir" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{{/link}}</li>
+          {{#if help_center.community_enabled}}
+            <li>{{#link 'community'}}{{t 'community'}}<svg class="mn-icon mn-icon--dir" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{{/link}}</li>
+          {{/if}}
+        </ul>
+      </div>
+    </aside>
+  {{/if}}
 </div>
 
 <script type="module">
