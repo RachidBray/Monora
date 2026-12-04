@@ -7,8 +7,8 @@ This file provides guidance to AI coding agents when working with code in this r
 Monora is a Zendesk Guide (Help Center) theme for the Zendesk Marketplace. It's a Curlybars-based theme with React components for complex UI elements, built using Rollup and SCSS.
 
 ### This theme
-- It started from Zendesk's open-source Copenhagen theme (Apache-2.0). The `upstream` remote is `zendesk/copenhagen_theme`; see `MAINTAINING.md` for taking in new releases.
-- Do not add the base theme's name anywhere except `NOTICE`, `MAINTAINING.md` and this file. Buyers of the source code see everything else.
+- The `upstream` git remote tracks the open-source project this theme started from. See `MAINTAINING.md` for taking in its releases.
+- Never name other themes, including the upstream project, in any file of this repository. Buyers of the source code see everything.
 - Keep the product name in `manifest.json`, `package.json`, `README.md`, `NOTICE` and `CHANGELOG.md` only, so renaming stays easy.
 - Styles use the `--mn-*` design tokens from `styles/_settings.scss`, never theme settings directly. New settings need labels in every `translations/*.json`; run `yarn lint:manifest`.
 - Fonts are self-hosted in `assets/` and declared in `styles/_fonts.scss`. Never load fonts or other assets from third-party CDNs.

@@ -4,11 +4,11 @@ Internal notes. This file, `AGENTS.md`, `CLAUDE.md` and `.github/` are left out 
 
 ## Where the theme comes from
 
-The theme started from Zendesk's open-source Copenhagen theme v4.59.0 (Apache-2.0). The `upstream` remote points to `zendesk/copenhagen_theme`. `NOTICE` keeps the attribution the license requires; nowhere else should name it.
+The theme started from an open-source project licensed under Apache-2.0, at version 4.59.0. The `upstream` git remote points to it. `LICENSE` and `NOTICE` cover what the license requires. No file in this repository names it or any other theme; only the git history does.
 
 ## Taking in a new Zendesk release
 
-Do this when Zendesk ships new features or fixes to the base theme.
+Do this when the upstream project ships new Zendesk features or fixes.
 
 ```bash
 git fetch upstream --tags
@@ -29,7 +29,7 @@ yarn install
 yarn build
 yarn test
 yarn eslint src
-git grep -i copenhagen -- ':!NOTICE' ':!MAINTAINING.md' ':!AGENTS.md'   # should find nothing
+# and search the repository for the upstream project's name: only the git history should contain it
 ```
 
 ## Translations
