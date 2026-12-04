@@ -1,7 +1,7 @@
 {
   "name": "Monora",
   "author": "Addicted to Web",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "api_version": 4,
   "default_locale": "en-us",
   "settings": [
@@ -13,6 +13,19 @@
           "type": "file",
           "description": "logo_description",
           "label": "logo_label"
+        },
+        {
+          "identifier": "use_dark_logo",
+          "type": "checkbox",
+          "description": "use_dark_logo_description",
+          "label": "use_dark_logo_label",
+          "value": false
+        },
+        {
+          "identifier": "logo_dark",
+          "type": "file",
+          "description": "logo_dark_description",
+          "label": "logo_dark_label"
         },
         {
           "identifier": "logo_height",

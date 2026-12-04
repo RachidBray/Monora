@@ -17,15 +17,12 @@
   }
 }
 
+// Monora: the width comes from the "Content width" setting
 @mixin max-width-container {
-  @media (min-width: #{$max-width-container}) {
-    padding: 0;
-    width: 90%;
-  }
-
-  max-width: $max-width-container;
+  width: 100%;
+  max-width: calc(var(--mn-container) + 2 * var(--mn-gutter));
   margin: 0 auto;
-  padding: 0 5%;
+  padding: 0 var(--mn-gutter);
 }
 
 @mixin vertical-align {

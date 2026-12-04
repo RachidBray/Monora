@@ -1,0 +1,106 @@
+// Monora: footer (minimal row, or columns).
+
+.mn-footer {
+  margin-top: var(--mn-section-space);
+  border-top: 1px solid var(--mn-border);
+  font-size: 0.875rem;
+  color: var(--mn-text-muted);
+
+  a,
+  a:visited {
+    color: var(--mn-text-muted);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--mn-text);
+  }
+}
+
+.mn-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem;
+}
+
+.mn-footer__brand {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.mn-footer__name,
+.mn-footer__name:visited {
+  font-weight: 600;
+  color: var(--mn-text);
+}
+
+.mn-footer__text {
+  margin: 0;
+  max-width: 40ch;
+}
+
+.mn-footer__links,
+.mn-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+.mn-footer__social {
+  gap: 0.25rem;
+
+  a {
+    justify-content: center;
+    min-width: 2.75rem;
+    border-radius: var(--mn-radius-btn);
+
+    &:hover {
+      background-color: var(--mn-surface);
+    }
+  }
+}
+
+// Language picker (uses the shared dropdown script)
+.mn-footer .language-selector .dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--mn-border-strong);
+  border-radius: var(--mn-radius-btn);
+  background-color: var(--mn-bg);
+  color: var(--mn-text);
+  font-size: 0.875rem;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--mn-text-muted);
+  }
+}
+
+// Columns style: brand and text on the left, links and social on the right
+.mn-footer--columns .mn-footer__inner {
+  align-items: flex-start;
+  padding-block: 2.5rem;
+}
+
+@media (max-width: 640px) {
+  .mn-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

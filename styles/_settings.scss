@@ -51,6 +51,7 @@
   --mn-logo-height-n: $logo_height;
   --mn-logo-height: calc(var(--mn-logo-height-n) * 1px);
   --mn-section-space: clamp(3.5rem, 7vw, 6rem);
+  --mn-gutter: clamp(1.25rem, 4vw, 2.5rem);
 
   // Motion
   --mn-ease-out: cubic-bezier(0.22, 1, 0.36, 1);

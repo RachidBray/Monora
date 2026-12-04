@@ -37,7 +37,7 @@
 
       &:hover,
       &.current {
-        background-color: #e9ebed;
+        background-color: var(--mn-surface-hover);
         text-decoration: none;
       }
     }
@@ -53,7 +53,7 @@
       flex-grow: 0;
 
       .content-tag {
-        background: #E9EBED;
+        background: var(--mn-surface-hover);
         border-radius: 4px;
         padding: 4px 12px;
         text-decoration: none;
@@ -65,14 +65,14 @@
           line-height: 24px;
           text-align: center;
           letter-spacing: -0.000427656px;
-          color: #49545C;
+          color: var(--mn-text);
           flex-grow: 0;
           vertical-align: middle;
           display: inline-block;
         }
 
         .close-icon {
-          color: #555555;
+          color: var(--mn-text-muted);
           vertical-align: middle;
           display: inline-block;
         }
@@ -143,7 +143,7 @@
     padding-top: 4rem;
 
     .headline {
-      color: #2F3941;
+      color: var(--mn-text);
       font-weight: 400;
       font-size: 18px;
       line-height: 24px;
@@ -151,7 +151,7 @@
     }
 
     .action-prompt {
-      color: #68737D;
+      color: var(--mn-text-muted);
       font-weight: 400;
       font-size: 14px;
       line-height: 20px;
@@ -202,7 +202,7 @@
   }
 
   &-meta-container {
-    color: #666;
+    color: var(--mn-text-muted);
     display: flex;
     flex-direction: column;
 

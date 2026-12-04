@@ -35,9 +35,9 @@ $header-height: 71px;
   white-space: nowrap;
 
   &[aria-expanded="true"] {
-    background-color: #fff;
+    background-color: var(--mn-bg);
     box-shadow: 0 0 4px 0 rgba(0, 0, 0, .15), 0 4px 10px 0 rgba(0, 0, 0, .1);
-    border: solid 1px #ddd;
+    border: solid 1px var(--mn-border);
     right: 0;
     left: 0;
     top: $header-height;
@@ -119,17 +119,17 @@ $header-height: 71px;
 
     &[aria-expanded="true"] {
       .icon-menu {
-        background: #f3f3f3;
+        background: var(--mn-surface-hover);
       }
     }
   }
 
   .menu-list-mobile {
     position: absolute;
-    background-color: #fff;
+    background-color: var(--mn-bg);
     box-shadow: 0 10px 10px 0 rgba(0, 0, 0, .15);
-    border-top: solid 1px #ddd;
-    border-bottom: solid 1px #ddd;
+    border-top: solid 1px var(--mn-border);
+    border-bottom: solid 1px var(--mn-border);
     right: 0;
     left: 0;
     top: $header-height;
@@ -154,7 +154,7 @@ $header-height: 71px;
     }
 
     .nav-divider {
-      border-bottom: 0.1px solid #ddd;
+      border-bottom: 0.1px solid var(--mn-border);
       padding: 0;
 
       &:last-child {
@@ -174,7 +174,7 @@ $header-height: 71px;
       text-align: start;
 
       &:active, &:focus, &:hover {
-        background-color: #f3f3f3;
+        background-color: var(--mn-surface-hover);
         text-decoration: underline;
       }
     }
@@ -187,7 +187,7 @@ $header-height: 71px;
       color: $text_color;
 
       &:active, &:focus, &:hover {
-        background-color: #f3f3f3;
+        background-color: var(--mn-surface-hover);
       }
     }
 
@@ -197,7 +197,7 @@ $header-height: 71px;
 
       .my-profile-tooltip {
         font-size: 12px;
-        color: #68737D;
+        color: var(--mn-text-muted);
       }
     }
 
@@ -219,8 +219,8 @@ $header-height: 71px;
 
 .skip-navigation {
   align-items: center;
-  background-color: black;
-  color: white;
+  background-color: var(--mn-accent);
+  color: var(--mn-on-accent);
   display: flex;
   font-size: 14px;
   justify-content: center;

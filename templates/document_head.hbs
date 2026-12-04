@@ -12,6 +12,15 @@
     root.setAttribute("data-motion", {{#if settings.animations}}"on"{{else}}"off"{{/if}});
     root.setAttribute("data-links", {{#if settings.underline_links}}"underline"{{else}}"plain"{{/if}});
     {{#if settings.sticky_header}}root.setAttribute("data-sticky-header", "");{{/if}}
+    // A closed announcement stays closed until its text changes
+    var noticeText = {{json settings.announcement_text}};
+    var noticeHash = 5381;
+    for (var i = 0; i < noticeText.length; i++) noticeHash = (noticeHash * 33 + noticeText.charCodeAt(i)) % 2147483647;
+    var noticeId = noticeText ? String(noticeHash) : "";
+    root.setAttribute("data-mn-notice-id", noticeId);
+    try {
+      if (noticeId && window.localStorage.getItem("monora-notice-dismissed") === noticeId) root.classList.add("mn-notice-dismissed");
+    } catch (e) {}
     // A visitor's light or dark choice, only when the header switch is on
     if (darkMode === "switch") {
       try {

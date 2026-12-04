@@ -37,6 +37,10 @@ yarn eslint src
 - Settings labels and descriptions: edit `translations/*.json` directly. Every language file must have every key (`yarn lint:manifest` fails otherwise). New labels start in English; `yarn lint:manifest --verbose` lists the languages still waiting for translation.
 - React module strings: `yarn i18n:extract` updates the module's `translations/en-us.yml`. `yarn i18n:update-translations` downloads Zendesk's translations for its modules.
 
+## Test uploads to Zendesk
+
+The test copy is updated in place with `yarn zcli themes:update . --themeId <id>`, which keeps the setting values chosen in the theme editor. Zendesk only accepts an update with a higher `version` in `manifest.json` than the installed one, so raise the patch number (0.1.1, 0.1.2, …) for each test upload.
+
 ## Packages
 
 - `yarn package` builds `theme.zip` for importing in Admin Center.

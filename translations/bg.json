@@ -139,6 +139,8 @@
   "layout_group_label": "Shape and layout",
   "link_color_description": "Цвят на текста за елементите-линкове",
   "link_color_label": "Цвят на линка",
+  "logo_dark_description": "A light version of your logo, used when the box above is checked.",
+  "logo_dark_label": "Dark mode logo",
   "logo_description": "Лого на компанията",
   "logo_height_description": "Height of the logo in the header.",
   "logo_height_label": "Logo height (px)",
@@ -223,6 +225,8 @@
   "text_font_label": "Шрифт на текста",
   "underline_links_description": "So links don't rely on color alone.",
   "underline_links_label": "Underline links in text",
+  "use_dark_logo_description": "Shows the logo below in dark mode, for logos that don't read on dark.",
+  "use_dark_logo_label": "Use a dark mode logo",
   "visited_link_color_description": "Цвят на текста за посетените линкове",
   "visited_link_color_label": "Цвят на посетен линк"
 }

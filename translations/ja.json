@@ -139,6 +139,8 @@
   "layout_group_label": "Shape and layout",
   "link_color_description": "リンク要素のテキストの色",
   "link_color_label": "リンクの色",
+  "logo_dark_description": "A light version of your logo, used when the box above is checked.",
+  "logo_dark_label": "Dark mode logo",
   "logo_description": "会社のロゴ",
   "logo_height_description": "Height of the logo in the header.",
   "logo_height_label": "Logo height (px)",
@@ -223,6 +225,8 @@
   "text_font_label": "テキストのフォント",
   "underline_links_description": "So links don't rely on color alone.",
   "underline_links_label": "Underline links in text",
+  "use_dark_logo_description": "Shows the logo below in dark mode, for logos that don't read on dark.",
+  "use_dark_logo_label": "Use a dark mode logo",
   "visited_link_color_description": "訪問済みリンク要素のテキストの色",
   "visited_link_color_label": "訪問済みリンクの色"
 }

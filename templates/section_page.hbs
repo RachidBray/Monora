@@ -1,68 +1,93 @@
-<div class="container-divider"></div>
-<div class="container">
-  <div class="sub-nav">
+<div class="mn-subbar">
+  <div class="mn-container mn-subbar__inner">
     {{breadcrumbs}}
-    <div class="search-container">
-      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="search-icon" aria-hidden="true">
-        <circle cx="4.5" cy="4.5" r="4" fill="none" stroke="currentColor"/>
-        <path stroke="currentColor" stroke-linecap="round" d="M11 11L7.5 7.5"/>
-      </svg>
-      {{search scoped=settings.scoped_kb_search submit=false}}
+    <div class="mn-subbar__search mn-search-box mn-search-box--sm">
+      <svg class="mn-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg>
+      {{#if settings.search_placeholder}}
+        {{search scoped=settings.scoped_kb_search submit=false class='mn-search' placeholder=settings.search_placeholder}}
+      {{else}}
+        {{search scoped=settings.scoped_kb_search submit=false class='mn-search'}}
+      {{/if}}
     </div>
   </div>
+</div>
 
-  <div class="section-container">
-    <section id="main-content" class="section-content">
-      <header class="page-header">
-        <h1>{{section.name}}</h1>
-        {{#if settings.show_follow_section}}
-          <div class="section-subscribe">{{subscribe}}</div>
-        {{/if}}
-        {{#if section.description}}
-          <p class="page-header-description">{{section.description}}</p>
-        {{/if}}
-      </header>
+<div class="mn-container mn-page-head">
+  <h1 class="mn-page-title">{{section.name}}</h1>
+  {{#if section.description}}
+    <p class="mn-page-lead">{{section.description}}</p>
+  {{/if}}
+  {{#if settings.show_follow_section}}
+    <div class="mn-page-actions mn-subscribe">{{subscribe}}</div>
+  {{/if}}
+</div>
 
-      {{#if section.sections}}
-        <ul class="section-list">
-          {{#each section.sections}}
-          <li class="section-list-item">
-              <a href="{{url}}">
-                <span>{{name}}</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16" aria-hidden="true">
-                  <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 14.5l6.1-6.1c.2-.2.2-.5 0-.7L5 1.5"/>
-                </svg>
-              </a>
-            </li>
-          {{/each}}
-        </ul>
-      {{/if}}
+<div class="mn-container mn-with-sidebar{{#unless settings.show_side_nav}} mn-with-sidebar--none{{/unless}}">
+  {{#if settings.show_side_nav}}
+    <nav class="mn-side-nav" aria-labelledby="mn-side-nav-title" data-mn-side-nav="sections" data-mn-current-id="{{section.id}}" hidden>
+      <details class="mn-disclosure mn-side-nav__panel" data-mn-side-details>
+        <summary>
+          <span id="mn-side-nav-title" data-mn-side-nav-title>{{t 'knowledge_base'}}</span>
+          <svg class="mn-icon mn-disclosure__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <ul class="mn-side-nav__list" role="list"></ul>
+      </details>
+    </nav>
+  {{/if}}
 
+  <div id="main-content">
+    {{#if section.sections}}
+      <ul class="mn-subsections mn-reveal" role="list">
+        {{#each section.sections}}
+          <li class="mn-subsection">
+            <h2 class="mn-subsection__title"><a href="{{url}}">{{name}}</a></h2>
+            <svg class="mn-icon mn-icon--dir" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </li>
+        {{/each}}
+      </ul>
       {{pagination "section.sections"}}
+    {{/if}}
 
-      {{#if section.articles}}
-        <ul class="article-list">
-          {{#each section.articles}}
-            <li class="article-list-item {{#if promoted}} article-promoted{{/if}}">
-              {{#if promoted}}
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 12 12" class="icon-star" title="{{t 'promoted'}}">
-                  <path fill="currentColor" d="M2.88 11.73c-.19 0-.39-.06-.55-.18a.938.938 0 01-.37-1.01l.8-3L.35 5.57a.938.938 0 01-.3-1.03c.12-.37.45-.63.85-.65L4 3.73 5.12.83c.14-.37.49-.61.88-.61s.74.24.88.6L8 3.73l3.11.17a.946.946 0 01.55 1.68L9.24 7.53l.8 3a.95.95 0 01-1.43 1.04L6 9.88l-2.61 1.69c-.16.1-.34.16-.51.16z"/>
-                </svg>
-              {{/if}}
-              <a href="{{url}}" class="article-list-link">{{title}}</a>
-              {{#if internal}}
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16" class="icon-lock" title="{{t 'internal'}}">
-                  <rect width="12" height="9" x="2" y="7" fill="currentColor" rx="1" ry="1"/>
-                  <path fill="none" stroke="currentColor" d="M4.5 7.5V4a3.5 3.5 0 017 0v3.5"/>
-                </svg>
-              {{/if}}
-            </li>
-          {{/each}}
-        </ul>
-      {{/if}}
-
+    {{#if section.articles}}
+      <ul class="mn-article-list mn-reveal" role="list">
+        {{#each section.articles}}
+          <li>
+            <a class="mn-article-link" href="{{url}}">
+              <span>
+                {{#if promoted}}<svg class="mn-icon mn-article-link__mark" width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="{{t 'promoted'}}"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>{{/if}}
+                {{title}}
+                {{#if internal}}<svg class="mn-icon mn-article-link__lock" width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="{{t 'internal'}}"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{{/if}}
+              </span>
+              <svg class="mn-icon mn-icon--dir" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+        {{/each}}
+      </ul>
       {{pagination "section.articles"}}
-
-    </section>
+    {{else}}
+      {{#unless section.sections}}
+        <p class="mn-empty">{{t 'empty'}}</p>
+      {{/unless}}
+    {{/if}}
   </div>
 </div>
+
+{{#if settings.show_contact_block}}
+  <section class="mn-section mn-section--last mn-contact" aria-labelledby="mn-contact-title">
+    <div class="mn-container">
+      <div class="mn-panel mn-reveal">
+        <div>
+          <h2 class="mn-panel__title" id="mn-contact-title" data-mn-t="still_need_help">Still need help?</h2>
+          {{#if settings.contact_text}}
+            <p class="mn-panel__text">{{settings.contact_text}}</p>
+          {{else}}
+            <p class="mn-panel__text" data-mn-t="contact_text">Our team is here to help. Send us a request and we'll get back to you.</p>
+          {{/if}}
+        </div>
+        <div class="mn-panel__actions">
+          {{#link 'new_request' class='mn-btn mn-btn--primary'}}{{t 'submit_a_request'}}{{/link}}
+        </div>
+      </div>
+    </div>
+  </section>
+{{/if}}

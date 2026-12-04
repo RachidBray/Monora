@@ -1,0 +1,64 @@
+// Monora: popular searches, topic icons and the fade-in as sections scroll into view.
+
+import { iconSvg, parseIconSetting, DEFAULT_ICON } from "./icons";
+
+export function initPopularSearches() {
+  const box = document.querySelector("[data-mn-popular]");
+  if (!box) return;
+  const form = document.querySelector(".mn-hero form[role='search']");
+  const action = form ? form.getAttribute("action") : null;
+  const list = box.querySelector("ul");
+  const terms = (box.getAttribute("data-mn-popular") || "")
+    .split(",")
+    .map((term) => term.trim())
+    .filter((term) => term.length > 0)
+    .slice(0, 8);
+  if (!action || !list || terms.length === 0) return;
+  terms.forEach((term) => {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = `${action}?query=${encodeURIComponent(term)}`;
+    link.textContent = term;
+    item.appendChild(link);
+    list.appendChild(item);
+  });
+  box.hidden = false;
+}
+
+export function initTopicIcons() {
+  const lists = document.querySelectorAll("[data-mn-topic-icons]");
+  lists.forEach((list) => {
+    const map = parseIconSetting(list.getAttribute("data-mn-topic-icons"));
+    list.querySelectorAll("[data-mn-topic-id]").forEach((topic) => {
+      const slot = topic.querySelector("[data-mn-icon]");
+      if (!slot) return;
+      const name = map[topic.getAttribute("data-mn-topic-id")] || DEFAULT_ICON;
+      slot.innerHTML = iconSvg(name, 24);
+    });
+  });
+}
+
+// Sections fade in once. Content stays visible without the script, and
+// when animations are off or the visitor prefers less motion.
+export function initReveal() {
+  const root = document.documentElement;
+  const allowed =
+    root.getAttribute("data-motion") !== "off" &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!allowed || !("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -5% 0px" }
+  );
+  document
+    .querySelectorAll(".mn-reveal")
+    .forEach((element) => observer.observe(element));
+  root.classList.add("mn-reveal-ready");
+}

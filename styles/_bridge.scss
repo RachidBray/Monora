@@ -1,0 +1,27 @@
+// Points the base stylesheet's color and font variables at Monora's design
+// tokens (styles/_settings.scss), so every page follows the color presets,
+// dark mode and font settings, including pages Monora doesn't restyle.
+// Imported right after _variables.scss, which derives colors with Zendesk's
+// darken/lighten functions; those don't work on CSS variables, so the
+// derived colors are redefined here too.
+
+$brand_color: var(--mn-accent);
+$brand_text_color: var(--mn-on-accent);
+$text_color: var(--mn-text);
+$link_color: var(--mn-link);
+$hover_link_color: var(--mn-link-hover);
+$visited_link_color: var(--mn-link-visited);
+$background_color: var(--mn-bg);
+$heading_font: var(--mn-font-heading);
+$text_font: var(--mn-font-text);
+
+$hover-button-color: var(--mn-accent-hover);
+$secondary-text-color: var(--mn-text-muted);
+$primary-shade: var(--mn-surface);
+$secondary-shade: var(--mn-surface-hover);
+$button-color: var(--mn-accent);
+$high-contrast-border-color: var(--mn-border-strong);
+$low-contrast-border-color: var(--mn-border);
+$menu-border-color: var(--mn-border);
+$field-text-color: var(--mn-text-muted);
+$field-text-focus-color: var(--mn-text);

@@ -37,17 +37,20 @@
     const menuButton = document.querySelector(".header .menu-button-mobile");
     const menuList = document.querySelector("#user-nav-mobile");
 
-    menuButton.addEventListener("click", (event) => {
-      event.stopPropagation();
-      toggleNavigation(menuButton, menuList);
-    });
-
-    menuList.addEventListener("keyup", (event) => {
-      if (event.keyCode === ESCAPE) {
+    // Monora's header has its own mobile menu (src/monora.js)
+    if (menuButton && menuList) {
+      menuButton.addEventListener("click", (event) => {
         event.stopPropagation();
-        closeNavigation(menuButton, menuList);
-      }
-    });
+        toggleNavigation(menuButton, menuList);
+      });
+
+      menuList.addEventListener("keyup", (event) => {
+        if (event.keyCode === ESCAPE) {
+          event.stopPropagation();
+          closeNavigation(menuButton, menuList);
+        }
+      });
+    }
 
     // Toggles expanded aria to collapsible elements
     const collapsible = document.querySelectorAll(
@@ -683,6 +686,1211 @@
     ) {
       notificationElm.previousElementSibling.focus();
     }
+  });
+
+  // Monora's own phrases, for text Zendesk's {{t}} helper doesn't cover.
+  // Templates hold the English text with data-mn-t="key" (or data-mn-t-aria
+  // for aria-label); this swaps in the visitor's language. Missing languages
+  // keep the English text.
+
+  const STRINGS = {
+    how_can_we_help: {
+      ar: "كيف يمكننا مساعدتك؟",
+      bg: "Как можем да помогнем?",
+      cs: "Jak vám můžeme pomoci?",
+      da: "Hvordan kan vi hjælpe?",
+      de: "Wie können wir helfen?",
+      el: "Πώς μπορούμε να βοηθήσουμε;",
+      es: "¿Cómo podemos ayudarte?",
+      fi: "Miten voimme auttaa?",
+      fr: "Comment pouvons-nous vous aider ?",
+      he: "איך נוכל לעזור?",
+      hi: "हम आपकी कैसे मदद कर सकते हैं?",
+      hu: "Miben segíthetünk?",
+      id: "Ada yang bisa kami bantu?",
+      it: "Come possiamo aiutarti?",
+      ja: "どのようなご用件ですか？",
+      ko: "무엇을 도와드릴까요?",
+      nl: "Hoe kunnen we helpen?",
+      no: "Hvordan kan vi hjelpe?",
+      pl: "Jak możemy pomóc?",
+      pt: "Como podemos ajudar?",
+      ro: "Cum vă putem ajuta?",
+      ru: "Чем мы можем помочь?",
+      sk: "Ako vám môžeme pomôcť?",
+      sv: "Hur kan vi hjälpa till?",
+      th: "เราช่วยอะไรคุณได้บ้าง",
+      tr: "Size nasıl yardımcı olabiliriz?",
+      uk: "Чим ми можемо допомогти?",
+      vi: "Chúng tôi có thể giúp gì cho bạn?",
+      "zh-cn": "我们能为您做些什么？",
+      "zh-tw": "我們能為您做些什麼？",
+    },
+    popular_searches: {
+      ar: "عمليات البحث الشائعة",
+      bg: "Популярни търсения",
+      cs: "Oblíbená hledání",
+      da: "Populære søgninger",
+      de: "Beliebte Suchen",
+      el: "Δημοφιλείς αναζητήσεις",
+      es: "Búsquedas populares",
+      fi: "Suositut haut",
+      fr: "Recherches populaires",
+      he: "חיפושים פופולריים",
+      hi: "लोकप्रिय खोजें",
+      hu: "Népszerű keresések",
+      id: "Pencarian populer",
+      it: "Ricerche popolari",
+      ja: "よく検索されるキーワード",
+      ko: "인기 검색어",
+      nl: "Populaire zoekopdrachten",
+      no: "Populære søk",
+      pl: "Popularne wyszukiwania",
+      pt: "Pesquisas populares",
+      ro: "Căutări populare",
+      ru: "Популярные запросы",
+      sk: "Obľúbené vyhľadávania",
+      sv: "Populära sökningar",
+      th: "การค้นหายอดนิยม",
+      tr: "Popüler aramalar",
+      uk: "Популярні запити",
+      vi: "Tìm kiếm phổ biến",
+      "zh-cn": "热门搜索",
+      "zh-tw": "熱門搜尋",
+    },
+    still_need_help: {
+      ar: "هل ما زلت بحاجة إلى مساعدة؟",
+      bg: "Все още имате нужда от помощ?",
+      cs: "Stále potřebujete pomoc?",
+      da: "Har du stadig brug for hjælp?",
+      de: "Brauchen Sie weitere Hilfe?",
+      el: "Χρειάζεστε ακόμα βοήθεια;",
+      es: "¿Necesitas más ayuda?",
+      fi: "Tarvitsetko vielä apua?",
+      fr: "Besoin d'aide supplémentaire ?",
+      he: "עדיין צריכים עזרה?",
+      hi: "अभी भी मदद चाहिए?",
+      hu: "Még mindig segítségre van szüksége?",
+      id: "Masih butuh bantuan?",
+      it: "Hai ancora bisogno di aiuto?",
+      ja: "まだお困りですか？",
+      ko: "도움이 더 필요하신가요?",
+      nl: "Nog hulp nodig?",
+      no: "Trenger du fortsatt hjelp?",
+      pl: "Nadal potrzebujesz pomocy?",
+      pt: "Ainda precisa de ajuda?",
+      ro: "Aveți nevoie de mai mult ajutor?",
+      ru: "Нужна дополнительная помощь?",
+      sk: "Stále potrebujete pomoc?",
+      sv: "Behöver du mer hjälp?",
+      th: "ยังต้องการความช่วยเหลือใช่ไหม",
+      tr: "Hâlâ yardıma mı ihtiyacınız var?",
+      uk: "Потрібна додаткова допомога?",
+      vi: "Vẫn cần trợ giúp?",
+      "zh-cn": "仍需要帮助？",
+      "zh-tw": "仍需要協助？",
+    },
+    contact_text: {
+      ar: "فريقنا هنا لمساعدتك. أرسل إلينا طلبًا وسنرد عليك.",
+      bg: "Нашият екип е тук, за да помогне. Изпратете ни заявка и ще ви отговорим.",
+      cs: "Náš tým vám rád pomůže. Pošlete nám požadavek a ozveme se vám.",
+      da: "Vores team er klar til at hjælpe. Send os en anmodning, så vender vi tilbage.",
+      de: "Unser Team hilft Ihnen gern. Senden Sie uns eine Anfrage, und wir melden uns bei Ihnen.",
+      el: "Η ομάδα μας είναι εδώ για να βοηθήσει. Στείλτε μας ένα αίτημα και θα σας απαντήσουμε.",
+      es: "Nuestro equipo está aquí para ayudarte. Envíanos una solicitud y te responderemos.",
+      fi: "Tiimimme auttaa mielellään. Lähetä meille pyyntö, niin palaamme asiaan.",
+      fr: "Notre équipe est là pour vous aider. Envoyez-nous une demande et nous vous répondrons.",
+      he: "הצוות שלנו כאן כדי לעזור. שלחו לנו פנייה ונחזור אליכם.",
+      hi: "हमारी टीम मदद के लिए यहाँ है। हमें अनुरोध भेजें और हम आपसे संपर्क करेंगे।",
+      hu: "Csapatunk szívesen segít. Küldjön nekünk egy kérést, és válaszolunk.",
+      id: "Tim kami siap membantu. Kirimkan permintaan dan kami akan membalasnya.",
+      it: "Il nostro team è qui per aiutarti. Inviaci una richiesta e ti risponderemo.",
+      ja: "サポートチームがお手伝いします。リクエストを送信していただければ、折り返しご連絡します。",
+      ko: "저희 팀이 도와드리겠습니다. 요청을 보내 주시면 답변드리겠습니다.",
+      nl: "Ons team helpt je graag. Stuur ons een aanvraag en we nemen contact met je op.",
+      no: "Teamet vårt hjelper deg gjerne. Send oss en forespørsel, så tar vi kontakt.",
+      pl: "Nasz zespół chętnie pomoże. Wyślij zgłoszenie, a odpowiemy.",
+      pt: "Nossa equipe está aqui para ajudar. Envie uma solicitação e responderemos em breve.",
+      ro: "Echipa noastră vă stă la dispoziție. Trimiteți-ne o solicitare și vă vom răspunde.",
+      ru: "Наша команда готова помочь. Отправьте запрос, и мы вам ответим.",
+      sk: "Náš tím vám rád pomôže. Pošlite nám požiadavku a ozveme sa vám.",
+      sv: "Vårt team hjälper dig gärna. Skicka en förfrågan så återkommer vi.",
+      th: "ทีมของเราพร้อมช่วยเหลือ ส่งคำขอถึงเราแล้วเราจะติดต่อกลับ",
+      tr: "Ekibimiz yardıma hazır. Bize bir talep gönderin, size geri dönelim.",
+      uk: "Наша команда готова допомогти. Надішліть запит, і ми вам відповімо.",
+      vi: "Đội ngũ của chúng tôi luôn sẵn sàng hỗ trợ. Hãy gửi yêu cầu và chúng tôi sẽ phản hồi.",
+      "zh-cn": "我们的团队随时为您提供帮助。提交请求，我们会尽快回复您。",
+      "zh-tw": "我們的團隊隨時為您提供協助。提交請求，我們會盡快回覆您。",
+    },
+    dark_mode: {
+      ar: "الوضع الداكن",
+      bg: "Тъмен режим",
+      cs: "Tmavý režim",
+      da: "Mørk tilstand",
+      de: "Dunkelmodus",
+      el: "Σκοτεινή λειτουργία",
+      es: "Modo oscuro",
+      fi: "Tumma tila",
+      fr: "Mode sombre",
+      he: "מצב כהה",
+      hi: "डार्क मोड",
+      hu: "Sötét mód",
+      id: "Mode gelap",
+      it: "Modalità scura",
+      ja: "ダークモード",
+      ko: "다크 모드",
+      nl: "Donkere modus",
+      no: "Mørk modus",
+      pl: "Tryb ciemny",
+      pt: "Modo escuro",
+      ro: "Mod întunecat",
+      ru: "Тёмная тема",
+      sk: "Tmavý režim",
+      sv: "Mörkt läge",
+      th: "โหมดมืด",
+      tr: "Koyu mod",
+      uk: "Темна тема",
+      vi: "Chế độ tối",
+      "zh-cn": "深色模式",
+      "zh-tw": "深色模式",
+    },
+    close: {
+      ar: "إغلاق",
+      bg: "Затвори",
+      cs: "Zavřít",
+      da: "Luk",
+      de: "Schließen",
+      el: "Κλείσιμο",
+      es: "Cerrar",
+      fi: "Sulje",
+      fr: "Fermer",
+      he: "סגירה",
+      hi: "बंद करें",
+      hu: "Bezárás",
+      id: "Tutup",
+      it: "Chiudi",
+      ja: "閉じる",
+      ko: "닫기",
+      nl: "Sluiten",
+      no: "Lukk",
+      pl: "Zamknij",
+      pt: "Fechar",
+      ro: "Închide",
+      ru: "Закрыть",
+      sk: "Zavrieť",
+      sv: "Stäng",
+      th: "ปิด",
+      tr: "Kapat",
+      uk: "Закрити",
+      vi: "Đóng",
+      "zh-cn": "关闭",
+      "zh-tw": "關閉",
+    },
+  };
+
+  // Article page phrases
+  Object.assign(STRINGS, {
+    on_this_page: {
+      ar: "في هذه الصفحة",
+      bg: "На тази страница",
+      cs: "Na této stránce",
+      da: "På denne side",
+      de: "Auf dieser Seite",
+      el: "Σε αυτή τη σελίδα",
+      es: "En esta página",
+      fi: "Tällä sivulla",
+      fr: "Sur cette page",
+      he: "בעמוד זה",
+      hi: "इस पेज पर",
+      hu: "Ezen az oldalon",
+      id: "Di halaman ini",
+      it: "In questa pagina",
+      ja: "このページの内容",
+      ko: "이 페이지의 내용",
+      nl: "Op deze pagina",
+      no: "På denne siden",
+      pl: "Na tej stronie",
+      pt: "Nesta página",
+      ro: "Pe această pagină",
+      ru: "На этой странице",
+      sk: "Na tejto stránke",
+      sv: "På den här sidan",
+      th: "ในหน้านี้",
+      tr: "Bu sayfada",
+      uk: "На цій сторінці",
+      vi: "Trên trang này",
+      "zh-cn": "本页内容",
+      "zh-tw": "本頁內容",
+    },
+    min_read: {
+      ar: "{n} دقائق قراءة",
+      bg: "{n} мин четене",
+      cs: "{n} min čtení",
+      da: "{n} min. læsning",
+      de: "{n} Min. Lesezeit",
+      el: "{n} λεπτά ανάγνωσης",
+      es: "{n} min de lectura",
+      fi: "{n} min lukuaika",
+      fr: "{n} min de lecture",
+      he: "{n} דקות קריאה",
+      hi: "{n} मिनट में पढ़ें",
+      hu: "{n} perc olvasás",
+      id: "{n} menit baca",
+      it: "{n} min di lettura",
+      ja: "{n} 分で読めます",
+      ko: "{n}분 소요",
+      nl: "{n} min lezen",
+      no: "{n} min lesing",
+      pl: "{n} min czytania",
+      pt: "{n} min de leitura",
+      ro: "{n} min de citit",
+      ru: "{n} мин чтения",
+      sk: "{n} min čítania",
+      sv: "{n} min läsning",
+      th: "อ่าน {n} นาที",
+      tr: "{n} dk okuma",
+      uk: "{n} хв читання",
+      vi: "{n} phút đọc",
+      "zh-cn": "阅读需 {n} 分钟",
+      "zh-tw": "閱讀需 {n} 分鐘",
+    },
+    copy: {
+      ar: "نسخ",
+      bg: "Копирай",
+      cs: "Kopírovat",
+      da: "Kopiér",
+      de: "Kopieren",
+      el: "Αντιγραφή",
+      es: "Copiar",
+      fi: "Kopioi",
+      fr: "Copier",
+      he: "העתקה",
+      hi: "कॉपी करें",
+      hu: "Másolás",
+      id: "Salin",
+      it: "Copia",
+      ja: "コピー",
+      ko: "복사",
+      nl: "Kopiëren",
+      no: "Kopier",
+      pl: "Kopiuj",
+      pt: "Copiar",
+      ro: "Copiază",
+      ru: "Копировать",
+      sk: "Kopírovať",
+      sv: "Kopiera",
+      th: "คัดลอก",
+      tr: "Kopyala",
+      uk: "Копіювати",
+      vi: "Sao chép",
+      "zh-cn": "复制",
+      "zh-tw": "複製",
+    },
+    copied: {
+      ar: "تم النسخ",
+      bg: "Копирано",
+      cs: "Zkopírováno",
+      da: "Kopieret",
+      de: "Kopiert",
+      el: "Αντιγράφηκε",
+      es: "Copiado",
+      fi: "Kopioitu",
+      fr: "Copié",
+      he: "הועתק",
+      hi: "कॉपी किया गया",
+      hu: "Másolva",
+      id: "Disalin",
+      it: "Copiato",
+      ja: "コピーしました",
+      ko: "복사됨",
+      nl: "Gekopieerd",
+      no: "Kopiert",
+      pl: "Skopiowano",
+      pt: "Copiado",
+      ro: "Copiat",
+      ru: "Скопировано",
+      sk: "Skopírované",
+      sv: "Kopierat",
+      th: "คัดลอกแล้ว",
+      tr: "Kopyalandı",
+      uk: "Скопійовано",
+      vi: "Đã sao chép",
+      "zh-cn": "已复制",
+      "zh-tw": "已複製",
+    },
+    copy_link: {
+      ar: "نسخ الرابط",
+      bg: "Копирай връзката",
+      cs: "Kopírovat odkaz",
+      da: "Kopiér link",
+      de: "Link kopieren",
+      el: "Αντιγραφή συνδέσμου",
+      es: "Copiar enlace",
+      fi: "Kopioi linkki",
+      fr: "Copier le lien",
+      he: "העתקת קישור",
+      hi: "लिंक कॉपी करें",
+      hu: "Hivatkozás másolása",
+      id: "Salin tautan",
+      it: "Copia link",
+      ja: "リンクをコピー",
+      ko: "링크 복사",
+      nl: "Link kopiëren",
+      no: "Kopier lenke",
+      pl: "Kopiuj link",
+      pt: "Copiar link",
+      ro: "Copiază linkul",
+      ru: "Копировать ссылку",
+      sk: "Kopírovať odkaz",
+      sv: "Kopiera länk",
+      th: "คัดลอกลิงก์",
+      tr: "Bağlantıyı kopyala",
+      uk: "Копіювати посилання",
+      vi: "Sao chép liên kết",
+      "zh-cn": "复制链接",
+      "zh-tw": "複製連結",
+    },
+    link_copied: {
+      ar: "تم نسخ الرابط",
+      bg: "Връзката е копирана",
+      cs: "Odkaz zkopírován",
+      da: "Link kopieret",
+      de: "Link kopiert",
+      el: "Ο σύνδεσμος αντιγράφηκε",
+      es: "Enlace copiado",
+      fi: "Linkki kopioitu",
+      fr: "Lien copié",
+      he: "הקישור הועתק",
+      hi: "लिंक कॉपी हो गया",
+      hu: "Hivatkozás másolva",
+      id: "Tautan disalin",
+      it: "Link copiato",
+      ja: "リンクをコピーしました",
+      ko: "링크가 복사되었습니다",
+      nl: "Link gekopieerd",
+      no: "Lenke kopiert",
+      pl: "Link skopiowany",
+      pt: "Link copiado",
+      ro: "Link copiat",
+      ru: "Ссылка скопирована",
+      sk: "Odkaz skopírovaný",
+      sv: "Länken har kopierats",
+      th: "คัดลอกลิงก์แล้ว",
+      tr: "Bağlantı kopyalandı",
+      uk: "Посилання скопійовано",
+      vi: "Đã sao chép liên kết",
+      "zh-cn": "链接已复制",
+      "zh-tw": "連結已複製",
+    },
+  });
+
+  function currentLanguage() {
+    return (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+  }
+
+  // The visitor's translation of a key, or null to keep the English text
+  function translate(key) {
+    const entry = STRINGS[key];
+    if (!entry) return null;
+    const lang = currentLanguage();
+    return entry[lang] || entry[lang.split("-")[0]] || null;
+  }
+
+  function applyTranslations(root) {
+    const scope = root || document;
+    scope.querySelectorAll("[data-mn-t]").forEach((element) => {
+      const text = translate(element.getAttribute("data-mn-t"));
+      if (text) element.textContent = text;
+    });
+    scope.querySelectorAll("[data-mn-t-aria]").forEach((element) => {
+      const text = translate(element.getAttribute("data-mn-t-aria"));
+      if (text) element.setAttribute("aria-label", text);
+    });
+  }
+
+  // Monora: dark mode switch, announcement bar, sticky header line, mobile menu.
+
+  const MODE_KEY = "monora-color-mode";
+  const NOTICE_KEY = "monora-notice-dismissed";
+
+  function motionAllowed() {
+    const root = document.documentElement;
+    return (
+      root.getAttribute("data-motion") !== "off" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  function save(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (e) {
+      // Storage can be blocked; the choice then lasts for this page only
+    }
+  }
+
+  function initModeToggle() {
+    const root = document.documentElement;
+    const toggle = document.querySelector("[data-mn-mode-toggle]");
+    if (!toggle) return;
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+    const isDark = () => {
+      const mode = root.getAttribute("data-mode");
+      return mode ? mode === "dark" : prefersDark.matches;
+    };
+    const sync = () => toggle.setAttribute("aria-pressed", String(isDark()));
+
+    toggle.addEventListener("click", () => {
+      const next = isDark() ? "light" : "dark";
+      const apply = () => {
+        root.setAttribute("data-mode", next);
+        sync();
+      };
+      save(MODE_KEY, next);
+      if (document.startViewTransition && motionAllowed()) {
+        document.startViewTransition(apply);
+      } else {
+        apply();
+      }
+    });
+    prefersDark.addEventListener("change", sync);
+    sync();
+  }
+
+  function initNotice() {
+    const notice = document.querySelector("[data-mn-notice]");
+    if (!notice) return;
+    const close = notice.querySelector("[data-mn-notice-close]");
+    if (!close) return;
+    close.addEventListener("click", () => {
+      save(
+        NOTICE_KEY,
+        document.documentElement.getAttribute("data-mn-notice-id") || ""
+      );
+      const hide = () => {
+        notice.hidden = true;
+        const brand = document.querySelector(".mn-brand");
+        if (brand) brand.focus();
+      };
+      if (motionAllowed() && notice.animate) {
+        notice.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 150,
+        }).onfinish = hide;
+      } else {
+        hide();
+      }
+    });
+  }
+
+  function initStickyHeader() {
+    const header = document.querySelector("[data-mn-header]");
+    const sentinel = document.querySelector("[data-mn-header-sentinel]");
+    if (!header || !sentinel || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver((entries) => {
+      header.classList.toggle("is-scrolled", !entries[0].isIntersecting);
+    }).observe(sentinel);
+  }
+
+  function initMobileMenu() {
+    const toggle = document.querySelector("[data-mn-menu-toggle]");
+    const menu = document.getElementById("mn-mobile-menu");
+    if (!toggle || !menu) return;
+    const setOpen = (open) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      menu.hidden = !open;
+    };
+    toggle.addEventListener("click", () => {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        toggle.getAttribute("aria-expanded") === "true"
+      ) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window
+      .matchMedia("(min-width: 768px)")
+      .addEventListener("change", (event) => {
+        if (event.matches) setOpen(false);
+      });
+  }
+
+  // Monora's topic icons. Admins pick one per category (or per section in a
+  // help center with one category) in the "Topic icons" setting, as
+  // "category ID:icon name" pairs. Names that aren't in this set are ignored,
+  // so nothing from the setting reaches the page as markup.
+
+  const ICONS = {
+    book: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5V4.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/>',
+    bolt: '<path d="M13 3L5 13h6l-1 8 8-10h-6z"/>',
+    bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+    box: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+    briefcase:
+      '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>',
+    calendar:
+      '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    camera:
+      '<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    card: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    cart: '<path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
+    chart: '<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>',
+    chat: '<path d="M4 5.5h16v10H9l-5 4z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    cloud:
+      '<path d="M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 .5 9z"/>',
+    code: '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    device:
+      '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+    download: '<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>',
+    file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/>',
+    folder:
+      '<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/>',
+    gift: '<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8C11 5 7 4 7 6.5S12 8 12 8zM12 8c1-3 5-4 5-1.5S12 8 12 8z"/>',
+    globe:
+      '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+    heart:
+      '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/>',
+    laptop:
+      '<rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/>',
+    lifebuoy:
+      '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    mail: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+    phone:
+      '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
+    play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>',
+    question:
+      '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17v.01"/>',
+    receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    return: '<path d="M9 14l-4-4 4-4"/><path d="M5 10h9a5 5 0 0 1 0 10h-3"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/>',
+    settings:
+      '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+    shield:
+      '<path d="M12 3l7 3v5.5c0 4.3-3 7.9-7 9.5-4-1.6-7-5.2-7-9.5V6z"/><path d="M9 12l2 2 4-4"/>',
+    sparkle:
+      '<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/>',
+    star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+    tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+    terminal:
+      '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M8 10l2.5 2L8 14M12.5 14H16"/>',
+    truck:
+      '<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/>',
+    user: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.2 3.8-5 7-5s5.8 1.8 7 5"/>',
+    users:
+      '<circle cx="9" cy="9" r="3"/><path d="M3.5 19c.8-2.7 2.8-4 5.5-4s4.7 1.3 5.5 4"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M15.5 14.6c2.3 0 4.2 1.3 5 3.9"/>',
+    wrench:
+      '<path d="M14.7 6.3a4 4 0 0 1 5-1l-2.7 2.7 1 1 2.7-2.7a4 4 0 0 1-5.3 5.3L9 18a2.1 2.1 0 0 1-3-3l6.4-6.4a4 4 0 0 1 2.3-2.3z"/>',
+  };
+
+  const DEFAULT_ICON = "folder";
+
+  function iconSvg(name, size) {
+    const paths = ICONS[name] || ICONS[DEFAULT_ICON];
+    const px = size || 24;
+    return `<svg class="mn-icon" width="${px}" height="${px}" viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
+  }
+
+  // "360001234:box, 360005678:card" -> { "360001234": "box", ... }
+  function parseIconSetting(text) {
+    const map = {};
+    (text || "").split(/[,\n;]+/).forEach((pair) => {
+      const parts = pair.split(":");
+      if (parts.length !== 2) return;
+      const id = parts[0].trim();
+      const name = parts[1].trim().toLowerCase();
+      if (/^\d+$/.test(id) && ICONS[name]) map[id] = name;
+    });
+    return map;
+  }
+
+  // Monora: popular searches, topic icons and the fade-in as sections scroll into view.
+
+
+  function initPopularSearches() {
+    const box = document.querySelector("[data-mn-popular]");
+    if (!box) return;
+    const form = document.querySelector(".mn-hero form[role='search']");
+    const action = form ? form.getAttribute("action") : null;
+    const list = box.querySelector("ul");
+    const terms = (box.getAttribute("data-mn-popular") || "")
+      .split(",")
+      .map((term) => term.trim())
+      .filter((term) => term.length > 0)
+      .slice(0, 8);
+    if (!action || !list || terms.length === 0) return;
+    terms.forEach((term) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = `${action}?query=${encodeURIComponent(term)}`;
+      link.textContent = term;
+      item.appendChild(link);
+      list.appendChild(item);
+    });
+    box.hidden = false;
+  }
+
+  function initTopicIcons() {
+    const lists = document.querySelectorAll("[data-mn-topic-icons]");
+    lists.forEach((list) => {
+      const map = parseIconSetting(list.getAttribute("data-mn-topic-icons"));
+      list.querySelectorAll("[data-mn-topic-id]").forEach((topic) => {
+        const slot = topic.querySelector("[data-mn-icon]");
+        if (!slot) return;
+        const name = map[topic.getAttribute("data-mn-topic-id")] || DEFAULT_ICON;
+        slot.innerHTML = iconSvg(name, 24);
+      });
+    });
+  }
+
+  // Sections fade in once. Content stays visible without the script, and
+  // when animations are off or the visitor prefers less motion.
+  function initReveal() {
+    const root = document.documentElement;
+    const allowed =
+      root.getAttribute("data-motion") !== "off" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!allowed || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -5% 0px" }
+    );
+    document
+      .querySelectorAll(".mn-reveal")
+      .forEach((element) => observer.observe(element));
+    root.classList.add("mn-reveal-ready");
+  }
+
+  // Monora: sidebar with the other topics (category page) or the category's
+  // sections (section and article pages). Templates don't get these lists, so
+  // they come from the public Help Center API, in the visitor's language.
+  // Text is set with textContent only.
+
+  const API = "/api/v2/help_center";
+  const MAX_PAGES = 5;
+
+  function helpCenterLocale() {
+    return (
+      document.documentElement.getAttribute("lang") || "en-us"
+    ).toLowerCase();
+  }
+
+  // Follows next_page, so long lists aren't cut at 100 items
+  function fetchAll(url, key, items, page) {
+    return fetch(url, {
+      credentials: "same-origin",
+      headers: { Accept: "application/json" },
+    })
+      .then((response) =>
+        response.ok ? response.json() : Promise.reject(response.status)
+      )
+      .then((data) => {
+        const all = items.concat(data[key] || []);
+        if (data.next_page && page < MAX_PAGES) {
+          return fetchAll(data.next_page, key, all, page + 1);
+        }
+        return all;
+      });
+  }
+
+  function categoryFromBreadcrumbs() {
+    const links = document.querySelectorAll(".breadcrumbs a");
+    for (let i = 0; i < links.length; i++) {
+      const match = links[i].getAttribute("href").match(/\/categories\/(\d+)/);
+      if (match) return { id: match[1], name: links[i].textContent.trim() };
+    }
+    return null;
+  }
+
+  function render(nav, items, currentId) {
+    const list = nav.querySelector("ul");
+    items.forEach((item) => {
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = item.html_url;
+      link.textContent = item.name;
+      if (String(item.id) === currentId)
+        link.setAttribute("aria-current", "page");
+      li.appendChild(link);
+      list.appendChild(li);
+    });
+    nav.hidden = items.length === 0;
+  }
+
+  function initSideNav() {
+    const nav = document.querySelector("[data-mn-side-nav]");
+    if (!nav || !window.fetch) return;
+    const kind = nav.getAttribute("data-mn-side-nav");
+    const currentId = nav.getAttribute("data-mn-current-id");
+    const locale = helpCenterLocale();
+    let request;
+
+    if (kind === "categories") {
+      request = fetchAll(
+        `${API}/${locale}/categories.json?per_page=100`,
+        "categories",
+        [],
+        1
+      );
+    } else {
+      const category = categoryFromBreadcrumbs();
+      if (!category) return;
+      const title = nav.querySelector("[data-mn-side-nav-title]");
+      if (title && category.name) title.textContent = category.name;
+      request = fetchAll(
+        `${API}/${locale}/categories/${category.id}/sections.json?per_page=100`,
+        "sections",
+        [],
+        1
+      ).then((sections) =>
+        sections.filter((section) => !section.parent_section_id)
+      );
+    }
+
+    request
+      .then((items) => render(nav, items, currentId))
+      .catch(() => {
+        nav.hidden = true;
+      });
+  }
+
+  // Monora: article page behavior. Contents list with the current heading
+  // highlighted, reading time, copy link, code copy buttons, scrollable tables,
+  // tabs written by authors, previous/next links and the article tree.
+
+
+  function announce(message) {
+    const region = document.querySelector("[data-mn-announcer]");
+    if (!region) return;
+    region.textContent = "";
+    window.setTimeout(() => {
+      region.textContent = message;
+    }, 50);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      if (ok) resolve();
+      else reject(new Error("copy failed"));
+    });
+  }
+
+  function slug(text, index) {
+    const base = text
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9À-￿]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    return `mn-${base || "section"}-${index + 1}`;
+  }
+
+  function initToc() {
+    const body = document.querySelector("[data-mn-doc-body]");
+    const boxes = document.querySelectorAll("[data-mn-toc]");
+    if (!body || boxes.length === 0) return;
+    const headings = Array.from(body.querySelectorAll("h2"));
+    if (headings.length < 2) return;
+
+    headings.forEach((heading, index) => {
+      if (!heading.id) heading.id = slug(heading.textContent, index);
+    });
+    boxes.forEach((box) => {
+      const list = box.querySelector("[data-mn-toc-list]");
+      headings.forEach((heading) => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = `#${heading.id}`;
+        link.textContent = heading.textContent;
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+      box.hidden = false;
+      // The folded list closes after a heading is chosen
+      if (box.tagName === "DETAILS") {
+        box.addEventListener("click", (event) => {
+          if (event.target.closest("a")) box.open = false;
+        });
+      }
+    });
+
+    const links = Array.from(document.querySelectorAll("[data-mn-toc-list] a"));
+    let active = null;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const offset = 120;
+      let current = headings[0];
+      for (let i = 0; i < headings.length; i++) {
+        if (headings[i].getBoundingClientRect().top - offset <= 0)
+          current = headings[i];
+        else break;
+      }
+      if (body.getBoundingClientRect().bottom < window.innerHeight * 0.6) {
+        current = headings[headings.length - 1];
+      }
+      if (current.id === active) return;
+      active = current.id;
+      links.forEach((link) => {
+        if (link.getAttribute("href") === `#${active}`)
+          link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+    update();
+  }
+
+  function initReadTime() {
+    const slot = document.querySelector("[data-mn-read-time]");
+    const body = document.querySelector("[data-mn-doc-body]");
+    if (!slot || !body) return;
+    const words = body.textContent.trim().split(/\s+/).length;
+    const minutes = Math.max(1, Math.round(words / 200));
+    slot.textContent = (translate("min_read") || "{n} min read").replace(
+      "{n}",
+      minutes
+    );
+    slot.hidden = false;
+  }
+
+  function flashDone(button) {
+    button.classList.add("is-done");
+    window.clearTimeout(button.mnTimer);
+    button.mnTimer = window.setTimeout(
+      () => button.classList.remove("is-done"),
+      2000
+    );
+  }
+
+  function initCopyLink() {
+    const button = document.querySelector("[data-mn-copy-link]");
+    if (!button) return;
+    button.addEventListener("click", () => {
+      copyText(window.location.href.split("#")[0]).then(() => {
+        flashDone(button);
+        announce(translate("link_copied") || "Link copied");
+      });
+    });
+  }
+
+  // Every code block gets a bar with a copy button
+  function initCodeBlocks() {
+    const body = document.querySelector("[data-mn-doc-body]");
+    if (!body) return;
+    body.querySelectorAll("pre").forEach((pre) => {
+      if (pre.closest(".mn-code")) return;
+      const figure = document.createElement("div");
+      figure.className = "mn-code";
+      const bar = document.createElement("div");
+      bar.className = "mn-code__bar";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "mn-code__copy";
+      const label = document.createElement("span");
+      label.textContent = translate("copy") || "Copy";
+      button.appendChild(label);
+      bar.appendChild(button);
+      pre.parentNode.insertBefore(figure, pre);
+      figure.appendChild(bar);
+      figure.appendChild(pre);
+      pre.setAttribute("tabindex", "0");
+      button.addEventListener("click", () => {
+        copyText(pre.innerText).then(() => {
+          label.textContent = translate("copied") || "Copied";
+          announce(translate("copied") || "Copied");
+          window.setTimeout(() => {
+            label.textContent = translate("copy") || "Copy";
+          }, 2000);
+        });
+      });
+    });
+  }
+
+  // Wide tables scroll sideways and stay reachable by keyboard
+  function initTables() {
+    const body = document.querySelector("[data-mn-doc-body]");
+    if (!body) return;
+    body.querySelectorAll("table").forEach((table, index) => {
+      if (table.parentElement.classList.contains("mn-table-wrap")) return;
+      const wrap = document.createElement("div");
+      wrap.className = "mn-table-wrap";
+      wrap.setAttribute("tabindex", "0");
+      wrap.setAttribute("role", "region");
+      const caption = table.querySelector("caption");
+      if (caption) {
+        if (!caption.id) caption.id = `mn-table-caption-${index + 1}`;
+        wrap.setAttribute("aria-labelledby", caption.id);
+      } else {
+        wrap.setAttribute("aria-label", `Table ${index + 1}`);
+      }
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+  }
+
+  // Authors write tabs as a block with class "mn-tabs" holding a heading
+  // (h3 or h4) before each tab's content. This turns them into real tabs.
+  function initTabs() {
+    const body = document.querySelector("[data-mn-doc-body]");
+    if (!body) return;
+    body.querySelectorAll(".mn-tabs").forEach((block, blockIndex) => {
+      const headings = Array.from(block.children).filter((el) =>
+        /^H[34]$/.test(el.tagName)
+      );
+      if (headings.length < 2) return;
+      const list = document.createElement("div");
+      list.className = "mn-tabs__list";
+      list.setAttribute("role", "tablist");
+      const tabs = [];
+      const panels = [];
+      headings.forEach((heading, i) => {
+        const id = `mn-tabs-${blockIndex + 1}-${i + 1}`;
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = "mn-tabs__tab";
+        tab.setAttribute("role", "tab");
+        tab.id = `${id}-tab`;
+        tab.setAttribute("aria-controls", `${id}-panel`);
+        tab.textContent = heading.textContent;
+        const panel = document.createElement("div");
+        panel.className = "mn-tabs__panel";
+        panel.setAttribute("role", "tabpanel");
+        panel.id = `${id}-panel`;
+        panel.setAttribute("aria-labelledby", tab.id);
+        panel.setAttribute("tabindex", "0");
+        let next = heading.nextElementSibling;
+        while (next && !/^H[34]$/.test(next.tagName)) {
+          const move = next;
+          next = next.nextElementSibling;
+          panel.appendChild(move);
+        }
+        heading.remove();
+        list.appendChild(tab);
+        tabs.push(tab);
+        panels.push(panel);
+      });
+      block.innerHTML = "";
+      block.appendChild(list);
+      panels.forEach((panel) => block.appendChild(panel));
+
+      const select = (index, focus) => {
+        tabs.forEach((tab, i) => {
+          tab.setAttribute("aria-selected", String(i === index));
+          tab.tabIndex = i === index ? 0 : -1;
+          panels[i].hidden = i !== index;
+        });
+        if (focus) tabs[index].focus();
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => select(i));
+        tab.addEventListener("keydown", (event) => {
+          const rtl = document.documentElement.getAttribute("dir") === "rtl";
+          const step = rtl ? -1 : 1;
+          let target = null;
+          if (event.key === "ArrowRight") target = i + step;
+          else if (event.key === "ArrowLeft") target = i - step;
+          else if (event.key === "Home") target = 0;
+          else if (event.key === "End") target = tabs.length - 1;
+          if (target === null) return;
+          event.preventDefault();
+          select((target + tabs.length) % tabs.length, true);
+        });
+      });
+      select(0);
+    });
+  }
+
+  // Previous and next articles in the section
+  function initPager() {
+    const pager = document.querySelector("[data-mn-pager]");
+    if (!pager) return;
+    const links = Array.from(pager.querySelectorAll("[data-mn-pager-source] a"));
+    const current = pager.getAttribute("data-mn-current-article");
+    const index = links.findIndex(
+      (link) => link.getAttribute("data-mn-id") === current
+    );
+    if (index < 0) return;
+    const build = (link, kind) => {
+      const card = document.createElement("a");
+      card.className = `mn-pager__${kind}`;
+      card.href = link.getAttribute("href");
+      card.rel = kind;
+      const label = document.createElement("span");
+      label.className = "mn-pager__label";
+      label.textContent = pager.getAttribute(`data-mn-label-${kind}`);
+      const title = document.createElement("span");
+      title.className = "mn-pager__title";
+      title.textContent = link.textContent;
+      card.appendChild(label);
+      card.appendChild(title);
+      pager.appendChild(card);
+    };
+    if (index > 0) build(links[index - 1], "prev");
+    if (index < links.length - 1) build(links[index + 1], "next");
+    pager.hidden = index === 0 && index === links.length - 1;
+  }
+
+  // Article tree: the category's other sections, their articles loaded when opened
+  function initTree() {
+    const tree = document.querySelector("[data-mn-tree]");
+    if (!tree || !window.fetch) return;
+    const links = document.querySelectorAll(".breadcrumbs a");
+    let categoryId = null;
+    let categoryName = "";
+    for (let i = 0; i < links.length; i++) {
+      const match = links[i].getAttribute("href").match(/\/categories\/(\d+)/);
+      if (match) {
+        categoryId = match[1];
+        categoryName = links[i].textContent.trim();
+      }
+    }
+    if (!categoryId) return;
+    const title = tree.querySelector("[data-mn-side-nav-title]");
+    if (title && categoryName) title.textContent = categoryName;
+
+    const locale = (
+      document.documentElement.getAttribute("lang") || "en-us"
+    ).toLowerCase();
+    const api = `/api/v2/help_center/${locale}`;
+    const currentSection = tree.getAttribute("data-mn-current-section");
+    const list = tree.querySelector("[data-mn-tree-list]");
+    const currentItem = list.firstElementChild;
+    const chevron =
+      '<svg class="mn-icon mn-disclosure__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+    const getJson = (url) =>
+      fetch(url, {
+        credentials: "same-origin",
+        headers: { Accept: "application/json" },
+      }).then((response) =>
+        response.ok ? response.json() : Promise.reject(response.status)
+      );
+
+    getJson(`${api}/categories/${categoryId}/sections.json?per_page=100`)
+      .then((data) => {
+        const sections = (data.sections || []).filter(
+          (s) => !s.parent_section_id
+        );
+        let before = true;
+        sections.forEach((section) => {
+          if (String(section.id) === currentSection) {
+            before = false;
+            return;
+          }
+          const item = document.createElement("li");
+          const details = document.createElement("details");
+          details.className = "mn-disclosure";
+          const summary = document.createElement("summary");
+          summary.innerHTML = chevron;
+          const name = document.createElement("span");
+          name.textContent = section.name;
+          summary.appendChild(name);
+          const articles = document.createElement("ul");
+          articles.setAttribute("role", "list");
+          details.appendChild(summary);
+          details.appendChild(articles);
+          item.appendChild(details);
+          if (before) list.insertBefore(item, currentItem);
+          else list.appendChild(item);
+
+          details.addEventListener("toggle", () => {
+            if (!details.open || details.mnLoaded) return;
+            details.mnLoaded = true;
+            getJson(
+              `${api}/sections/${section.id}/articles.json?per_page=100&sort_by=position&sort_order=asc`
+            )
+              .then((result) => {
+                (result.articles || []).forEach((article) => {
+                  const li = document.createElement("li");
+                  const a = document.createElement("a");
+                  a.href = article.html_url;
+                  a.textContent = article.title;
+                  li.appendChild(a);
+                  articles.appendChild(li);
+                });
+              })
+              .catch(() => {
+                details.mnLoaded = false;
+              });
+          });
+        });
+      })
+      .catch(() => {
+        // The current section stays; the others just don't show
+      });
+  }
+
+  // Sidebars are open on wide screens and folded into a button on phones
+  function initSideDetails() {
+    const all = document.querySelectorAll("[data-mn-side-details]");
+    if (all.length === 0) return;
+    const wide = window.matchMedia("(min-width: 64rem)");
+    const sync = () =>
+      all.forEach((details) => {
+        details.open = wide.matches;
+      });
+    wide.addEventListener("change", sync);
+    sync();
+  }
+
+  // Monora's page behavior, bundled into script.js with the shared scripts.
+
+
+  window.addEventListener("DOMContentLoaded", () => {
+    applyTranslations();
+    initModeToggle();
+    initNotice();
+    initStickyHeader();
+    initMobileMenu();
+    initPopularSearches();
+    initTopicIcons();
+    initSideNav();
+    initSideDetails();
+    initTree();
+    initTabs();
+    initCodeBlocks();
+    initTables();
+    initToc();
+    initReadTime();
+    initCopyLink();
+    initPager();
+    initReveal();
   });
 
 })();

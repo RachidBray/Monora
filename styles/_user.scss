@@ -61,7 +61,7 @@
 
   .icon-agent {
     color: $brand_color;
-    border: 2px solid #fff;
+    border: 2px solid var(--mn-bg);
     border-radius: 50%;
     bottom: -4px;
     background-color: $brand_text_color;

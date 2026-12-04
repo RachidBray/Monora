@@ -1,117 +1,120 @@
-<a class="skip-navigation" tabindex="1" href="#main-content">{{t 'skip_navigation' }}</a>
+<a class="skip-navigation" href="#main-content">{{t 'skip_navigation' }}</a>
 
-<header class="header">
-  <div class="logo">
-    <a href="{{page_path 'help_center'}}">
-      <img src="{{settings.logo}}" alt="{{t 'home_page' name=help_center.name}}" />
+{{#if settings.announcement_show}}
+  {{#if settings.announcement_text}}
+    <div class="mn-notice" role="region" aria-labelledby="mn-notice-text" data-mn-notice>
+      <div class="mn-container mn-notice__inner">
+        <p class="mn-notice__text" id="mn-notice-text">
+          {{settings.announcement_text}}
+          {{#if settings.announcement_link_url}}
+            <a href="{{settings.announcement_link_url}}">{{#if settings.announcement_link_text}}{{settings.announcement_link_text}}{{else}}{{settings.announcement_link_url}}{{/if}}</a>
+          {{/if}}
+        </p>
+        {{#if settings.announcement_dismiss}}
+          <button class="mn-icon-btn mn-notice__close" type="button" aria-label="Close" data-mn-t-aria="close" data-mn-notice-close>
+            <svg class="mn-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        {{/if}}
+      </div>
+    </div>
+  {{/if}}
+{{/if}}
+
+<div class="mn-header-sentinel" aria-hidden="true" data-mn-header-sentinel></div>
+<header class="mn-header" data-mn-header>
+  <div class="mn-container mn-header__inner">
+    <a class="mn-brand" href="{{page_path 'help_center'}}">
+      <img class="mn-brand__logo{{#if settings.use_dark_logo}} mn-brand__logo--light{{/if}}" src="{{settings.logo}}" alt="{{t 'home_page' name=help_center.name}}" />
+      {{#if settings.use_dark_logo}}
+        <img class="mn-brand__logo mn-brand__logo--dark" src="{{settings.logo_dark}}" alt="{{t 'home_page' name=help_center.name}}" />
+      {{/if}}
       {{#if settings.show_brand_name}}
-        <span aria-hidden="true">{{help_center.name}}</span>
+        <span class="mn-brand__name" aria-hidden="true">{{help_center.name}}</span>
       {{/if}}
     </a>
-  </div>
 
-  <div class="nav-wrapper-desktop">
-    <nav class="user-nav" id="user-nav" aria-label="{{t 'user_navigation'}}">
-      <ul class="user-nav-list">
-        <li>{{link 'community'}}</li>
+    <nav class="mn-nav" aria-label="{{t 'user_navigation'}}">
+      <ul class="mn-nav__list" role="list">
+        {{#if settings.header_link_1_url}}<li><a href="{{settings.header_link_1_url}}">{{settings.header_link_1_text}}</a></li>{{/if}}
+        {{#if settings.header_link_2_url}}<li><a href="{{settings.header_link_2_url}}">{{settings.header_link_2_text}}</a></li>{{/if}}
+        {{#if settings.header_link_3_url}}<li><a href="{{settings.header_link_3_url}}">{{settings.header_link_3_text}}</a></li>{{/if}}
+        {{#if settings.show_community_link}}<li>{{link 'community'}}</li>{{/if}}
         <li>{{link 'applications'}}</li>
         <li>{{link 'service_catalog'}}</li>
-        <li>{{link 'new_request' class='submit-a-request'}}</li>
-        {{#unless signed_in}}
-          <li>
-            {{#link "sign_in" class="sign-in" role="link"}}
-              {{t 'sign_in'}}
-            {{/link}}
-          </li>
-        {{/unless}}
+        {{#if settings.show_request_button}}<li>{{link 'new_request'}}</li>{{/if}}
       </ul>
     </nav>
-          {{#link 'chat' class='ask-ai'}}
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16" aria-hidden="true" class="ask-ai-icon">
-              <path fill="currentColor" d="M2.499 11a.5.5 0 0 1 .477.348l.256.797a1.01 1.01 0 0 0 .63.633l.789.248a.5.5 0 0 1 .001.954l-.79.252a1.007 1.007 0 0 0-.63.633l-.252.787a.5.5 0 0 1-.95.008l-.266-.79a1.034 1.034 0 0 0-.636-.639l-.781-.252a.5.5 0 0 1-.002-.95l.794-.26a1.023 1.023 0 0 0 .636-.634l.248-.786A.5.5 0 0 1 2.5 11ZM1 7.513a1 1 0 0 1 .69-.953l2.583-.844a3.95 3.95 0 0 0 2.465-2.457l.808-2.56A1 1 0 0 1 9.452.695l.832 2.598a3.906 3.906 0 0 0 2.448 2.453l2.569.811a1 1 0 0 1 .004 1.906l-2.572.823a3.896 3.896 0 0 0-2.449 2.454l-.82 2.565a1 1 0 0 1-1.9.014l-.866-2.567v-.002A3.971 3.971 0 0 0 4.24 9.284l-2.547-.821A1 1 0 0 1 1 7.513Z"/>
-            </svg>
-            <span>{{t 'ask_ai'}}</span>
-          {{/link}}
-    {{#if signed_in}}
-      <div class="user-info dropdown">
-        <button class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-          {{user_avatar class="user-avatar" data-test-id="user-avatar"}}
-          <span>
-            {{user_name}}
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="dropdown-chevron-icon" aria-hidden="true">
-              <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
-            </svg>
-          </span>
+
+    <div class="mn-header__actions">
+      {{#link 'chat' class='mn-ask-ai'}}
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="currentColor" d="M2.499 11a.5.5 0 0 1 .477.348l.256.797a1.01 1.01 0 0 0 .63.633l.789.248a.5.5 0 0 1 .001.954l-.79.252a1.007 1.007 0 0 0-.63.633l-.252.787a.5.5 0 0 1-.95.008l-.266-.79a1.034 1.034 0 0 0-.636-.639l-.781-.252a.5.5 0 0 1-.002-.95l.794-.26a1.023 1.023 0 0 0 .636-.634l.248-.786A.5.5 0 0 1 2.5 11ZM1 7.513a1 1 0 0 1 .69-.953l2.583-.844a3.95 3.95 0 0 0 2.465-2.457l.808-2.56A1 1 0 0 1 9.452.695l.832 2.598a3.906 3.906 0 0 0 2.448 2.453l2.569.811a1 1 0 0 1 .004 1.906l-2.572.823a3.896 3.896 0 0 0-2.449 2.454l-.82 2.565a1 1 0 0 1-1.9.014l-.866-2.567v-.002A3.971 3.971 0 0 0 4.24 9.284l-2.547-.821A1 1 0 0 1 1 7.513Z"/>
+        </svg>
+        <span>{{t 'ask_ai'}}</span>
+      {{/link}}
+
+      {{#is settings.dark_mode 'switch'}}
+        <button class="mn-icon-btn mn-mode-toggle" type="button" aria-pressed="false" data-mn-mode-toggle>
+          <span class="mn-visually-hidden" data-mn-t="dark_mode">Dark mode</span>
+          <svg class="mn-icon mn-mode-toggle__moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="mn-icon mn-mode-toggle__sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
         </button>
-        <div class="dropdown-menu" role="menu">
-          {{#my_profile role="menuitem"}}{{t 'profile'}}{{/my_profile}}
-          {{link "requests" role="menuitem"}}
-          {{#link "contributions" role="menuitem"}}{{t "activities"}}{{/link}}
-          {{link "approval_requests" role="menuitem"}}
-          {{contact_details role="menuitem"}}
-          {{change_password role="menuitem"}}
-          <div class="separator" role="separator"></div>
-          {{link "sign_out" role="menuitem"}}
-        </div>
-      </div>
-    {{/if}}
-  </div>
+      {{/is}}
 
-  <div class="nav-wrapper-mobile">
-    <button class="menu-button-mobile" aria-controls="user-nav-mobile" aria-expanded="false" aria-label="{{t 'toggle_navigation'}}">
       {{#if signed_in}}
-        {{user_avatar class="user-avatar"}}
+        <div class="mn-user dropdown">
+          <button class="dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">
+            {{user_avatar class="user-avatar"}}
+            <span>{{user_name}}</span>
+            <svg class="mn-icon dropdown-chevron-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end" role="menu">
+            {{#my_profile role="menuitem"}}{{t 'profile'}}{{/my_profile}}
+            {{link "requests" role="menuitem"}}
+            {{#link "contributions" role="menuitem"}}{{t "activities"}}{{/link}}
+            {{link "approval_requests" role="menuitem"}}
+            {{contact_details role="menuitem"}}
+            {{change_password role="menuitem"}}
+            <div class="separator" role="separator"></div>
+            {{link "sign_out" role="menuitem"}}
+          </div>
+        </div>
+      {{else}}
+        {{#link "sign_in" class="mn-btn mn-btn--primary mn-header__signin" role="link"}}{{t 'sign_in'}}{{/link}}
       {{/if}}
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16" class="icon-menu">
-        <path fill="none" stroke="currentColor" stroke-linecap="round" d="M1.5 3.5h13m-13 4h13m-13 4h13"/>
-      </svg>
-    </button>
-    <nav class="menu-list-mobile" id="user-nav-mobile" aria-label="{{t 'user_navigation'}}" aria-expanded="false">
-      <ul class="menu-list-mobile-items">
-        {{#if signed_in}}
-          <li class="user-avatar-item item">
-            {{#my_profile class="my-profile"}}
-              {{user_avatar class="menu-profile-avatar"}}
-              <div class="menu-profile-name">
-                <div>{{user_name}}</div>
-                <div class="my-profile-tooltip">{{t 'profile'}}</div>
-              </div>
-            {{/my_profile}}
-          </li>
-          <li class="item">{{link "requests"}}</li>
-          <li class="item">{{#link "contributions"}}{{t "activities"}}{{/link}}</li>
-          <li class="item">{{link "approval_requests"}}</li>
-          <li class="item">{{contact_details}}</li>
-          <li class="item">{{change_password class='change-password'}}</li>
-          <li class="nav-divider"></li>
-        {{else}}
-          <li class="item">
-            {{#link "sign_in" role="link"}}
-              {{t 'sign_in'}}
-            {{/link}}
-          </li>
-          <li class="nav-divider"></li>
-        {{/if}}
-       
-        <li class="item">{{link 'community'}}</li>
-        <li class="item">{{link 'applications'}}</li>
-        <li class="item">{{link 'new_request' class='submit-a-request'}}</li>
-        <li class="item">{{link 'service_catalog'}}</li>
-        <li class="nav-divider"></li>
-        {{#if signed_in}}
-          <li class="item">
-            {{link "sign_out"}}
-          </li>
-        {{/if}}
-       
-      </ul>
-          {{#link 'chat' class='ask-ai'}}
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16" aria-hidden="true" class="ask-ai-icon">
-              <path fill="currentColor" d="M2.499 11a.5.5 0 0 1 .477.348l.256.797a1.01 1.01 0 0 0 .63.633l.789.248a.5.5 0 0 1 .001.954l-.79.252a1.007 1.007 0 0 0-.63.633l-.252.787a.5.5 0 0 1-.95.008l-.266-.79a1.034 1.034 0 0 0-.636-.639l-.781-.252a.5.5 0 0 1-.002-.95l.794-.26a1.023 1.023 0 0 0 .636-.634l.248-.786A.5.5 0 0 1 2.5 11ZM1 7.513a1 1 0 0 1 .69-.953l2.583-.844a3.95 3.95 0 0 0 2.465-2.457l.808-2.56A1 1 0 0 1 9.452.695l.832 2.598a3.906 3.906 0 0 0 2.448 2.453l2.569.811a1 1 0 0 1 .004 1.906l-2.572.823a3.896 3.896 0 0 0-2.449 2.454l-.82 2.565a1 1 0 0 1-1.9.014l-.866-2.567v-.002A3.971 3.971 0 0 0 4.24 9.284l-2.547-.821A1 1 0 0 1 1 7.513Z"/>
-            </svg>
-            <span>{{t 'ask_ai'}}</span>
-          {{/link}}
-    </nav>
+
+      <button class="mn-icon-btn mn-menu-toggle" type="button" aria-expanded="false" aria-controls="mn-mobile-menu" data-mn-menu-toggle>
+        <span class="mn-visually-hidden">{{t 'toggle_navigation'}}</span>
+        <svg class="mn-icon mn-menu-toggle__open" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="mn-icon mn-menu-toggle__close" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
   </div>
 
+  <nav class="mn-mobile-menu" id="mn-mobile-menu" aria-label="{{t 'user_navigation'}}" hidden>
+    <ul class="mn-container" role="list">
+      {{#if signed_in}}
+        <li class="mn-mobile-menu__user">{{user_avatar class="user-avatar"}}<span>{{user_name}}</span></li>
+        <li>{{#my_profile}}{{t 'profile'}}{{/my_profile}}</li>
+        <li>{{link "requests"}}</li>
+        <li>{{#link "contributions"}}{{t "activities"}}{{/link}}</li>
+        <li>{{link "approval_requests"}}</li>
+        <li>{{contact_details}}</li>
+        <li>{{change_password}}</li>
+      {{/if}}
+      {{#if settings.header_link_1_url}}<li><a href="{{settings.header_link_1_url}}">{{settings.header_link_1_text}}</a></li>{{/if}}
+      {{#if settings.header_link_2_url}}<li><a href="{{settings.header_link_2_url}}">{{settings.header_link_2_text}}</a></li>{{/if}}
+      {{#if settings.header_link_3_url}}<li><a href="{{settings.header_link_3_url}}">{{settings.header_link_3_text}}</a></li>{{/if}}
+      {{#if settings.show_community_link}}<li>{{link 'community'}}</li>{{/if}}
+      <li>{{link 'applications'}}</li>
+      <li>{{link 'service_catalog'}}</li>
+      {{#if settings.show_request_button}}<li>{{link 'new_request'}}</li>{{/if}}
+      <li>{{#link 'chat'}}{{t 'ask_ai'}}{{/link}}</li>
+      {{#if signed_in}}
+        <li>{{link "sign_out"}}</li>
+      {{else}}
+        <li>{{#link "sign_in" role="link"}}{{t 'sign_in'}}{{/link}}</li>
+      {{/if}}
+    </ul>
+  </nav>
 </header>

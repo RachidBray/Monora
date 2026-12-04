@@ -1,0 +1,187 @@
+// Monora: global type, links, focus and layout helpers. Everything reads the
+// --mn-* tokens from styles/_settings.scss.
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--mn-font-text);
+  font-size: var(--mn-font-size);
+  line-height: 1.6;
+  color: var(--mn-text);
+  background-color: var(--mn-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--mn-font-heading);
+  font-weight: var(--mn-heading-weight);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--mn-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+
+  &:hover {
+    color: var(--mn-link-hover);
+  }
+}
+
+// Links inside running text are underlined, unless the setting is off
+:root[data-links="underline"] :where(main, .mn-main) :where(p, td, dd) a:not([class]),
+:root[data-links="underline"] :where(.mn-prose, .article-body) li a:not([class]) {
+  text-decoration: underline;
+  text-decoration-color: var(--mn-border-strong);
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+::selection {
+  background-color: var(--mn-text);
+  color: var(--mn-bg);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--mn-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion="on"] {
+    scroll-behavior: smooth;
+  }
+}
+
+.mn-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// Layout
+.mn-container {
+  width: 100%;
+  max-width: calc(var(--mn-container) + 2 * var(--mn-gutter));
+  margin-inline: auto;
+  padding-inline: var(--mn-gutter);
+}
+
+.mn-section {
+  padding-block-start: var(--mn-section-space);
+}
+
+.mn-section--last {
+  padding-block-end: var(--mn-section-space);
+}
+
+.mn-section__title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+}
+
+// Icons drawn with strokes, like the mockups
+.mn-icon {
+  display: block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root[dir="rtl"] .mn-icon--dir {
+  transform: scaleX(-1);
+}
+
+// Buttons
+.mn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--mn-radius-btn);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--mn-dur-fast) ease, border-color var(--mn-dur-fast) ease, color var(--mn-dur-fast) ease;
+}
+
+.mn-btn--primary,
+.mn-btn--primary:visited {
+  background-color: var(--mn-accent);
+  color: var(--mn-on-accent);
+
+  &:hover {
+    background-color: var(--mn-accent-hover);
+    color: var(--mn-on-accent);
+  }
+}
+
+.mn-btn--ghost,
+.mn-btn--ghost:visited {
+  border-color: var(--mn-border-strong);
+  color: var(--mn-text);
+
+  &:hover {
+    border-color: var(--mn-text);
+    color: var(--mn-text);
+  }
+}
+
+.mn-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--mn-radius-btn);
+  background: none;
+  color: var(--mn-text);
+  cursor: pointer;
+  transition: background-color var(--mn-dur-fast) ease;
+
+  &:hover {
+    background-color: var(--mn-surface);
+  }
+
+  > svg {
+    grid-area: 1 / 1;
+  }
+}
+
+// Small press feedback, only with motion on
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion="on"] :is(.mn-btn, .mn-icon-btn):active {
+    transform: scale(0.97);
+  }
+}

@@ -47,7 +47,7 @@
 
   &-not-planned,
   &-closed {
-    background-color: #e9ebed;
+    background-color: var(--mn-surface-hover);
     color: $secondary-text-color;
   }
 

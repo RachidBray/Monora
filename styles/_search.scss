@@ -1,6 +1,6 @@
 /***** Search field *****/
 
-$icon-color: #777;
+$icon-color: var(--mn-text-muted);
 $padding-left: 40px;
 $padding-right: 20px;
 
@@ -23,14 +23,14 @@ $padding-right: 20px;
 
   input[type="search"], 
   .clear-button {
-    background-color: #fff;
+    background-color: var(--mn-bg);
     border-radius: 30px;
     border: none;
   }
 
   &-full input[type="search"], 
   &-full .clear-button {
-    border-color: #fff;
+    border-color: var(--mn-border);
   }
 
   input[type="search"] {
@@ -56,7 +56,7 @@ $padding-right: 20px;
     &:-webkit-autofill,
     &:-webkit-autofill:hover, 
     &:-webkit-autofill:focus {
-      -webkit-box-shadow: 0 0 0 1000px #fff inset;
+      -webkit-box-shadow: 0 0 0 1000px var(--mn-bg) inset;
     }
 
   }
@@ -73,7 +73,7 @@ $padding-right: 20px;
 
     &:hover {
       background-color: $brand_color;
-      color: #fff;
+      color: $brand_text_color;
     }
 
     &:focus {
