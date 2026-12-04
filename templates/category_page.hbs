@@ -33,36 +33,56 @@
     </nav>
   {{/if}}
 
-  <div id="main-content" class="mn-sections mn-sections--{{settings.category_layout}}">
-    {{#each sections}}
-      <section class="mn-sec mn-reveal" aria-labelledby="mn-sec-{{id}}">
-        <h2 class="mn-sec__title" id="mn-sec-{{id}}"><a href="{{url}}">{{name}}</a></h2>
-        {{#if articles}}
-          <ul class="mn-article-list" role="list">
-            {{#each articles}}
-              <li>
-                <a class="mn-article-link" href="{{url}}">
-                  <span>
-                    {{#if promoted}}<svg class="mn-icon mn-article-link__mark" width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="{{t 'promoted'}}"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>{{/if}}
-                    {{title}}
-                    {{#if internal}}<svg class="mn-icon mn-article-link__lock" width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="{{t 'internal'}}"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{{/if}}
-                  </span>
-                  <svg class="mn-icon mn-icon--dir" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  <div id="main-content">
+    {{#is settings.category_layout 'tiles'}}
+      {{!-- mn:tiles --}}
+      <ul class="mn-topics mn-topics--tiles mn-section-tiles" role="list" data-mn-topic-icons="{{settings.category_icons}}">
+        {{#each sections}}
+          <li class="mn-topic mn-reveal" data-mn-topic-id="{{id}}">
+            <span class="mn-topic__icon" data-mn-icon aria-hidden="true"></span>
+            <h2 class="mn-topic__title"><a class="mn-topic__link" href="{{url}}">{{name}}</a></h2>
+            {{#if description}}<p class="mn-topic__desc">{{excerpt description characters=120}}</p>{{/if}}
+            <p class="mn-topic__count">{{t 'show_all_articles' count=article_count}}</p>
+            <svg class="mn-icon mn-icon--dir mn-topic__arrow" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </li>
+        {{/each}}
+      </ul>
+      {{!-- /mn:tiles --}}
+    {{else}}
+      {{!-- mn:list --}}
+      <div class="mn-sections mn-sections--{{settings.category_layout}}">
+        {{#each sections}}
+          <section class="mn-sec mn-reveal" aria-labelledby="mn-sec-{{id}}">
+            <h2 class="mn-sec__title" id="mn-sec-{{id}}"><a href="{{url}}">{{name}}</a></h2>
+            {{#if articles}}
+              <ul class="mn-article-list" role="list">
+                {{#each articles}}
+                  <li>
+                    <a class="mn-article-link" href="{{url}}">
+                      <span>
+                        {{#if promoted}}<svg class="mn-icon mn-article-link__mark" width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="{{t 'promoted'}}"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>{{/if}}
+                        {{title}}
+                        {{#if internal}}<svg class="mn-icon mn-article-link__lock" width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="{{t 'internal'}}"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{{/if}}
+                      </span>
+                      <svg class="mn-icon mn-icon--dir" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </a>
+                  </li>
+                {{/each}}
+              </ul>
+              {{#if more_articles}}
+                <a class="mn-see-all" href="{{url}}">
+                  {{t 'show_all_articles' count=article_count}}
+                  <svg class="mn-icon mn-icon--dir" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </a>
-              </li>
-            {{/each}}
-          </ul>
-          {{#if more_articles}}
-            <a class="mn-see-all" href="{{url}}">
-              {{t 'show_all_articles' count=article_count}}
-              <svg class="mn-icon mn-icon--dir" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          {{/if}}
-        {{else}}
-          <p class="mn-empty">{{t 'empty'}}</p>
-        {{/if}}
-      </section>
-    {{/each}}
+              {{/if}}
+            {{else}}
+              <p class="mn-empty">{{t 'empty'}}</p>
+            {{/if}}
+          </section>
+        {{/each}}
+      </div>
+      {{!-- /mn:list --}}
+    {{/is}}
   </div>
 </div>
 

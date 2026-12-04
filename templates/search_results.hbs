@@ -162,16 +162,16 @@
       </ol>
       {{pagination}}
     {{else}}
-      <div class="mn-empty">
-        <span class="mn-empty__icon" aria-hidden="true">
+      <div class="mn-no-results">
+        <span class="mn-no-results__icon" aria-hidden="true">
           <svg class="mn-icon" width="28" height="28" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg>
         </span>
         {{#if query}}
-          <p class="mn-empty__text" data-mn-t="no_results_tips">Check the spelling, or try fewer or more general words.</p>
+          <p class="mn-no-results__text" data-mn-t="no_results_tips">Check the spelling, or try fewer or more general words.</p>
         {{else}}
-          <p class="mn-empty__text">{{t 'no_results_unified_enter_keywords'}}</p>
+          <p class="mn-no-results__text">{{t 'no_results_unified_enter_keywords'}}</p>
         {{/if}}
-        <div class="mn-empty__actions">
+        <div class="mn-no-results__actions">
           {{link 'new_request' class='mn-btn mn-btn--primary'}}
           {{#link 'help_center' class='mn-see-all'}}{{t 'go_to_help_center'}}<svg class="mn-icon mn-icon--dir" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{{/link}}
         </div>

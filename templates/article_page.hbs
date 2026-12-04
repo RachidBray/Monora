@@ -13,6 +13,7 @@
 </div>
 
 <div class="mn-container mn-doc-layout" id="article-container">
+  {{!-- mn:sidebar --}}
   {{#if settings.show_article_tree}}
     <nav class="mn-side-nav mn-tree-nav" aria-labelledby="mn-tree-title" data-mn-tree data-mn-current-section="{{section.id}}" data-mn-current-article="{{article.id}}">
       <details class="mn-disclosure mn-side-nav__panel" data-mn-side-details>
@@ -54,6 +55,7 @@
       </nav>
     {{/if}}
   {{/if}}
+  {{!-- /mn:sidebar --}}
 
   <article id="main-content" class="mn-doc" aria-labelledby="mn-doc-title">
     <header class="mn-doc__head">
@@ -92,6 +94,7 @@
       </div>
     </header>
 
+    {{!-- mn:toc-inline --}}
     {{#if settings.show_toc}}
       <details class="mn-disclosure mn-toc-inline" data-mn-toc hidden>
         <summary>
@@ -101,6 +104,7 @@
         <nav aria-label="On this page" data-mn-t-aria="on_this_page"><ul class="mn-toc-list" role="list" data-mn-toc-list></ul></nav>
       </details>
     {{/if}}
+    {{!-- /mn:toc-inline --}}
 
     <div class="mn-prose article-body" data-mn-doc-body>{{article.body}}</div>
 
@@ -275,12 +279,14 @@
     {{/if}}
   </article>
 
+  {{!-- mn:toc-column --}}
   {{#if settings.show_toc}}
     <nav class="mn-doc-toc" aria-labelledby="mn-toc-title" data-mn-toc hidden>
       <p class="mn-doc-toc__title" id="mn-toc-title" data-mn-t="on_this_page">On this page</p>
       <ul class="mn-toc-list" role="list" data-mn-toc-list></ul>
     </nav>
   {{/if}}
+  {{!-- /mn:toc-column --}}
 </div>
 
 {{#if settings.show_contact_block}}

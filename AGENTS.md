@@ -48,6 +48,7 @@ yarn i18n:update-translations --module=module-name
 ### Build System
 - **Rollup** compiles everything - outputs `script.js`, `style.css`, and ES module bundles in `assets/`
 - **Do not edit** `script.js`, `style.css`, or files in `assets/` directly - they are generated
+- **Do not edit** `templates/article_pages/` or `templates/category_pages/` - `bin/build-templates.mjs` builds them from `article_page.hbs` and `category_page.hbs` before each `yarn build`, using the `{{!-- mn:name --}}` markers in those files. Keep the markers when editing the main templates.
 - ES2015 only for `script.js` (no Babel) - avoid newer JavaScript features in `src/*.js` files
 
 ### Directory Structure

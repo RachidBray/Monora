@@ -10,6 +10,7 @@ import {
 import { initPopularSearches, initTopicIcons, initReveal } from "./home";
 import { initSideNav } from "./sideNav";
 import { initFilterLists } from "./search";
+import { initFaq, initHashTargets } from "./content";
 import {
   initToc,
   initReadTime,
@@ -33,6 +34,7 @@ window.addEventListener("DOMContentLoaded", () => {
   initSideNav();
   initSideDetails();
   initTree();
+  initFaq();
   initTabs();
   initCodeBlocks();
   initTables();
@@ -41,5 +43,6 @@ window.addEventListener("DOMContentLoaded", () => {
   initCopyLink();
   initPager();
   initFilterLists();
+  initHashTargets();
   initReveal();
 });

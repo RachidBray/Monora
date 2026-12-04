@@ -1,0 +1,90 @@
+{{!-- Built from category_page.hbs by bin/build-templates.mjs. Edit category_page.hbs instead: yarn build writes this file again. --}}
+<div class="mn-subbar">
+  <div class="mn-container mn-subbar__inner">
+    {{breadcrumbs}}
+    <div class="mn-subbar__search mn-search-box mn-search-box--sm"{{#unless settings.search_placeholder}} data-mn-t-placeholder="search_for_answers"{{/unless}}>
+      <svg class="mn-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg>
+      {{#if settings.search_placeholder}}
+        {{search scoped=settings.scoped_kb_search submit=false class='mn-search' placeholder=settings.search_placeholder}}
+      {{else}}
+        {{search scoped=settings.scoped_kb_search submit=false class='mn-search'}}
+      {{/if}}
+    </div>
+  </div>
+</div>
+
+<div class="mn-container mn-page-head" data-mn-topic-icons="{{settings.category_icons}}">
+  <span class="mn-page-icon" data-mn-topic-id="{{category.id}}" aria-hidden="true"><span data-mn-icon></span></span>
+  <h1 class="mn-page-title">{{category.name}}</h1>
+  {{#if category.description}}
+    <p class="mn-page-lead">{{category.description}}</p>
+  {{/if}}
+</div>
+
+<div class="mn-container mn-with-sidebar{{#unless settings.show_side_nav}} mn-with-sidebar--none{{/unless}}">
+  {{#if settings.show_side_nav}}
+    <nav class="mn-side-nav" aria-labelledby="mn-side-nav-title" data-mn-side-nav="categories" data-mn-current-id="{{category.id}}" hidden>
+      <details class="mn-disclosure mn-side-nav__panel" data-mn-side-details>
+        <summary>
+          <span id="mn-side-nav-title">{{t 'categories'}}</span>
+          <svg class="mn-icon mn-disclosure__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <ul class="mn-side-nav__list" role="list"></ul>
+      </details>
+    </nav>
+  {{/if}}
+
+  <div id="main-content">
+    <div class="mn-sections mn-sections--two">
+      {{#each sections}}
+        <section class="mn-sec mn-reveal" aria-labelledby="mn-sec-{{id}}">
+          <h2 class="mn-sec__title" id="mn-sec-{{id}}"><a href="{{url}}">{{name}}</a></h2>
+          {{#if articles}}
+            <ul class="mn-article-list" role="list">
+              {{#each articles}}
+                <li>
+                  <a class="mn-article-link" href="{{url}}">
+                    <span>
+                      {{#if promoted}}<svg class="mn-icon mn-article-link__mark" width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="{{t 'promoted'}}"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>{{/if}}
+                      {{title}}
+                      {{#if internal}}<svg class="mn-icon mn-article-link__lock" width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="{{t 'internal'}}"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{{/if}}
+                    </span>
+                    <svg class="mn-icon mn-icon--dir" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                  </a>
+                </li>
+              {{/each}}
+            </ul>
+            {{#if more_articles}}
+              <a class="mn-see-all" href="{{url}}">
+                {{t 'show_all_articles' count=article_count}}
+                <svg class="mn-icon mn-icon--dir" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            {{/if}}
+          {{else}}
+            <p class="mn-empty">{{t 'empty'}}</p>
+          {{/if}}
+        </section>
+      {{/each}}
+    </div>
+  </div>
+</div>
+
+{{#if settings.show_contact_block}}
+  <section class="mn-section mn-section--last mn-contact" aria-labelledby="mn-contact-title">
+    <div class="mn-container">
+      <div class="mn-panel mn-reveal">
+        <div>
+          <h2 class="mn-panel__title" id="mn-contact-title" data-mn-t="still_need_help">Still need help?</h2>
+          {{#if settings.contact_text}}
+            <p class="mn-panel__text">{{settings.contact_text}}</p>
+          {{else}}
+            <p class="mn-panel__text" data-mn-t="contact_text">Our team is here to help. Send us a request and we'll get back to you.</p>
+          {{/if}}
+        </div>
+        <div class="mn-panel__actions">
+          {{#link 'new_request' class='mn-btn mn-btn--primary'}}{{t 'submit_a_request'}}{{/link}}
+        </div>
+      </div>
+    </div>
+  </section>
+{{/if}}

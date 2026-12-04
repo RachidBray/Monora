@@ -34,4 +34,4 @@ jobs:
       - name: Build
         run: yarn build
       - name: Generated files are up to date
-        run: git diff --exit-code -- script.js style.css assets
+        run: git diff --exit-code -- script.js style.css assets templates/article_pages templates/category_pages

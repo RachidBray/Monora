@@ -1,0 +1,292 @@
+{{!-- Built from article_page.hbs by bin/build-templates.mjs. Edit article_page.hbs instead: yarn build writes this file again. --}}
+<div class="mn-subbar">
+  <div class="mn-container mn-subbar__inner">
+    {{breadcrumbs}}
+    <div class="mn-subbar__search mn-search-box mn-search-box--sm"{{#unless settings.search_placeholder}} data-mn-t-placeholder="search_for_answers"{{/unless}}>
+      <svg class="mn-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg>
+      {{#if settings.search_placeholder}}
+        {{search scoped=settings.scoped_kb_search submit=false class='mn-search' placeholder=settings.search_placeholder}}
+      {{else}}
+        {{search scoped=settings.scoped_kb_search submit=false class='mn-search'}}
+      {{/if}}
+    </div>
+  </div>
+</div>
+
+<div class="mn-container mn-doc-layout" id="article-container">
+  {{!-- mn:sidebar --}}
+  {{#if settings.show_article_tree}}
+    <nav class="mn-side-nav mn-tree-nav" aria-labelledby="mn-tree-title" data-mn-tree data-mn-current-section="{{section.id}}" data-mn-current-article="{{article.id}}">
+      <details class="mn-disclosure mn-side-nav__panel" data-mn-side-details>
+        <summary>
+          <span id="mn-tree-title" data-mn-side-nav-title>{{section.name}}</span>
+          <svg class="mn-icon mn-disclosure__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <ul class="mn-tree" role="list" data-mn-tree-list>
+          <li>
+            <details class="mn-disclosure" open data-mn-tree-section="{{section.id}}">
+              <summary><svg class="mn-icon mn-disclosure__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>{{section.name}}</span></summary>
+              <ul role="list">
+                {{#each section.articles}}
+                  <li><a href="{{url}}"{{#is id ../article.id}} aria-current="page"{{/is}}>{{title}}</a></li>
+                {{/each}}
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </nav>
+  {{else}}
+    {{#if settings.show_articles_in_section}}
+      <nav class="mn-side-nav" aria-labelledby="mn-section-articles-title">
+        <details class="mn-disclosure mn-side-nav__panel" data-mn-side-details>
+          <summary>
+            <span id="mn-section-articles-title">{{t 'articles_in_section'}}</span>
+            <svg class="mn-icon mn-disclosure__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <ul class="mn-side-nav__list" role="list">
+            {{#each section.articles}}
+              <li><a href="{{url}}"{{#is id ../article.id}} aria-current="page"{{/is}}>{{title}}</a></li>
+            {{/each}}
+          </ul>
+          {{#if section.more_articles}}
+            <a class="mn-see-all" href="{{section.url}}">{{t 'see_more'}}</a>
+          {{/if}}
+        </details>
+      </nav>
+    {{/if}}
+  {{/if}}
+  {{!-- /mn:sidebar --}}
+
+  <article id="main-content" class="mn-doc" aria-labelledby="mn-doc-title">
+    <header class="mn-doc__head">
+      <h1 class="mn-doc__title" id="mn-doc-title">
+        {{article.title}}
+        {{#if article.internal}}<svg class="mn-icon mn-article-link__lock" width="22" height="22" viewBox="0 0 24 24" role="img" aria-label="{{t 'internal'}}"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{{/if}}
+      </h1>
+      <div class="mn-doc__meta">
+        {{#if settings.show_article_author}}
+          <span class="mn-doc__author">
+            <img src="{{article.author.avatar_url}}" alt="" class="user-avatar" />
+            {{#link 'user_profile' id=article.author.id}}{{article.author.name}}{{/link}}
+          </span>
+        {{/if}}
+        {{#if settings.show_updated_date}}
+          <span>
+            {{#is article.created_at article.edited_at}}
+              {{date article.created_at timeago=true}}
+            {{else}}
+              {{t 'updated'}} {{date article.edited_at timeago=true}}
+            {{/is}}
+          </span>
+        {{/if}}
+        {{#if settings.show_read_time}}
+          <span data-mn-read-time hidden></span>
+        {{/if}}
+        <div class="mn-doc__actions">
+          {{#if settings.show_follow_article}}
+            <div class="mn-subscribe">{{subscribe}}</div>
+          {{/if}}
+          <button class="mn-icon-btn" type="button" aria-label="Copy link" data-mn-t-aria="copy_link" data-mn-copy-link>
+            <svg class="mn-icon mn-copy-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
+            <svg class="mn-icon mn-done-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <div class="mn-prose article-body mn-faq" data-mn-doc-body>{{article.body}}</div>
+
+    {{#if (compare article.content_tags.length ">" 0)}}
+      <section class="mn-doc__tags content-tags">
+        <p>{{t 'content_tags_label'}}</p>
+        <ul class="content-tag-list" role="list">
+          {{#each article.content_tags}}
+            <li class="content-tag-item" data-content-tag-id="{{id}}">{{#link "search_result" content_tag_id=id}}{{name}}{{/link}}</li>
+          {{/each}}
+        </ul>
+      </section>
+    {{/if}}
+
+    {{#if attachments}}
+      <ul class="mn-attachments" role="list" aria-label="{{t 'attachments_heading'}}">
+        {{#each attachments}}
+          <li>
+            <svg class="mn-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 7v9a2 2 0 0 1-4 0V6a3 3 0 0 1 6 0v10a5 5 0 0 1-10 0V8"/></svg>
+            <a href="{{url}}" target="_blank" rel="noopener">{{name}}</a>
+            <span class="mn-attachments__size">{{size}}</span>
+          </li>
+        {{/each}}
+      </ul>
+    {{/if}}
+
+    <footer class="mn-doc-foot">
+      {{#with article}}
+        <div class="mn-vote" role="group" aria-labelledby="mn-vote-question">
+          <p class="mn-vote__question" id="mn-vote-question">{{t 'was_this_article_helpful'}}</p>
+          <div class="mn-vote__buttons">
+            {{vote 'up' class='mn-btn mn-btn--ghost mn-vote__button' selected_class='is-selected'}}
+            {{vote 'down' class='mn-btn mn-btn--ghost mn-vote__button' selected_class='is-selected'}}
+          </div>
+          <small class="mn-vote__count">{{vote 'label' class='article-vote-label'}}</small>
+        </div>
+      {{/with}}
+
+      {{#if settings.show_prev_next}}
+        <nav class="mn-pager" aria-label="{{t 'articles_in_section'}}" data-mn-pager data-mn-current-article="{{article.id}}" data-mn-label-prev="{{t 'pagination_previous'}}" data-mn-label-next="{{t 'pagination_next'}}" hidden>
+          <ol hidden data-mn-pager-source>
+            {{#each section.articles}}<li><a href="{{url}}" data-mn-id="{{id}}">{{title}}</a></li>{{/each}}
+          </ol>
+        </nav>
+      {{/if}}
+
+      {{#if settings.show_article_sharing}}
+        <div class="mn-share">{{share}}</div>
+      {{/if}}
+
+      <div class="mn-more">
+        {{#if settings.show_related_articles}}
+          <div class="mn-more__block">{{related_articles}}</div>
+        {{/if}}
+        {{#if settings.show_recently_viewed_articles}}
+          <div class="mn-more__block">{{recent_articles}}</div>
+        {{/if}}
+      </div>
+    </footer>
+
+    {{#if settings.show_article_comments}}
+      <div class="article-comments mn-comments" id="article-comments">
+        <section class="comments">
+          <header class="comment-overview">
+            <h2 class="comment-heading">{{t 'comments'}}</h2>
+            <p class="comment-callout">{{t 'comments_count' count=article.comment_count}}</p>
+            {{#if comments}}
+              <div class="dropdown comment-sorter">
+                <button class="dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">
+                  {{t 'sort_by'}}
+                  <svg class="mn-icon dropdown-chevron-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <span class="dropdown-menu" role="menu">
+                  {{#each comment_sorters}}
+                    <a aria-checked="{{selected}}" href="{{url}}" role="menuitemradio">{{name}}</a>
+                  {{/each}}
+                </span>
+              </div>
+            {{/if}}
+          </header>
+
+          <ul id="comments" class="comment-list">
+            {{#each comments}}
+              <li id="{{anchor}}" class="comment">
+                <div class="comment-wrapper">
+                  <div class="comment-info">
+                    <div class="comment-author">
+                      <div class="avatar comment-avatar">
+                        {{#if author.agent}}
+                          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" aria-hidden="true" viewBox="0 0 12 12" class="icon-agent" aria-label="{{t 'team_member' name=author.name}}">
+                            <path fill="currentColor" d="M6 0C2.7 0 0 2.7 0 6s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zm0 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm2.3 7H3.7c-.3 0-.4-.3-.3-.5C3.9 7.6 4.9 7 6 7s2.1.6 2.6 1.5c.1.2 0 .5-.3.5z"/>
+                          </svg>
+                        {{/if}}
+                        <img src="{{author.avatar_url}}" alt="" class="user-avatar"/>
+                      </div>
+                      <div class="comment-meta">
+                        <span title="{{author.name}}" id="{{anchor}}-author">{{#link 'user_profile' id=author.id}}{{author.name}}{{/link}}</span>
+                        <ul aria-label="{{t 'badges'}}" class="community-badge-titles">
+                          {{#each (filter author.badges on="category_slug" equals="titles")}}
+                            <li class="community-badge community-badge-title" title="{{description}}" aria-label="{{name}}">{{name}}</li>
+                          {{/each}}
+                        </ul>
+                        <div class="meta-group meta-group-opposite">
+                          {{#if editor}}
+                            <span class="meta-data">{{date edited_at timeago=true}}</span>
+                            <span class="meta-data">{{t 'edited'}}</span>
+                          {{else}}
+                            <span class="meta-data">{{date created_at timeago=true}}</span>
+                          {{/if}}
+                        </div>
+                        <ul aria-label="{{t 'badges'}}" class="community-badge-achievements">
+                          {{#each (slice (filter author.badges on="category_slug" equals="achievements") 0 4)}}
+                            <li class="community-badge community-badge-achievement">
+                              <img src="{{icon_url}}" alt="{{name}}" title="{{name}} | {{description}}" />
+                            </li>
+                          {{/each}}
+                          {{#if (compare (calc author.badges.length "-" 4) ">" 0)}}
+                            <li class="community-badge community-badge-achievement">
+                              <a href="{{page_path "user_profile" id=author.id filter_by="badges"}}" class="community-badge-achievements-rest" aria-label="{{t 'more_awards_to' count=(calc author.badges.length "-" 4) name=author.name}}">
+                                {{t 'plus_more' count=(calc author.badges.length "-" 4)}}
+                              </a>
+                            </li>
+                          {{/if}}
+                        </ul>
+                      </div>
+                      <div class="comment-labels">
+                        {{#with ticket}}
+                          <a href="{{url}}" target="_zendesk_lotus" class="status-label escalation-badge">{{t 'request'}}{{id}}</a>
+                        {{/with}}
+                        {{#if pending}}
+                          <span class="comment-pending status-label status-label-pending-moderation">{{t 'pending_approval'}}</span>
+                        {{/if}}
+                      </div>
+                    </div>
+                    <section class="comment-body" id="{{anchor}}-body">{{body}}</section>
+                  </div>
+
+                  <div class="comment-actions-container">
+                    <div class="comment-vote vote" role="group">
+                      {{#vote 'up' role='radio' class='vote-up' selected_class='vote-voted' aria-describedby=(concat anchor "-author " anchor "-body")}}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 6.5l3.6 3.6c.2.2.5.2.7 0L12 6.5"/></svg>
+                      {{/vote}}
+                      {{vote 'sum' class='vote-sum'}}
+                      {{#vote 'down' role='radio' class='vote-down' selected_class='vote-voted' aria-describedby=(concat anchor "-author " anchor "-body")}}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 6.5l3.6 3.6c.2.2.5.2.7 0L12 6.5"/></svg>
+                      {{/vote}}
+                    </div>
+                    <div class="comment-actions actions">
+                      {{#actions}}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16"><circle cx="3" cy="8" r="1.2" fill="currentColor"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="13" cy="8" r="1.2" fill="currentColor"/></svg>
+                      {{/actions}}
+                    </div>
+                  </div>
+                </div>
+              </li>
+            {{/each}}
+          </ul>
+
+          {{pagination}}
+
+          {{#form 'comment' class='comment-form hbs-form'}}
+            <div class="avatar comment-avatar">{{user_avatar class='user-avatar'}}</div>
+            <div class="comment-container">
+              {{wysiwyg 'body'}}
+              <div class="comment-form-controls">{{input type='submit' class="mn-btn mn-btn--primary"}}</div>
+            </div>
+          {{/form}}
+
+          <p class="comment-callout">{{comment_callout}}</p>
+        </section>
+      </div>
+    {{/if}}
+  </article>
+
+</div>
+
+{{#if settings.show_contact_block}}
+  <section class="mn-section mn-section--last mn-contact" aria-labelledby="mn-contact-title">
+    <div class="mn-container">
+      <div class="mn-panel">
+        <div>
+          <h2 class="mn-panel__title" id="mn-contact-title" data-mn-t="still_need_help">Still need help?</h2>
+          {{#if settings.contact_text}}
+            <p class="mn-panel__text">{{settings.contact_text}}</p>
+          {{else}}
+            <p class="mn-panel__text" data-mn-t="contact_text">Our team is here to help. Send us a request and we'll get back to you.</p>
+          {{/if}}
+        </div>
+        <div class="mn-panel__actions">
+          {{#link 'new_request' class='mn-btn mn-btn--primary'}}{{t 'submit_a_request'}}{{/link}}
+        </div>
+      </div>
+    </div>
+  </section>
+{{/if}}

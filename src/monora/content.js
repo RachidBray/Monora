@@ -1,0 +1,112 @@
+// Article content blocks that need script: FAQ questions that open and
+// close, and opening whatever a link's #anchor points to.
+//
+// FAQ: any `.mn-faq` element in an article (or the whole article with the
+// FAQ template). Its first heading level among direct children (h2, h3 or
+// h4) is the question level; everything up to the next question is the
+// answer. Without script, questions and answers simply show in full.
+
+const CHEVRON =
+  '<svg class="mn-icon mn-faq__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+let faqCount = 0;
+
+function buildFaq(container) {
+  const first = container.querySelector(
+    ":scope > h2, :scope > h3, :scope > h4"
+  );
+  if (!first) return;
+  const level = Number(first.tagName.charAt(1));
+  let answer = null;
+
+  Array.prototype.slice.call(container.children).forEach((child) => {
+    const match = /^H([1-6])$/.exec(child.tagName);
+    const childLevel = match ? Number(match[1]) : 0;
+
+    if (childLevel === level) {
+      faqCount += 1;
+      const id = "mn-faq-" + faqCount;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "mn-faq__toggle";
+      button.id = id + "-q";
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-controls", id + "-a");
+      // Links can't sit inside a button: keep their text only
+      child.querySelectorAll("a").forEach((link) => {
+        link.replaceWith(document.createTextNode(link.textContent));
+      });
+      while (child.firstChild) button.appendChild(child.firstChild);
+      button.insertAdjacentHTML("beforeend", CHEVRON);
+      child.appendChild(button);
+      child.classList.add("mn-faq__question");
+
+      answer = document.createElement("div");
+      answer.className = "mn-faq__answer";
+      answer.id = id + "-a";
+      answer.setAttribute("hidden", "until-found");
+      // Find in page opens the answer that holds the match
+      answer.addEventListener("beforematch", () => setOpen(button, true));
+      child.after(answer);
+      button.addEventListener("click", () =>
+        setOpen(button, button.getAttribute("aria-expanded") !== "true")
+      );
+    } else if (childLevel && childLevel < level) {
+      // A higher heading ends the FAQ part
+      answer = null;
+    } else if (answer && child !== answer) {
+      answer.appendChild(child);
+    }
+  });
+  container.classList.add("is-ready");
+}
+
+function setOpen(button, open) {
+  const answer = document.getElementById(button.getAttribute("aria-controls"));
+  button.setAttribute("aria-expanded", String(open));
+  if (!answer) return;
+  if (open) answer.removeAttribute("hidden");
+  else answer.setAttribute("hidden", "until-found");
+}
+
+export function initFaq() {
+  document
+    .querySelectorAll("[data-mn-doc-body].mn-faq, [data-mn-doc-body] .mn-faq")
+    .forEach(buildFaq);
+}
+
+// Opens closed answers, accordions and tabs around the #anchor target
+function revealTarget() {
+  if (!window.location.hash) return;
+  let target = null;
+  try {
+    target = document.getElementById(
+      decodeURIComponent(window.location.hash.slice(1))
+    );
+  } catch (error) {
+    return;
+  }
+  if (!target) return;
+  const question = target.closest(".mn-faq__question");
+  if (question) {
+    const button = question.querySelector(".mn-faq__toggle");
+    if (button) setOpen(button, true);
+  }
+  let node = target.parentElement;
+  while (node) {
+    if (node.classList.contains("mn-faq__answer")) {
+      const button = document.querySelector(
+        '[aria-controls="' + node.id + '"]'
+      );
+      if (button) setOpen(button, true);
+    }
+    if (node.tagName === "DETAILS") node.open = true;
+    node = node.parentElement;
+  }
+  target.scrollIntoView();
+}
+
+export function initHashTargets() {
+  revealTarget();
+  window.addEventListener("hashchange", revealTarget);
+}

@@ -58,6 +58,7 @@ The preview shows your local files on a real help center, only in your browser. 
 |---|---|
 | `manifest.json` | Theme name, version and the settings shown in the theme editor |
 | `templates/` | Page templates (Curlybars, a subset of Handlebars) |
+| `templates/article_pages/`, `templates/category_pages/` | Alternate templates (full width, FAQ, release notes; tiles, article lists), built from `article_page.hbs` and `category_page.hbs` by `bin/build-templates.mjs` on each `yarn build`. Edit the main templates, not these. |
 | `styles/` | SCSS, compiled into `style.css` |
 | `src/` | JavaScript: `src/*.js` becomes `script.js`, `src/modules/` holds the React modules (request form, request list, service catalog, approvals) |
 | `assets/` | Fonts, images and the generated module bundles |
