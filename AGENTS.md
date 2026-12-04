@@ -4,7 +4,14 @@ This file provides guidance to AI coding agents when working with code in this r
 
 ## Overview
 
-Copenhagen Theme is the default Zendesk Guide (Help Center) theme. It's a Curlybars-based theme with React components for complex UI elements, built using Rollup and SCSS.
+Monora is a Zendesk Guide (Help Center) theme for the Zendesk Marketplace. It's a Curlybars-based theme with React components for complex UI elements, built using Rollup and SCSS.
+
+### This theme
+- It started from Zendesk's open-source Copenhagen theme (Apache-2.0). The `upstream` remote is `zendesk/copenhagen_theme`; see `MAINTAINING.md` for taking in new releases.
+- Do not add the base theme's name anywhere except `NOTICE`, `MAINTAINING.md` and this file. Buyers of the source code see everything else.
+- Keep the product name in `manifest.json`, `package.json`, `README.md`, `NOTICE` and `CHANGELOG.md` only, so renaming stays easy.
+- Fonts are self-hosted in `assets/` and declared in `styles/_fonts.scss`. Never load fonts or other assets from third-party CDNs.
+- Target WCAG 2.2 AA. Respect `prefers-reduced-motion`, and keep right-to-left languages working.
 
 ## Common Commands
 
@@ -74,9 +81,9 @@ t("key", "Default English value");
 Translations stored in `src/modules/[module]/translations/`.
 
 ### Translations: what goes where
-- `translations.yml` (repo root) is only for strings referenced by `manifest.json` (theme settings labels/descriptions shown in the Settings panel). Don't add template or React strings here.
-- In Curlybars templates (`templates/*.hbs`), the `{{t "key"}}` helper only resolves keys that Help Center exposes to the theme's `t` helper. A new key must be added there first; defining it in `translations.yml` or a module's `translations/` folder does not make it available to `{{t}}`.
-- React component strings live in `src/modules/[module]/translations/` and are loaded via `react-i18next` (see README for the extraction/update workflow).
+- Theme settings labels/descriptions (used by `manifest.json`) live in `translations/*.json`. Edit those files directly; there is no `translations.yml`.
+- In Curlybars templates (`templates/*.hbs`), the `{{t "key"}}` helper only resolves keys that Help Center exposes to the theme's `t` helper. A new key must be added there first; defining it in `translations/*.json` or a module's `translations/` folder does not make it available to `{{t}}`.
+- React component strings live in `src/modules/[module]/translations/` and are loaded via `react-i18next` (see `MAINTAINING.md` for the extraction/update workflow).
 
 ## File Naming Conventions
 

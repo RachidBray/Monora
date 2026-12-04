@@ -1,14 +1,15 @@
 {
-  "name": "copenhagen_theme",
+  "name": "monora-theme",
+  "private": true,
   "version": "1.0.0",
-  "repository": "git@github.com:zendesk/copenhagen_theme.git",
   "scripts": {
     "start": "concurrently -k -r 'rollup -c -w' 'wait-on script.js style.css && zcli themes:preview'",
     "build": "NODE_ENV=production rollup -c",
+    "package": "rm -f theme.zip && zip -rq theme.zip manifest.json script.js style.css thumbnail.png templates assets settings translations -x '*.DS_Store' '*/.gitkeep'",
+    "package:source": "git archive --format=zip -o theme-source.zip HEAD",
     "prebuild": "rm -f assets/*-bundle.js",
     "eslint": "eslint src",
     "prepare": "husky install",
-    "download-locales": "node ./bin/update-translations",
     "test": "TZ=UTC jest",
     "test-a11y": "node bin/lighthouse/index.js",
     "i18n:extract": "node bin/extract-strings.mjs",

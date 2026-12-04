@@ -14,3 +14,6 @@ coverage/
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Zips built by `yarn package` and `yarn package:source`
+*.zip

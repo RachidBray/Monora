@@ -1,3 +1,15 @@
 script.js linguist-generated
 style.css linguist-generated
 assets/** linguist-generated
+
+# Our versions win when merging upstream releases (needs: git config merge.ours.driver true)
+CHANGELOG.md merge=ours
+README.md merge=ours
+
+# Internal files left out of `yarn package:source`
+.gitattributes export-ignore
+.github/** export-ignore
+.husky/** export-ignore
+AGENTS.md export-ignore
+CLAUDE.md export-ignore
+MAINTAINING.md export-ignore

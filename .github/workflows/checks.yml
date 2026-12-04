@@ -2,77 +2,34 @@ name: Checks
 
 on:
   pull_request:
-    branches:
-      - "*"
   push:
     branches:
-      - master
-      - beta
+      - main
 
 jobs:
-  commitlint:
-    name: Lint commit messages
-    if: ${{ github.event_name == 'pull_request' }}
+  checks:
+    name: Lint, test and build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: zendesk/checkout@v3
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - name: Setup Node.js
-        uses: zendesk/setup-node@v3
-        with:
-          node-version-file: '.nvmrc'
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
-      - name: Lint all commit messages
-        run: yarn commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}
-  lint:
-    name: Lint JS files
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: zendesk/checkout@v3
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Setup Node.js
-        uses: zendesk/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version-file: '.nvmrc'
+          node-version-file: ".nvmrc"
+      - name: Enable Corepack
+        run: corepack enable
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
-      - name: ESlint
-        run: yarn eslint
-  test:
-    name: Test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: zendesk/checkout@v3
-        with:
-          persist-credentials: false
-      - name: Setup Node.js
-        uses: zendesk/setup-node@v3
-        with:
-          node-version-file: '.nvmrc'
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: yarn install --immutable
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "1"
+      - name: Lint
+        run: yarn eslint src
       - name: Test
         run: yarn test
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: zendesk/checkout@v3
-        with:
-          persist-credentials: false
-      - name: Setup Node.js
-        uses: zendesk/setup-node@v3
-        with:
-          node-version-file: '.nvmrc'
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
       - name: Build
         run: yarn build
+      - name: Generated files are up to date
+        run: git diff --exit-code -- script.js style.css assets
