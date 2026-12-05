@@ -384,7 +384,8 @@
 
 // Pagination from the {{pagination}} helper
 .mn-with-sidebar .pagination,
-.mn-results .pagination {
+.mn-results .pagination,
+.mn-paged .pagination {
   margin: 2rem 0 0;
   text-align: start;
 

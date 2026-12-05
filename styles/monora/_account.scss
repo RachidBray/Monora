@@ -1,0 +1,84 @@
+// Monora: pages that keep the base markup (a post, new post, a request,
+// the profile, contributions and following). Spacing, headings, tabs,
+// panels and fields in Monora's style.
+
+// Headings that sit under the breadcrumb bar
+.post-container,
+.request-title,
+.form-header {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.request-title {
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.form-header {
+  margin-bottom: 2rem;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.post-title h1 {
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+// Request details panel
+@media (min-width: 1024px) {
+  .request-sidebar {
+    padding: 0.5rem 1.5rem 1rem;
+    border-radius: var(--mn-radius);
+    background-color: var(--mn-surface);
+  }
+}
+
+.post-sidebar {
+  border-radius: var(--mn-radius);
+}
+
+// Tabs over the profile, contributions and following pages: a line,
+// not a grey band
+.my-activities-nav,
+.profile-nav {
+  border-bottom: 1px solid var(--mn-border);
+  background-color: transparent;
+}
+
+.my-activities-header h1 {
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.my-activities-header {
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.profile-header {
+  background-color: var(--mn-surface);
+}
+
+// Base form fields (new post, profile editing)
+.form-field input,
+.form-field input[type="text"],
+.form-field textarea,
+.form-field .nesty-input {
+  border-color: var(--mn-border-strong);
+  border-radius: var(--mn-radius-input);
+}
+
+.form-field input,
+.form-field .nesty-input {
+  min-height: 2.75rem;
+}
+
+.form-field input:focus,
+.form-field input[type="text"]:focus,
+.form-field textarea:focus,
+.form-field .nesty-input:focus {
+  border-color: var(--mn-text);
+  box-shadow: 0 0 0 1px var(--mn-text);
+}

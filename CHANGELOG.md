@@ -17,4 +17,6 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - Content blocks for authors, on every Zendesk plan: FAQ (questions that open and close, findable with the browser's find, linkable by anchor) and release notes (a timeline of versions), plus styles for highlights and image captions.
 - Alternate templates, built from the main ones: full width, FAQ and release notes for articles; tiles and article lists for categories. The sections layout setting has a tiles option for all plans.
 - Fix: an empty section on a category or section page no longer takes the search page's empty-state style.
+- The search button shows an arrow next to its label (only the arrow on phones).
+- Community pages in Monora's design: topics as tiles, a Topics/All posts switch, filters as chips, posts with their status, votes and comments, featured posts, recent activity and a "suggest a new post" panel. The post, new post, request, requests, profile, contributions and following pages get the breadcrumb bar, headings, tabs, panels and fields in the same style, and the error page offers a search.
 - `yarn package` builds the theme zip for import, and `yarn package:source` builds the source zip.

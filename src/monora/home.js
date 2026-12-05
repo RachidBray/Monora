@@ -29,10 +29,11 @@ export function initTopicIcons() {
   const lists = document.querySelectorAll("[data-mn-topic-icons]");
   lists.forEach((list) => {
     const map = parseIconSetting(list.getAttribute("data-mn-topic-icons"));
+    const fallback = list.getAttribute("data-mn-icon-default") || DEFAULT_ICON;
     list.querySelectorAll("[data-mn-topic-id]").forEach((topic) => {
       const slot = topic.querySelector("[data-mn-icon]");
       if (!slot) return;
-      const name = map[topic.getAttribute("data-mn-topic-id")] || DEFAULT_ICON;
+      const name = map[topic.getAttribute("data-mn-topic-id")] || fallback;
       slot.innerHTML = iconSvg(name, 24);
     });
   });

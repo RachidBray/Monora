@@ -9,7 +9,7 @@ import {
 } from "./header";
 import { initPopularSearches, initTopicIcons, initReveal } from "./home";
 import { initSideNav } from "./sideNav";
-import { initFilterLists } from "./search";
+import { initFilterLists, initSearchButtons } from "./search";
 import { initFaq, initHashTargets } from "./content";
 import {
   initToc,
@@ -24,6 +24,7 @@ import {
 } from "./article";
 
 window.addEventListener("DOMContentLoaded", () => {
+  initSearchButtons();
   applyTranslations();
   initModeToggle();
   initNotice();

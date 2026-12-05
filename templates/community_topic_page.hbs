@@ -1,132 +1,105 @@
-<div class="container-divider"></div>
-<div class="container">
-   <div class="sub-nav">
+<div class="mn-subbar">
+  <div class="mn-container mn-subbar__inner">
     {{breadcrumbs}}
-    <div class="search-container">
-      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="search-icon" aria-hidden="true">
-        <circle cx="4.5" cy="4.5" r="4" fill="none" stroke="currentColor"/>
-        <path stroke="currentColor" stroke-linecap="round" d="M11 11L7.5 7.5"/>
-      </svg>
-      {{search scoped=settings.scoped_community_search submit=false}}
+    <div class="mn-subbar__search mn-search-box mn-search-box--sm"{{#unless settings.search_placeholder}} data-mn-t-placeholder="search_for_answers"{{/unless}}>
+      <svg class="mn-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg>
+      {{#if settings.search_placeholder}}
+        {{search scoped=settings.scoped_community_search submit=false class='mn-search' placeholder=settings.search_placeholder}}
+      {{else}}
+        {{search scoped=settings.scoped_community_search submit=false class='mn-search'}}
+      {{/if}}
     </div>
   </div>
+</div>
 
-  <header class="page-header">
-    <h1>
-      {{topic.name}}
-      {{#if topic.internal}}
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" focusable="false" viewBox="0 0 16 16" class="icon-lock" title="{{t 'internal'}}">
-          <rect width="12" height="9" x="2" y="7" fill="currentColor" rx="1" ry="1"/>
-          <path fill="none" stroke="currentColor" d="M4.5 7.5V4a3.5 3.5 0 017 0v3.5"/>
-        </svg>
-      {{/if}}
-    </h1>
-    <span class="post-to-community">
-      {{link 'new_post' topic_id=topic.id class='button button-large'}}
-    </span>
-  </header>
-  <div class="community-header">
-    <p class="page-header-description">{{topic.description}}</p>
+<div class="mn-container mn-page-head">
+  <h1 class="mn-page-title">
+    {{topic.name}}
+    {{#if topic.internal}}<svg class="mn-icon mn-article-link__lock" width="22" height="22" viewBox="0 0 24 24" role="img" aria-label="{{t 'internal'}}"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{{/if}}
+  </h1>
+  {{#if topic.description}}
+    <p class="mn-page-lead">{{topic.description}}</p>
+  {{/if}}
+  <div class="mn-page-actions mn-page-actions--row">
+    {{link 'new_post' topic_id=topic.id class='mn-btn mn-btn--primary'}}
     {{#if settings.show_follow_topic}}
-      <div class="community-follow">
-        {{subscribe}}
-      </div>
+      <div class="mn-subscribe">{{subscribe}}</div>
     {{/if}}
   </div>
+</div>
 
-  <div class="topic-header">
-    <span class="topic-filters">
+<div class="mn-container mn-community">
+  <div class="mn-toolbar">
+    <div class="mn-filters-row">
       <span class="dropdown">
-        <button class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+        <button class="dropdown-toggle mn-chip-toggle" type="button" aria-haspopup="true" aria-expanded="false">
           {{current_filter.label}}
-          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="dropdown-chevron-icon" aria-hidden="true">
-            <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
-          </svg>
+          <svg class="mn-icon dropdown-chevron-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <span class="dropdown-menu" role="menu">
           {{#each filters}}
-            <a href="{{url}}" aria-checked="{{selected}}" role="menuitemradio">
-              {{name}}
-            </a>
+            <a href="{{url}}" aria-checked="{{selected}}" role="menuitemradio">{{name}}</a>
           {{/each}}
         </span>
       </span>
       <span class="dropdown">
-        <button class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+        <button class="dropdown-toggle mn-chip-toggle" type="button" aria-haspopup="true" aria-expanded="false">
           {{current_sorter.label}}
-          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="dropdown-chevron-icon" aria-hidden="true">
-            <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
-          </svg>
+          <svg class="mn-icon dropdown-chevron-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <span class="dropdown-menu" role="menu">
           {{#each sorters}}
-            <a href="{{url}}" aria-checked="{{selected}}" role="menuitemradio">
-              {{name}}
-            </a>
+            <a href="{{url}}" aria-checked="{{selected}}" role="menuitemradio">{{name}}</a>
           {{/each}}
         </span>
       </span>
-    </span>
+    </div>
   </div>
 
-  <div id="main-content" class="posts-list striped-list">
+  <div id="main-content">
     {{#if posts}}
-      <ul>
+      <ul class="mn-posts" role="list">
         {{#each posts}}
-          <li>
-            <section role="region" aria-labelledby="title-{{id}}" class="striped-list-item {{#if featured}}post-featured{{/if}}">
-              <span class="striped-list-info">
-                <a href="{{url}}" id="title-{{id}}" class="striped-list-title">{{title}}</a>
-                <span class="post-overview-item">
-                  {{#if pinned}}
-                    <span class="status-label status-label-pinned">{{t 'pinned'}}</span>
-                  {{/if}}
-
-                  {{#if featured}}
-                    <span class="status-label status-label-featured">{{t 'featured'}}</span>
-                  {{/if}}
-
-                  {{#is status 'none'}}
-                  {{else}}
-                    <span class="status-label-{{status_dasherized}} status-label striped-list-status">{{status_name}}</span>
-                  {{/is}}
-                </span>
-
-                <div class="meta-group">
-                  <span class="meta-data">{{author.name}}</span>
-                  {{#if editor}}
-                    <span class="meta-data">{{date edited_at timeago=true}}</span>
-                    <span class="meta-data">{{t 'edited'}}</span>
-                  {{else}}
-                    <span class="meta-data">{{date created_at timeago=true}}</span>
-                  {{/if}}
-                </div>
+          <li class="mn-post{{#if featured}} mn-post--featured{{/if}}">
+            <div class="mn-post__main">
+              <h2 class="mn-post__title"><a href="{{url}}">{{title}}</a></h2>
+              <p class="mn-post__meta">
+                {{#if pinned}}<span class="status-label status-label-pinned">{{t 'pinned'}}</span>{{/if}}
+                {{#if featured}}<span class="status-label status-label-featured">{{t 'featured'}}</span>{{/if}}
+                {{#is status 'none'}}{{else}}<span class="status-label status-label-{{status_dasherized}}">{{status_name}}</span>{{/is}}
+                <span class="mn-post__byline">{{author.name}}</span>
+                {{#if editor}}
+                  <span class="mn-post__byline">{{date edited_at timeago=true}} ({{t 'edited'}})</span>
+                {{else}}
+                  <span class="mn-post__byline">{{date created_at timeago=true}}</span>
+                {{/if}}
+              </p>
+            </div>
+            <p class="mn-post__counts">
+              <span class="mn-post__count">
+                <svg class="mn-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 2 2v4h5.5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.3 20H7"/></svg>
+                {{vote_sum}}<span class="mn-visually-hidden"> {{t 'vote' count=vote_sum}}</span>
               </span>
-
-              <div class="post-overview-count striped-list-count">
-                <span class="striped-list-count-item">
-                  <span class="striped-list-number">{{vote_sum}}</span>
-                  {{t 'vote' count=vote_sum}}
-                </span>
-                <span class="striped-list-count-item">
-                  <span class="striped-list-number">{{comment_count}}</span>
-                  {{t 'comment' count=comment_count}}
-                </span>
-              </div>
-            </section>
+              <span class="mn-post__count">
+                <svg class="mn-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>
+                {{comment_count}}<span class="mn-visually-hidden"> {{t 'comment' count=comment_count}}</span>
+              </span>
+            </p>
           </li>
         {{/each}}
       </ul>
+      <div class="mn-paged">{{pagination}}</div>
     {{else}}
-      <div class="no-posts-with-filter">{{t 'no_posts_with_filter'}}</div>
+      <p class="mn-empty">{{t 'no_posts_with_filter'}}</p>
     {{/if}}
   </div>
-
-  {{pagination}}
-
 </div>
 
-<section class="container community-footer">
-  <h2 class="community-footer-title">{{t 'suggest_new_post'}}</h2>
-  {{link 'new_post' topic_id=topic.id class='button button-large'}}
+<section class="mn-section mn-section--last" aria-labelledby="mn-suggest-title">
+  <div class="mn-container">
+    <div class="mn-panel">
+      <h2 class="mn-panel__title" id="mn-suggest-title">{{t 'suggest_new_post'}}</h2>
+      <div class="mn-panel__actions">{{link 'new_post' topic_id=topic.id class='mn-btn mn-btn--primary'}}</div>
+    </div>
+  </div>
 </section>

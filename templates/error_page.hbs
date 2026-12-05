@@ -1,21 +1,34 @@
-<div class="container-divider"></div>
-<div id="main-content" class="error-page">
-  <h1>{{t 'oops'}}</h1>
+<div id="main-content" class="mn-container mn-error">
+  <span class="mn-error__icon" aria-hidden="true">
+    <svg class="mn-icon" width="28" height="28" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg>
+  </span>
 
   {{#is error 'unauthorized'}}
-    <h2>{{link 'sign_in'}}</h2>
+    <h1 class="mn-page-title mn-error__title">{{t 'oops'}}</h1>
+    <p class="mn-page-lead">{{link 'sign_in'}}</p>
   {{/is}}
 
   {{#is error 'forbidden'}}
-    <h2>{{t 'not_authorized'}}</h2>
+    <h1 class="mn-page-title mn-error__title">{{t 'oops'}}</h1>
+    <p class="mn-page-lead">{{t 'not_authorized'}}</p>
   {{/is}}
 
   {{#is error 'not_found'}}
-    <h2>{{t 'nonexistent_page'}}</h2>
-    <p>{{t 'mistyped_address_or_moved_page'}}</p>
+    <h1 class="mn-page-title mn-error__title">{{t 'nonexistent_page'}}</h1>
+    <p class="mn-page-lead">{{t 'mistyped_address_or_moved_page'}}</p>
   {{/is}}
 
-  {{#link 'help_center'}}
+  <div class="mn-error__search mn-search-box"{{#unless settings.search_placeholder}} data-mn-t-placeholder="search_for_answers"{{/unless}}>
+    <svg class="mn-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4"/></svg>
+    {{#if settings.search_placeholder}}
+      {{search submit=true class='mn-search' placeholder=settings.search_placeholder}}
+    {{else}}
+      {{search submit=true class='mn-search'}}
+    {{/if}}
+  </div>
+
+  {{#link 'help_center' class='mn-see-all'}}
     {{t 'back_to_homepage'}}
+    <svg class="mn-icon mn-icon--dir" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
   {{/link}}
 </div>
