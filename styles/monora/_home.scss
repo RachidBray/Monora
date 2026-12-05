@@ -490,38 +490,6 @@
   color: var(--mn-text-muted);
 }
 
-// Community and contact blocks
-.mn-panel {
-  display: grid;
-  gap: 1.5rem;
-  padding: clamp(1.75rem, 5vw, 3.5rem);
-  border-radius: var(--mn-radius);
-  background-color: var(--mn-surface);
-}
-
-@media (min-width: 768px) {
-  .mn-panel {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-  }
-}
-
-.mn-panel__title {
-  margin: 0;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-}
-
-.mn-panel__text {
-  margin: 0.5rem 0 0;
-  color: var(--mn-text-muted);
-}
-
-.mn-panel__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
 // Motion: arrows nudge, sections fade in (class set by the script)
 @media (prefers-reduced-motion: no-preference) {
   :root[data-motion="on"] .mn-topic:hover .mn-topic__arrow,

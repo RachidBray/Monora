@@ -181,8 +181,6 @@
   "show_brand_name_label": "Afișare nume Centru de asistență",
   "show_categories_description": "Your categories, as tiles or a list.",
   "show_categories_label": "Show topics",
-  "show_community_block_description": "Link to the community, when it is on.",
-  "show_community_block_label": "Show community block",
   "show_community_link_description": "Link to the community in the header, when it is on.",
   "show_community_link_label": "Show \"Community\"",
   "show_contact_block_description": "The \"Still need help?\" band at the top of the footer, on every page.",

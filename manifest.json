@@ -1,7 +1,7 @@
 {
   "name": "Monora",
   "author": "Addicted to Web",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "api_version": 4,
   "default_locale": "en-us",
   "settings": [
@@ -695,13 +695,6 @@
           "type": "checkbox",
           "description": "recent_activity_description",
           "label": "recent_activity_label",
-          "value": true
-        },
-        {
-          "identifier": "show_community_block",
-          "type": "checkbox",
-          "description": "show_community_block_description",
-          "label": "show_community_block_label",
           "value": true
         }
       ]

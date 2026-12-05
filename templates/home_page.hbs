@@ -115,18 +115,3 @@
     </section>
   {{/if}}
 {{/if}}
-
-{{#if settings.show_community_block}}
-  {{#if help_center.community_enabled}}
-    <section class="mn-section" aria-labelledby="mn-community-title">
-      <div class="mn-container">
-        <div class="mn-panel mn-reveal">
-          <h2 class="mn-panel__title" id="mn-community-title">{{t 'community'}}</h2>
-          <div class="mn-panel__actions">
-            {{#link 'community' class='mn-btn mn-btn--ghost'}}{{t 'join_conversation'}}{{/link}}
-          </div>
-        </div>
-      </div>
-    </section>
-  {{/if}}
-{{/if}}
