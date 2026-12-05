@@ -45,7 +45,7 @@
     .comment-ccs { display: block; }
 
     .comment-show-container {
-      border-radius: 2px;
+      border-radius: var(--mn-radius-input);
       border: 1px solid $low-contrast-border-color;
       color: $secondary-text-color;
       text-align: inherit;

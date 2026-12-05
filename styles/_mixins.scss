@@ -149,7 +149,7 @@
   :not(pre) > code {
     background: $primary-shade;
     border: 1px solid $low-contrast-border-color;
-    border-radius: 3px;
+    border-radius: 4px;
     padding: 0 5px;
     margin: 0 2px;
   }
@@ -157,7 +157,7 @@
   pre {
     background: $primary-shade;
     border: 1px solid $low-contrast-border-color;
-    border-radius: 3px;
+    border-radius: var(--mn-radius-input);
     padding: 10px 15px;
     overflow: auto;
     white-space: pre;

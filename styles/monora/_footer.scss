@@ -1,9 +1,12 @@
-// Monora: footer (minimal row, or columns).
+// Monora: footer. A "Still need help?" band, then the brand and link
+// columns (or one row with the minimal style), then a bar with the
+// copyright, social links and language picker.
 
 .mn-footer {
   margin-top: var(--mn-section-space);
   border-top: 1px solid var(--mn-border);
-  font-size: 0.875rem;
+  background-color: var(--mn-bg);
+  font-size: 0.9375rem;
   color: var(--mn-text-muted);
 
   a,
@@ -15,39 +18,211 @@
   a:hover {
     color: var(--mn-text);
   }
+
+  .mn-btn--primary,
+  .mn-btn--primary:visited,
+  .mn-btn--primary:hover {
+    color: var(--mn-on-accent);
+  }
+
+  .mn-btn--ghost,
+  .mn-btn--ghost:visited,
+  .mn-btn--ghost:hover {
+    color: var(--mn-text);
+  }
 }
 
-.mn-footer__inner {
+// Dark: the footer gets its own set of tokens, the page's colors swapped
+.mn-footer--dark {
+  --mn-bg: var(--mn-footer-ink);
+  --mn-text: var(--mn-footer-paper);
+  --mn-surface: color-mix(in srgb, var(--mn-text) 8%, var(--mn-bg));
+  --mn-surface-hover: color-mix(in srgb, var(--mn-text) 12%, var(--mn-bg));
+  --mn-border: color-mix(in srgb, var(--mn-text) 16%, var(--mn-bg));
+  --mn-border-strong: color-mix(in srgb, var(--mn-text) 32%, var(--mn-bg));
+  --mn-text-muted: color-mix(in srgb, var(--mn-text) 72%, var(--mn-bg));
+  --mn-accent: var(--mn-text);
+  --mn-on-accent: var(--mn-bg);
+  --mn-accent-hover: color-mix(in srgb, var(--mn-text) 84%, var(--mn-bg));
+  --mn-link: var(--mn-text);
+  --mn-link-hover: var(--mn-text);
+  --mn-link-visited: var(--mn-text);
+  --mn-focus: var(--mn-text);
+  color-scheme: dark;
+  border-top: 0;
+}
+
+.mn-footer--light {
+  border-top: 0;
+  background-color: var(--mn-surface);
+  --mn-text-muted: color-mix(in srgb, var(--mn-text) 70%, var(--mn-surface));
+}
+
+// Help band
+.mn-footer__help {
+  border-bottom: 1px solid var(--mn-border);
+}
+
+.mn-footer__help:not(:has(.mn-footer__help-actions a)) {
+  display: none;
+}
+
+// No band under the request form itself
+body:has(#new-request-form) .mn-footer__help {
+  display: none;
+}
+
+.mn-footer__help-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.75rem 3rem;
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+}
+
+.mn-footer__help-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--mn-text);
+}
+
+.mn-footer__help-text {
+  max-width: 48ch;
+  margin: 0.75rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.mn-footer__help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+// Brand and columns
+.mn-footer__main {
+  display: grid;
+  gap: 2.5rem 2rem;
+  padding-block: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+@media (min-width: 48rem) {
+  .mn-footer--columns .mn-footer__main {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mn-footer__brand {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.mn-footer .mn-footer__name,
+.mn-footer .mn-footer__name:visited,
+.mn-footer .mn-footer__name:hover {
+  justify-self: start;
+  font-family: var(--mn-font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--mn-text);
+}
+
+.mn-footer__text {
+  max-width: 40ch;
+  margin: 0;
+  line-height: 1.55;
+}
+
+.mn-footer__heading {
+  margin: 0 0 0.75rem;
+  font-family: var(--mn-font-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--mn-text);
+}
+
+.mn-footer__list {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li:empty {
+    display: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+  }
+}
+
+.mn-footer__col:not(:has(li:not(:empty))) {
+  display: none;
+}
+
+// Minimal: the brand and your links in one row
+.mn-footer--minimal {
+  .mn-footer__main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 1.5rem;
+  }
+
+  .mn-footer__col--support,
+  .mn-footer__heading,
+  .mn-footer__text {
+    display: none;
+  }
+
+  .mn-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+}
+
+// Bottom bar
+.mn-footer__bar {
+  border-top: 1px solid var(--mn-border);
+}
+
+.mn-footer__bar-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 2rem;
-  padding-block: 1.5rem;
+  padding-block: 1.25rem 1.5rem;
 }
 
-.mn-footer__brand {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.mn-footer__name,
-.mn-footer__name:visited {
-  font-weight: 600;
-  color: var(--mn-text);
-}
-
-.mn-footer__text {
+.mn-footer__copy {
   margin: 0;
-  max-width: 40ch;
+  font-size: 0.875rem;
 }
 
-.mn-footer__links,
-.mn-footer__social {
+.mn-footer__bar-end {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 1.5rem;
+  gap: 0.5rem 1rem;
+}
+
+.mn-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -55,22 +230,19 @@
   a {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
-  }
-}
-
-.mn-footer__social {
-  gap: 0.25rem;
-
-  a {
     justify-content: center;
     min-width: 2.75rem;
+    min-height: 2.75rem;
     border-radius: var(--mn-radius-btn);
 
     &:hover {
       background-color: var(--mn-surface);
     }
   }
+}
+
+.mn-footer__social:not(:has(li)) {
+  display: none;
 }
 
 // Language picker (uses the shared dropdown script)
@@ -82,25 +254,12 @@
   padding: 0 0.875rem;
   border: 1px solid var(--mn-border-strong);
   border-radius: var(--mn-radius-btn);
-  background-color: var(--mn-bg);
+  background-color: transparent;
   color: var(--mn-text);
   font-size: 0.875rem;
   cursor: pointer;
 
   &:hover {
     border-color: var(--mn-text-muted);
-  }
-}
-
-// Columns style: brand and text on the left, links and social on the right
-.mn-footer--columns .mn-footer__inner {
-  align-items: flex-start;
-  padding-block: 2.5rem;
-}
-
-@media (max-width: 640px) {
-  .mn-footer__inner {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }

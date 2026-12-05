@@ -480,11 +480,6 @@
   color: var(--mn-text-muted);
 }
 
-// The help block hides when Zendesk shows no request link (ticket forms off)
-.mn-contact:not(:has(.mn-panel__actions a)) {
-  display: none;
-}
-
 // Community and contact blocks
 .mn-panel {
   display: grid;

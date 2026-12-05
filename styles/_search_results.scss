@@ -30,7 +30,7 @@
     }
 
     .sidenav-item {
-      border-radius: 4px;
+      border-radius: var(--mn-radius-input);
       padding: 10px 36px;
       margin-bottom: 4px;
       color: $text_color;
@@ -54,7 +54,7 @@
 
       .content-tag {
         background: var(--mn-surface-hover);
-        border-radius: 4px;
+        border-radius: var(--mn-radius-input);
         padding: 4px 12px;
         text-decoration: none;
 

@@ -96,7 +96,7 @@
 /* Inline notifications */
 
 .notification-inline {
-  border-radius: 4px;
+  border-radius: var(--mn-radius-input);
   line-height: 14px;
   margin-top: 5px;
   padding: 5px;

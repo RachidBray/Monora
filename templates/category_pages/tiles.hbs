@@ -14,7 +14,7 @@
 </div>
 
 <div class="mn-container mn-page-head" data-mn-topic-icons="{{settings.category_icons}}">
-  <span class="mn-page-icon" data-mn-topic-id="{{category.id}}" aria-hidden="true"><span data-mn-icon></span></span>
+  <span class="mn-page-icon" data-mn-topic-id="{{category.id}}" data-mn-topic-name="{{category.name}}" aria-hidden="true"><span data-mn-icon></span></span>
   <h1 class="mn-page-title">{{category.name}}</h1>
   {{#if category.description}}
     <p class="mn-page-lead">{{category.description}}</p>
@@ -48,23 +48,3 @@
     </ul>
   </div>
 </div>
-
-{{#if settings.show_contact_block}}
-  <section class="mn-section mn-section--last mn-contact" aria-labelledby="mn-contact-title">
-    <div class="mn-container">
-      <div class="mn-panel mn-reveal">
-        <div>
-          <h2 class="mn-panel__title" id="mn-contact-title" data-mn-t="still_need_help">Still need help?</h2>
-          {{#if settings.contact_text}}
-            <p class="mn-panel__text">{{settings.contact_text}}</p>
-          {{else}}
-            <p class="mn-panel__text" data-mn-t="contact_text">Our team is here to help. Send us a request and we'll get back to you.</p>
-          {{/if}}
-        </div>
-        <div class="mn-panel__actions">
-          {{#link 'new_request' class='mn-btn mn-btn--primary'}}{{t 'submit_a_request'}}{{/link}}
-        </div>
-      </div>
-    </div>
-  </section>
-{{/if}}

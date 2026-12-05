@@ -1446,6 +1446,74 @@
     },
   });
 
+  // Footer
+  Object.assign(STRINGS, {
+    support: {
+      ar: "الدعم",
+      bg: "Поддръжка",
+      cs: "Podpora",
+      da: "Support",
+      de: "Support",
+      el: "Υποστήριξη",
+      es: "Soporte",
+      fi: "Tuki",
+      fr: "Assistance",
+      he: "תמיכה",
+      hi: "सहायता",
+      hu: "Támogatás",
+      id: "Dukungan",
+      it: "Assistenza",
+      ja: "サポート",
+      ko: "지원",
+      nl: "Ondersteuning",
+      no: "Brukerstøtte",
+      pl: "Wsparcie",
+      pt: "Suporte",
+      ro: "Asistență",
+      ru: "Поддержка",
+      sk: "Podpora",
+      sv: "Support",
+      th: "การสนับสนุน",
+      tr: "Destek",
+      uk: "Підтримка",
+      vi: "Hỗ trợ",
+      "zh-cn": "支持",
+      "zh-tw": "支援",
+    },
+    resources: {
+      ar: "موارد",
+      bg: "Ресурси",
+      cs: "Zdroje",
+      da: "Ressourcer",
+      de: "Ressourcen",
+      el: "Πόροι",
+      es: "Recursos",
+      fi: "Resurssit",
+      fr: "Ressources",
+      he: "משאבים",
+      hi: "संसाधन",
+      hu: "Források",
+      id: "Sumber daya",
+      it: "Risorse",
+      ja: "リソース",
+      ko: "리소스",
+      nl: "Bronnen",
+      no: "Ressurser",
+      pl: "Zasoby",
+      pt: "Recursos",
+      ro: "Resurse",
+      ru: "Ресурсы",
+      sk: "Zdroje",
+      sv: "Resurser",
+      th: "แหล่งข้อมูล",
+      tr: "Kaynaklar",
+      uk: "Ресурси",
+      vi: "Tài nguyên",
+      "zh-cn": "资源",
+      "zh-tw": "資源",
+    },
+  });
+
   function currentLanguage() {
     return (document.documentElement.getAttribute("lang") || "en").toLowerCase();
   }
@@ -1589,6 +1657,14 @@
       });
   }
 
+  // The year in the footer's copyright line
+  function initYear() {
+    const year = String(new Date().getFullYear());
+    document.querySelectorAll("[data-mn-year]").forEach((element) => {
+      element.textContent = year;
+    });
+  }
+
   // Monora's topic icons. Admins pick one per category (or per section in a
   // help center with one category) in the "Topic icons" setting, as
   // "category ID:icon name" pairs. Names that aren't in this set are ignored,
@@ -1671,14 +1747,25 @@
   }
 
   // "360001234:box, 360005678:card" -> { "360001234": "box", ... }
+  // Keys are category or section IDs, or their names in any letter case
+  function iconKey(text) {
+    return String(text || "")
+      .trim()
+      .replace(/\s+/g, " ")
+      .toLowerCase();
+  }
+
   function parseIconSetting(text) {
     const map = {};
     (text || "").split(/[,\n;]+/).forEach((pair) => {
-      const parts = pair.split(":");
-      if (parts.length !== 2) return;
-      const id = parts[0].trim();
-      const name = parts[1].trim().toLowerCase();
-      if (/^\d+$/.test(id) && ICONS[name]) map[id] = name;
+      const split = pair.lastIndexOf(":");
+      if (split < 1) return;
+      const key = iconKey(pair.slice(0, split));
+      const name = pair
+        .slice(split + 1)
+        .trim()
+        .toLowerCase();
+      if (key && ICONS[name]) map[key] = name;
     });
     return map;
   }
@@ -1717,7 +1804,13 @@
       list.querySelectorAll("[data-mn-topic-id]").forEach((topic) => {
         const slot = topic.querySelector("[data-mn-icon]");
         if (!slot) return;
-        const name = map[topic.getAttribute("data-mn-topic-id")] || fallback;
+        const title =
+          topic.getAttribute("data-mn-topic-name") ||
+          (topic.querySelector(".mn-topic__title") || {}).textContent;
+        const name =
+          map[topic.getAttribute("data-mn-topic-id")] ||
+          map[iconKey(title)] ||
+          fallback;
         slot.innerHTML = iconSvg(name, 24);
       });
     });
@@ -2409,6 +2502,7 @@
 
   window.addEventListener("DOMContentLoaded", () => {
     initSearchButtons();
+    initYear();
     applyTranslations();
     initModeToggle();
     initNotice();

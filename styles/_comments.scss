@@ -51,6 +51,7 @@
       @include tablet { padding-top: 20px; }
 
       border: 1px solid $brand_color;
+      border-radius: var(--mn-radius);
       padding: 40px 20px 20px; // 20 + 20 of official commment badge
     }
   }

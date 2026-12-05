@@ -80,14 +80,25 @@ export function iconSvg(name, size) {
 }
 
 // "360001234:box, 360005678:card" -> { "360001234": "box", ... }
+// Keys are category or section IDs, or their names in any letter case
+export function iconKey(text) {
+  return String(text || "")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+}
+
 export function parseIconSetting(text) {
   const map = {};
   (text || "").split(/[,\n;]+/).forEach((pair) => {
-    const parts = pair.split(":");
-    if (parts.length !== 2) return;
-    const id = parts[0].trim();
-    const name = parts[1].trim().toLowerCase();
-    if (/^\d+$/.test(id) && ICONS[name]) map[id] = name;
+    const split = pair.lastIndexOf(":");
+    if (split < 1) return;
+    const key = iconKey(pair.slice(0, split));
+    const name = pair
+      .slice(split + 1)
+      .trim()
+      .toLowerCase();
+    if (key && ICONS[name]) map[key] = name;
   });
   return map;
 }

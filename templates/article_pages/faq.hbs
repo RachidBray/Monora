@@ -270,23 +270,3 @@
   </article>
 
 </div>
-
-{{#if settings.show_contact_block}}
-  <section class="mn-section mn-section--last mn-contact" aria-labelledby="mn-contact-title">
-    <div class="mn-container">
-      <div class="mn-panel">
-        <div>
-          <h2 class="mn-panel__title" id="mn-contact-title" data-mn-t="still_need_help">Still need help?</h2>
-          {{#if settings.contact_text}}
-            <p class="mn-panel__text">{{settings.contact_text}}</p>
-          {{else}}
-            <p class="mn-panel__text" data-mn-t="contact_text">Our team is here to help. Send us a request and we'll get back to you.</p>
-          {{/if}}
-        </div>
-        <div class="mn-panel__actions">
-          {{#link 'new_request' class='mn-btn mn-btn--primary'}}{{t 'submit_a_request'}}{{/link}}
-        </div>
-      </div>
-    </div>
-  </section>
-{{/if}}

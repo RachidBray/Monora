@@ -1,7 +1,7 @@
 {
   "name": "Monora",
   "author": "Addicted to Web",
-  "version": "0.1.5",
+  "version": "0.1.7",
   "api_version": 4,
   "default_locale": "en-us",
   "settings": [
@@ -703,20 +703,6 @@
           "description": "show_community_block_description",
           "label": "show_community_block_label",
           "value": true
-        },
-        {
-          "identifier": "show_contact_block",
-          "type": "checkbox",
-          "description": "show_contact_block_description",
-          "label": "show_contact_block_label",
-          "value": true
-        },
-        {
-          "identifier": "contact_text",
-          "type": "text",
-          "description": "contact_text_description",
-          "label": "contact_text_label",
-          "value": ""
         }
       ]
     },
@@ -933,13 +919,51 @@
               "value": "columns"
             }
           ],
-          "value": "minimal"
+          "value": "columns"
+        },
+        {
+          "identifier": "footer_tone",
+          "type": "list",
+          "description": "footer_tone_description",
+          "label": "footer_tone_label",
+          "options": [
+            {
+              "label": "Dark",
+              "value": "dark"
+            },
+            {
+              "label": "Light",
+              "value": "light"
+            }
+          ],
+          "value": "dark"
+        },
+        {
+          "identifier": "show_contact_block",
+          "type": "checkbox",
+          "description": "show_contact_block_description",
+          "label": "show_contact_block_label",
+          "value": true
+        },
+        {
+          "identifier": "contact_text",
+          "type": "text",
+          "description": "contact_text_description",
+          "label": "contact_text_label",
+          "value": ""
         },
         {
           "identifier": "footer_text",
           "type": "text",
           "description": "footer_text_description",
           "label": "footer_text_label",
+          "value": ""
+        },
+        {
+          "identifier": "footer_links_title",
+          "type": "text",
+          "description": "footer_links_title_description",
+          "label": "footer_links_title_label",
           "value": ""
         },
         {
@@ -1076,18 +1100,6 @@
     {
       "label": "images_group_label",
       "variables": [
-        {
-          "identifier": "community_background_image",
-          "type": "file",
-          "description": "community_background_image_description",
-          "label": "community_background_image_label"
-        },
-        {
-          "identifier": "community_image",
-          "type": "file",
-          "description": "community_image_description",
-          "label": "community_image_label"
-        },
         {
           "identifier": "service_catalog_hero_image",
           "type": "file",

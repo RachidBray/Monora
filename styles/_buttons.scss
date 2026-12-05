@@ -4,7 +4,7 @@
 
   background-color: transparent;
   border: 1px solid $button-color;
-  border-radius: 4px;
+  border-radius: var(--mn-radius-btn);
   color: $button-color;
   cursor: pointer;
   display: inline-block;
@@ -54,7 +54,7 @@
   cursor: pointer;
   background-color: $button-color;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--mn-radius-btn);
   color: $brand_text_color;
   font-size: 14px;
   line-height: 2.72;

@@ -151,6 +151,17 @@
   --ck-color-border-accent: var(--mn-text);
   --ck-editor-editable-background: var(--mn-bg);
   --ck-editor-editable-focus-border-color: var(--mn-text);
+  --ck-border-radius: var(--mn-radius-input);
+  --ck-border-radius-surface: var(--mn-radius-input);
+  --ck-editor-outer-radius: var(--mn-radius-input);
+  --ck-toolbar-border-radius: var(--mn-radius-input);
+  --ck-toolbar-border-color: var(--mn-border-strong);
+  --ck-editor-frame-border-color: var(--mn-border-strong);
+  --ck-editor-frame-border: 1px solid var(--mn-border-strong);
+  --ck-color-base-border-light: var(--mn-border);
+  --ck-focus-ring: 1px solid var(--mn-text);
+  --ck-focus-outer-shadow: 0 0 0 1px var(--mn-text);
+  --ck-inner-shadow: none;
   --hc-wysiwyg-toolbar-separator-color: var(--mn-border);
   --hc-wysiwyg-button-default-text-color: var(--mn-text-muted);
   --hc-wysiwyg-button-default-hover-text-color: var(--mn-text);

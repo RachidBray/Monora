@@ -125,6 +125,16 @@
   --mn-link: var(--mn-#{$scheme}-link);
   --mn-link-hover: var(--mn-#{$scheme}-link-hover);
   --mn-link-visited: var(--mn-#{$scheme}-link-visited);
+
+  // Dark footer: the text color as its background in light mode, the
+  // surface color in dark mode, so it never turns white
+  @if $scheme == light {
+    --mn-footer-ink: var(--mn-light-text);
+    --mn-footer-paper: var(--mn-light-bg);
+  } @else {
+    --mn-footer-ink: var(--mn-dark-surface);
+    --mn-footer-paper: var(--mn-dark-text);
+  }
 }
 
 :root {

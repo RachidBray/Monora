@@ -6,6 +6,7 @@ import {
   initNotice,
   initStickyHeader,
   initMobileMenu,
+  initYear,
 } from "./header";
 import { initPopularSearches, initTopicIcons, initReveal } from "./home";
 import { initSideNav } from "./sideNav";
@@ -25,6 +26,7 @@ import {
 
 window.addEventListener("DOMContentLoaded", () => {
   initSearchButtons();
+  initYear();
   applyTranslations();
   initModeToggle();
   initNotice();

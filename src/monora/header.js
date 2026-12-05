@@ -109,3 +109,11 @@ export function initMobileMenu() {
       if (event.matches) setOpen(false);
     });
 }
+
+// The year in the footer's copyright line
+export function initYear() {
+  const year = String(new Date().getFullYear());
+  document.querySelectorAll("[data-mn-year]").forEach((element) => {
+    element.textContent = year;
+  });
+}

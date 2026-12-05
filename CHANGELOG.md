@@ -19,4 +19,9 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - Fix: an empty section on a category or section page no longer takes the search page's empty-state style.
 - The search button shows an arrow next to its label (only the arrow on phones).
 - Community pages in Monora's design: topics as tiles, a Topics/All posts switch, filters as chips, posts with their status, votes and comments, featured posts, recent activity and a "suggest a new post" panel. The post, new post, request, requests, profile, contributions and following pages get the breadcrumb bar, headings, tabs, panels and fields in the same style, and the error page offers a search.
+- Footer: a "Still need help?" band on every page (in place of the separate help blocks on the home, category and article pages), columns by default with a support column and a titled links column, a bar with the year, social links and language picker, and a dark or light color setting. The dark footer stays dark in dark mode.
+- Topic icons match category and section names as well as IDs.
+- Fields, text areas, the rich text editor, comment boxes and menus use the theme's corners and borders everywhere; the profile header has clearer spacing.
+- Removed the community hero image and community banner settings, which no page uses anymore.
+- Fix: `yarn build` now builds the alternate templates itself (Yarn doesn't run `prebuild` scripts), so they always match the main templates.
 - `yarn package` builds the theme zip for import, and `yarn package:source` builds the source zip.
