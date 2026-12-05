@@ -10,10 +10,20 @@
 }
 
 .mn-hero--image {
+  // Muted text gets closer to the text color, so it keeps a 4.5:1 contrast
+  // over the brightest parts of a photo, in light and dark mode
+  --mn-text-muted: color-mix(in srgb, var(--mn-text) 88%, var(--mn-bg));
+  --mn-hero-veil: color-mix(in srgb, var(--mn-bg) 75%, transparent);
   // Zendesk replaces $homepage_background_image with the uploaded image's URL
-  background-image: linear-gradient(color-mix(in srgb, var(--mn-bg) 70%, transparent), color-mix(in srgb, var(--mn-bg) 70%, transparent)), url($homepage_background_image);
+  background-image: linear-gradient(var(--mn-hero-veil), var(--mn-hero-veil)),
+    url($homepage_background_image);
   background-position: center;
   background-size: cover;
+}
+
+// The photo ends at the hero's edge, so the next section needs its own space
+.mn-hero--image + .mn-section {
+  padding-top: var(--mn-section-space);
 }
 
 .mn-hero__title {

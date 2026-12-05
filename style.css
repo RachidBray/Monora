@@ -5832,7 +5832,14 @@ body:has(#new-request-form) .mn-footer__help {
 
 @media (min-width: 48rem) {
   .mn-footer--columns .mn-footer__main {
-    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .mn-footer--columns .mn-footer__main {
+    grid-template-columns: minmax(0, 1.75fr);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
   }
   .mn-footer--columns .mn-footer__brand {
     grid-column: auto;
@@ -5984,9 +5991,15 @@ body:has(#new-request-form) .mn-footer__help {
 }
 
 .mn-hero--image {
-  background-image: linear-gradient(color-mix(in srgb, var(--mn-bg) 70%, transparent), color-mix(in srgb, var(--mn-bg) 70%, transparent)), url($homepage_background_image);
+  --mn-text-muted: color-mix(in srgb, var(--mn-text) 88%, var(--mn-bg));
+  --mn-hero-veil: color-mix(in srgb, var(--mn-bg) 75%, transparent);
+  background-image: linear-gradient(var(--mn-hero-veil), var(--mn-hero-veil)), url($homepage_background_image);
   background-position: center;
   background-size: cover;
+}
+
+.mn-hero--image + .mn-section {
+  padding-top: var(--mn-section-space);
 }
 
 .mn-hero__title {
@@ -8325,15 +8338,13 @@ input:not([type=checkbox],
 
 .mn-more {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: 2.5rem;
 }
-@media (min-width: 40rem) {
-  .mn-more {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 2.5rem;
-  }
+.mn-more:not(:has(.mn-more__block *)) {
+  display: none;
 }
-.mn-more:not(:has(*)) {
+.mn-more .mn-more__block:not(:has(*)) {
   display: none;
 }
 .mn-more h2,

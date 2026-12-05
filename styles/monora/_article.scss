@@ -685,16 +685,18 @@
 }
 
 // Related and recently viewed (Zendesk's helpers)
+// Two columns when both lists have articles; one list alone takes the
+// full width (Zendesk renders nothing when a list is empty)
 .mn-more {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: 2.5rem;
 
-  @media (min-width: 40rem) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 2.5rem;
+  &:not(:has(.mn-more__block *)) {
+    display: none;
   }
 
-  &:not(:has(*)) {
+  .mn-more__block:not(:has(*)) {
     display: none;
   }
 

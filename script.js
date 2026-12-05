@@ -1448,6 +1448,38 @@
 
   // Footer
   Object.assign(STRINGS, {
+    footer_text: {
+      ar: "إجابات وأدلة ومساعدة من فريقنا، متى احتجت إليها.",
+      bg: "Отговори, ръководства и помощ от нашия екип, когато имате нужда.",
+      cs: "Odpovědi, návody a pomoc od našeho týmu, kdykoli je potřebujete.",
+      da: "Svar, vejledninger og hjælp fra vores team, når du har brug for det.",
+      de: "Antworten, Anleitungen und Hilfe von unserem Team, wann immer Sie sie brauchen.",
+      el: "Απαντήσεις, οδηγοί και βοήθεια από την ομάδα μας, όποτε τα χρειάζεστε.",
+      es: "Respuestas, guías y ayuda de nuestro equipo, siempre que las necesites.",
+      fi: "Vastauksia, ohjeita ja apua tiimiltämme aina, kun tarvitset.",
+      fr: "Des réponses, des guides et l’aide de notre équipe, quand vous en avez besoin.",
+      he: "תשובות, מדריכים ועזרה מהצוות שלנו, בכל פעם שתצטרכו.",
+      hi: "जब भी आपको ज़रूरत हो, हमारी टीम से जवाब, गाइड और मदद।",
+      hu: "Válaszok, útmutatók és segítség csapatunktól, amikor csak szüksége van rá.",
+      id: "Jawaban, panduan, dan bantuan dari tim kami, kapan pun Anda membutuhkannya.",
+      it: "Risposte, guide e aiuto dal nostro team, ogni volta che ti servono.",
+      ja: "必要なときにいつでも、回答やガイド、チームによるサポートをご利用いただけます。",
+      ko: "필요할 때 언제든 답변, 가이드, 팀의 도움을 받으세요.",
+      nl: "Antwoorden, handleidingen en hulp van ons team, wanneer je ze nodig hebt.",
+      no: "Svar, veiledninger og hjelp fra teamet vårt, når du trenger det.",
+      pl: "Odpowiedzi, poradniki i pomoc naszego zespołu, zawsze gdy ich potrzebujesz.",
+      pt: "Respostas, guias e ajuda da nossa equipe, sempre que você precisar.",
+      ro: "Răspunsuri, ghiduri și ajutor de la echipa noastră, ori de câte ori aveți nevoie.",
+      ru: "Ответы, руководства и помощь нашей команды, когда они вам нужны.",
+      sk: "Odpovede, návody a pomoc od nášho tímu, kedykoľvek ich potrebujete.",
+      sv: "Svar, guider och hjälp från vårt team, när du behöver det.",
+      th: "คำตอบ คู่มือ และความช่วยเหลือจากทีมของเรา ทุกครั้งที่คุณต้องการ",
+      tr: "İhtiyacınız olduğunda ekibimizden yanıtlar, rehberler ve yardım.",
+      uk: "Відповіді, посібники та допомога нашої команди, коли вони вам потрібні.",
+      vi: "Câu trả lời, hướng dẫn và sự hỗ trợ từ đội ngũ của chúng tôi, bất cứ khi nào bạn cần.",
+      "zh-cn": "随时为您提供解答、指南和团队帮助。",
+      "zh-tw": "隨時為您提供解答、指南與團隊協助。",
+    },
     contact_us: {
       ar: "اتصل بنا",
       bg: "Свържете се с нас",
@@ -1914,7 +1946,7 @@
     return null;
   }
 
-  function render(nav, items, currentId) {
+  function render$1(nav, items, currentId) {
     const list = nav.querySelector("ul");
     items.forEach((item) => {
       const li = document.createElement("li");
@@ -1960,9 +1992,85 @@
     }
 
     request
-      .then((items) => render(nav, items, currentId))
+      .then((items) => render$1(nav, items, currentId))
       .catch(() => {
         nav.hidden = true;
+      });
+  }
+
+  // Monora: the footer's categories column. The footer template doesn't get
+  // the category list, so it comes from the public Help Center API, in the
+  // visitor's language, and is kept in the session for a few minutes so
+  // each page doesn't ask again. Text is set with textContent only.
+
+
+  const CACHE_KEY = "monora-footer-categories";
+  const CACHE_MS = 10 * 60 * 1000;
+  const LIMIT = 5;
+
+  function readCache(key) {
+    try {
+      const cached = JSON.parse(window.sessionStorage.getItem(CACHE_KEY));
+      if (cached && cached.key === key && Date.now() - cached.time < CACHE_MS) {
+        return cached.items;
+      }
+    } catch (e) {
+      // Storage can be blocked or hold something else; ask the API instead
+    }
+    return null;
+  }
+
+  function writeCache(key, items) {
+    try {
+      window.sessionStorage.setItem(
+        CACHE_KEY,
+        JSON.stringify({ key, time: Date.now(), items })
+      );
+    } catch (e) {
+      // Storage can be blocked; the next page asks the API again
+    }
+  }
+
+  function render(nav, items) {
+    const list = nav.querySelector("ul");
+    if (!list) return;
+    items.forEach((item) => {
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.textContent = item.name;
+      li.appendChild(link);
+      list.appendChild(li);
+    });
+  }
+
+  function initFooterCategories() {
+    const nav = document.querySelector("[data-mn-footer-categories]");
+    if (!nav || !window.fetch) return;
+    const locale = helpCenterLocale();
+    // Signed-in visitors can see categories that others can't
+    const key = `${locale}|${nav.getAttribute("data-mn-signed-in")}`;
+    const cached = readCache(key);
+    if (cached) {
+      render(nav, cached);
+      return;
+    }
+    fetch(`/api/v2/help_center/${locale}/categories.json?per_page=${LIMIT}`, {
+      credentials: "same-origin",
+      headers: { Accept: "application/json" },
+    })
+      .then((response) =>
+        response.ok ? response.json() : Promise.reject(response.status)
+      )
+      .then((data) => {
+        const items = (data.categories || [])
+          .slice(0, LIMIT)
+          .map((category) => ({ name: category.name, url: category.html_url }));
+        writeCache(key, items);
+        render(nav, items);
+      })
+      .catch(() => {
+        // The column stays hidden while it has no links
       });
   }
 
@@ -2543,6 +2651,7 @@
     initPopularSearches();
     initTopicIcons();
     initSideNav();
+    initFooterCategories();
     initSideDetails();
     initTree();
     initFaq();

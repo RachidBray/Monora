@@ -36,8 +36,20 @@
       {{#link 'help_center' class='mn-footer__name'}}{{help_center.name}}{{/link}}
       {{#if settings.footer_text}}
         <p class="mn-footer__text">{{settings.footer_text}}</p>
+      {{else}}
+        <p class="mn-footer__text" data-mn-t="footer_text">Answers, guides and help from our team, whenever you need them.</p>
       {{/if}}
     </div>
+
+    {{#if settings.show_footer_categories}}
+      {{#is settings.footer_style 'columns'}}
+        {{!-- Filled from the Help Center API by the theme script --}}
+        <nav class="mn-footer__col mn-footer__col--categories" aria-labelledby="mn-footer-categories" data-mn-footer-categories data-mn-signed-in="{{#if signed_in}}true{{else}}false{{/if}}">
+          <h2 class="mn-footer__heading" id="mn-footer-categories">{{t 'categories'}}</h2>
+          <ul class="mn-footer__list" role="list"></ul>
+        </nav>
+      {{/is}}
+    {{/if}}
 
     <nav class="mn-footer__col mn-footer__col--support" aria-labelledby="mn-footer-support">
       <h2 class="mn-footer__heading" id="mn-footer-support" data-mn-t="support">Support</h2>

@@ -10,6 +10,7 @@ import {
 } from "./header";
 import { initPopularSearches, initTopicIcons, initReveal } from "./home";
 import { initSideNav } from "./sideNav";
+import { initFooterCategories } from "./footer";
 import { initFilterLists, initSearchButtons } from "./search";
 import { initFaq, initHashTargets } from "./content";
 import {
@@ -35,6 +36,7 @@ window.addEventListener("DOMContentLoaded", () => {
   initPopularSearches();
   initTopicIcons();
   initSideNav();
+  initFooterCategories();
   initSideDetails();
   initTree();
   initFaq();

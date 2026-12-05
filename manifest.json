@@ -1,7 +1,7 @@
 {
   "name": "Monora",
   "author": "Addicted to Web",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "api_version": 4,
   "default_locale": "en-us",
   "settings": [
@@ -979,6 +979,13 @@
           "description": "footer_text_description",
           "label": "footer_text_label",
           "value": ""
+        },
+        {
+          "identifier": "show_footer_categories",
+          "type": "checkbox",
+          "description": "show_footer_categories_description",
+          "label": "show_footer_categories_label",
+          "value": true
         },
         {
           "identifier": "footer_links_title",

@@ -6,7 +6,7 @@
 const API = "/api/v2/help_center";
 const MAX_PAGES = 5;
 
-function helpCenterLocale() {
+export function helpCenterLocale() {
   return (
     document.documentElement.getAttribute("lang") || "en-us"
   ).toLowerCase();
