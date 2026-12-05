@@ -81,6 +81,30 @@ body:has(#new-request-form) .mn-footer__help {
   padding-block: clamp(3rem, 6vw, 4.5rem);
 }
 
+.mn-footer__help-copy {
+  max-width: 40rem;
+}
+
+// A short label above the heading, in sentence case
+.mn-footer__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--mn-text-muted);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 1.5rem;
+    height: 1px;
+    background-color: currentColor;
+  }
+}
+
 .mn-footer__help-title {
   margin: 0;
   font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
@@ -102,6 +126,23 @@ body:has(#new-request-form) .mn-footer__help {
   gap: 0.75rem;
 }
 
+// Where Zendesk hides "Submit a request" from a visitor, your own button
+// becomes the main one
+.mn-footer__help-actions:not(:has(.mn-footer__help-submit))
+  .mn-footer__help-extra {
+  &,
+  &:visited {
+    border-color: transparent;
+    background-color: var(--mn-accent);
+    color: var(--mn-on-accent);
+  }
+
+  &:hover {
+    background-color: var(--mn-accent-hover);
+    color: var(--mn-on-accent);
+  }
+}
+
 // Brand and columns
 .mn-footer__main {
   display: grid;
@@ -109,9 +150,22 @@ body:has(#new-request-form) .mn-footer__help {
   padding-block: clamp(2.5rem, 5vw, 3.5rem);
 }
 
+// Phones: the brand on top, the two link columns side by side
+.mn-footer--columns .mn-footer__main {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mn-footer--columns .mn-footer__brand {
+  grid-column: 1 / -1;
+}
+
 @media (min-width: 48rem) {
   .mn-footer--columns .mn-footer__main {
     grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  }
+
+  .mn-footer--columns .mn-footer__brand {
+    grid-column: auto;
   }
 }
 

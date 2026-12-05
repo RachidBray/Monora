@@ -1,7 +1,7 @@
 {
   "name": "Monora",
   "author": "Addicted to Web",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "api_version": 4,
   "default_locale": "en-us",
   "settings": [
@@ -946,10 +946,31 @@
           "value": true
         },
         {
+          "identifier": "help_band_label",
+          "type": "text",
+          "description": "help_band_label_description",
+          "label": "help_band_label_label",
+          "value": ""
+        },
+        {
           "identifier": "contact_text",
           "type": "text",
           "description": "contact_text_description",
           "label": "contact_text_label",
+          "value": ""
+        },
+        {
+          "identifier": "help_band_link_text",
+          "type": "text",
+          "description": "help_band_link_text_description",
+          "label": "help_band_link_text_label",
+          "value": ""
+        },
+        {
+          "identifier": "help_band_link_url",
+          "type": "text",
+          "description": "help_band_link_url_description",
+          "label": "help_band_link_url_label",
           "value": ""
         },
         {
@@ -971,56 +992,56 @@
           "type": "text",
           "description": "footer_link_1_text_description",
           "label": "footer_link_1_text_label",
-          "value": ""
+          "value": "Website"
         },
         {
           "identifier": "footer_link_1_url",
           "type": "text",
           "description": "footer_link_1_url_description",
           "label": "footer_link_1_url_label",
-          "value": ""
+          "value": "https://www.example.com"
         },
         {
           "identifier": "footer_link_2_text",
           "type": "text",
           "description": "footer_link_2_text_description",
           "label": "footer_link_2_text_label",
-          "value": ""
+          "value": "System status"
         },
         {
           "identifier": "footer_link_2_url",
           "type": "text",
           "description": "footer_link_2_url_description",
           "label": "footer_link_2_url_label",
-          "value": ""
+          "value": "https://status.example.com"
         },
         {
           "identifier": "footer_link_3_text",
           "type": "text",
           "description": "footer_link_3_text_description",
           "label": "footer_link_3_text_label",
-          "value": ""
+          "value": "Privacy policy"
         },
         {
           "identifier": "footer_link_3_url",
           "type": "text",
           "description": "footer_link_3_url_description",
           "label": "footer_link_3_url_label",
-          "value": ""
+          "value": "https://www.example.com/privacy"
         },
         {
           "identifier": "footer_link_4_text",
           "type": "text",
           "description": "footer_link_4_text_description",
           "label": "footer_link_4_text_label",
-          "value": ""
+          "value": "Terms of service"
         },
         {
           "identifier": "footer_link_4_url",
           "type": "text",
           "description": "footer_link_4_url_description",
           "label": "footer_link_4_url_label",
-          "value": ""
+          "value": "https://www.example.com/terms"
         },
         {
           "identifier": "social_x",
