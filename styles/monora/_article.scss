@@ -289,11 +289,15 @@
     margin-inline: 0;
   }
 
+  // Plain muted text under the image (resets the inherited grey band)
   figcaption {
     margin-top: 0.625rem;
+    padding: 0;
     font-size: 0.875rem;
     line-height: 1.5;
+    text-align: start;
     color: var(--mn-text-muted);
+    background: none;
   }
 
   // Blockquotes read as a note, so authors get a callout without classes
@@ -422,12 +426,13 @@
 }
 
 // Tabs
+// Tabs that don't fit go to a new line rather than off-screen, so every tab
+// stays visible on phones and with long labels or translations
 .mn-tabs__list {
   display: flex;
-  gap: 1.75rem;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  column-gap: 1.75rem;
   border-bottom: 1px solid var(--mn-border);
-  scrollbar-width: none;
 }
 
 .mn-tabs__tab {
@@ -440,7 +445,11 @@
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--mn-text-muted);
-  white-space: nowrap;
+  // Keeps its width and moves to the next line; only a label wider than the
+  // whole list wraps inside the tab
+  flex-shrink: 0;
+  max-width: 100%;
+  text-align: start;
   cursor: pointer;
 
   &:hover,
