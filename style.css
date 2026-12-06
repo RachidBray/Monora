@@ -5921,6 +5921,7 @@ body:has(#new-request-form) .mn-footer__help {
   padding-block: 1.5rem;
 }
 .mn-footer--minimal .mn-footer__col--support,
+.mn-footer--minimal .mn-footer__col--categories,
 .mn-footer--minimal .mn-footer__heading,
 .mn-footer--minimal .mn-footer__text {
   display: none;

@@ -34,3 +34,4 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - Release notes: the timeline starts at the first version, so an introduction above it stays off the line. Numbered steps line up with the text around them instead of being indented by the article list styles.
 - The settings labels and descriptions are translated into the 34 other languages, using Zendesk's own wording for shared terms (help center, request, community). Option names in the lists stay in English, so descriptions quote them in English too.
 - Category icons (was "Topic icons"): the setting starts with 42 common names (Getting started, Account, Billing, Order, Troubleshooting, FAQ, Contact and more), a name also matches longer names that contain it as whole words, plurals included, and the label and description explain the format in every language.
+- The minimal footer also hides the categories column, so a footer that switches style after the page loads stays one row.
