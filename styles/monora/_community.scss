@@ -243,3 +243,10 @@
   max-width: 40rem;
   margin-top: 0.5rem;
 }
+
+// Follow buttons: the follower count sits after the label at every width.
+// The base theme pins it to the right edge of a full-width button on phones,
+// where it overlaps the label of Monora's shorter button.
+.community-follow button::after {
+  position: static;
+}

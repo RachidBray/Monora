@@ -38,3 +38,4 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - Custom font: a "Custom font (below)" option in both font lists, with a font name and a stylesheet address (Google Fonts, Adobe Fonts or the help center's own), loaded only when set.
 - Category icon style: plain, or in a bordered tile with the icon in the accent color, everywhere category icons appear.
 - Home page FAQ: a section's address or ID shows its first six articles on the home page as questions that open, with the section's name as the heading and a link to the rest.
+- Touch targets: share links on articles and community posts no longer overlap, the community post page gets the same 44px share links as articles, and links outside running text (author names, search result paths, related and recently viewed articles, comment sorting, profile contributions) are at least 24px tall on their own. On phones, the follower count on follow buttons no longer overlaps the label.

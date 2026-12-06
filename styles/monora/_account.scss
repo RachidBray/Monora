@@ -221,9 +221,21 @@
   box-shadow: 0 0 0 1px var(--mn-text);
 }
 
-// Location links above each contribution sit close to its title, so they
-// get the 24px minimum target height (WCAG 2.5.8)
-.profile-contribution-breadcrumbs a {
+// Links and buttons outside running text are at least 24px tall on their own
+// (WCAG 2.5.8), so they don't rely on the spacing exception
+:is(
+    .profile-contribution-breadcrumbs,
+    .profile-contribution-title,
+    .meta-data,
+    .post-meta,
+    .comment-meta,
+    .recent-activity-controls,
+    .mn-doc__author,
+    .mn-result__path,
+    .mn-more
+  )
+  a,
+.comment-sorter .dropdown-toggle {
   display: inline-flex;
   align-items: center;
   min-height: 1.5rem;

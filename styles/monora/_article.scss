@@ -736,12 +736,18 @@
   }
 }
 
-.mn-share .share {
+// Share links on articles and community posts: 44px targets side by side
+:is(.mn-share, .post-share) .share {
   display: flex;
   gap: 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
+
+  li {
+    width: auto;
+    height: auto;
+  }
 
   a {
     display: inline-grid;

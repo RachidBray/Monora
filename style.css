@@ -7580,6 +7580,10 @@ body:has(#new-request-form) .mn-footer__help {
   margin-top: 0.5rem;
 }
 
+.community-follow button::after {
+  position: static;
+}
+
 .post-container,
 .request-title,
 .form-header {
@@ -7769,7 +7773,16 @@ input:not([type=checkbox],
   box-shadow: 0 0 0 1px var(--mn-text);
 }
 
-.profile-contribution-breadcrumbs a {
+:is(.profile-contribution-breadcrumbs,
+.profile-contribution-title,
+.meta-data,
+.post-meta,
+.comment-meta,
+.recent-activity-controls,
+.mn-doc__author,
+.mn-result__path,
+.mn-more) a,
+.comment-sorter .dropdown-toggle {
   display: inline-flex;
   align-items: center;
   min-height: 1.5rem;
@@ -8421,14 +8434,18 @@ input:not([type=checkbox],
   text-decoration: underline;
 }
 
-.mn-share .share {
+:is(.mn-share, .post-share) .share {
   display: flex;
   gap: 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.mn-share .share a {
+:is(.mn-share, .post-share) .share li {
+  width: auto;
+  height: auto;
+}
+:is(.mn-share, .post-share) .share a {
   display: inline-grid;
   place-items: center;
   width: 2.75rem;
@@ -8436,7 +8453,7 @@ input:not([type=checkbox],
   border-radius: var(--mn-radius-btn);
   color: var(--mn-text-muted);
 }
-.mn-share .share a:hover {
+:is(.mn-share, .post-share) .share a:hover {
   background-color: var(--mn-surface);
   color: var(--mn-text);
 }
