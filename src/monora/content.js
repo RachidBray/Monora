@@ -1,4 +1,5 @@
 import { helpCenterLocale } from "./sideNav";
+import { getJson } from "./api";
 import { translate } from "./i18n";
 
 // Article content blocks that need script: FAQ questions that open and
@@ -147,16 +148,9 @@ export function initHomeFaq() {
   if (!match) return;
   const id = match[1];
   const locale = helpCenterLocale();
-  const get = (url) =>
-    fetch(url, {
-      credentials: "same-origin",
-      headers: { Accept: "application/json" },
-    }).then((response) =>
-      response.ok ? response.json() : Promise.reject(response.status)
-    );
   Promise.all([
-    get(`/api/v2/help_center/${locale}/sections/${id}.json`),
-    get(
+    getJson(`/api/v2/help_center/${locale}/sections/${id}.json`),
+    getJson(
       `/api/v2/help_center/${locale}/sections/${id}/articles.json?per_page=${
         HOME_FAQ_LIMIT + 1
       }&sort_by=position&sort_order=asc`

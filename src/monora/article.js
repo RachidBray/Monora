@@ -2,6 +2,7 @@
 // highlighted, reading time, copy link, code copy buttons, scrollable tables,
 // tabs written by authors, previous/next links and the article tree.
 
+import { getJson } from "./api";
 import { translate } from "./i18n";
 
 function announce(message) {
@@ -323,14 +324,6 @@ export function initTree() {
   const currentItem = list.firstElementChild;
   const chevron =
     '<svg class="mn-icon mn-disclosure__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-
-  const getJson = (url) =>
-    fetch(url, {
-      credentials: "same-origin",
-      headers: { Accept: "application/json" },
-    }).then((response) =>
-      response.ok ? response.json() : Promise.reject(response.status)
-    );
 
   getJson(`${api}/categories/${categoryId}/sections.json?per_page=100`)
     .then((data) => {

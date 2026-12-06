@@ -2013,10 +2013,87 @@
     root.classList.add("mn-reveal-ready");
   }
 
+  // Reads lists the templates don't get (categories, sections,
+  // articles) from the public Help Center API. Answers are kept in the
+  // visitor's session for a few minutes, so moving between pages doesn't ask
+  // for the same lists again. Each visitor (and signed-out visitors) gets their
+  // own cache, because signed-in people can see content others can't.
+
+  const PREFIX = "monora-api:";
+  const CACHE_MS = 10 * 60 * 1000;
+
+  // A short, opaque key for the current visitor: no name or email is stored
+  function visitorKey() {
+    const user = window.HelpCenter && window.HelpCenter.user;
+    const source = user ? `${user.role || ""}|${user.identifier || ""}` : "";
+    let hash = 5381;
+    for (let i = 0; i < source.length; i++) {
+      hash = ((hash << 5) + hash + source.charCodeAt(i)) | 0;
+    }
+    return (hash >>> 0).toString(36);
+  }
+
+  function storage() {
+    try {
+      return window.sessionStorage;
+    } catch (e) {
+      // Blocked storage: every page asks the API
+      return null;
+    }
+  }
+
+  function read(store, key) {
+    try {
+      const entry = JSON.parse(store.getItem(key));
+      if (entry && Date.now() - entry.time < CACHE_MS) return entry.data;
+    } catch (e) {
+      // Something else under this key: ask the API instead
+    }
+    return null;
+  }
+
+  // Drops answers that are too old, so the session doesn't fill up
+  function prune(store) {
+    for (let i = store.length - 1; i >= 0; i--) {
+      const key = store.key(i);
+      if (key && key.indexOf(PREFIX) === 0 && read(store, key) === null) {
+        store.removeItem(key);
+      }
+    }
+  }
+
+  function write(store, key, data) {
+    try {
+      prune(store);
+      store.setItem(key, JSON.stringify({ time: Date.now(), data }));
+    } catch (e) {
+      // Full or blocked: the next page asks the API again
+    }
+  }
+
+  function getJson(url) {
+    const store = storage();
+    const key = `${PREFIX}${visitorKey()}:${url}`;
+    const cached = store ? read(store, key) : null;
+    if (cached) return Promise.resolve(cached);
+    return fetch(url, {
+      credentials: "same-origin",
+      headers: { Accept: "application/json" },
+    })
+      .then((response) =>
+        response.ok ? response.json() : Promise.reject(response.status)
+      )
+      .then((data) => {
+        if (store) write(store, key, data);
+        return data;
+      });
+  }
+
   // Monora: sidebar with the other topics (category page) or the category's
   // sections (section and article pages). Templates don't get these lists, so
   // they come from the public Help Center API, in the visitor's language.
   // Text is set with textContent only.
+
 
   const API = "/api/v2/help_center";
   const MAX_PAGES = 5;
@@ -2029,20 +2106,13 @@
 
   // Follows next_page, so long lists aren't cut at 100 items
   function fetchAll(url, key, items, page) {
-    return fetch(url, {
-      credentials: "same-origin",
-      headers: { Accept: "application/json" },
-    })
-      .then((response) =>
-        response.ok ? response.json() : Promise.reject(response.status)
-      )
-      .then((data) => {
-        const all = items.concat(data[key] || []);
-        if (data.next_page && page < MAX_PAGES) {
-          return fetchAll(data.next_page, key, all, page + 1);
-        }
-        return all;
-      });
+    return getJson(url).then((data) => {
+      const all = items.concat(data[key] || []);
+      if (data.next_page && page < MAX_PAGES) {
+        return fetchAll(data.next_page, key, all, page + 1);
+      }
+      return all;
+    });
   }
 
   function categoryFromBreadcrumbs() {
@@ -2108,36 +2178,10 @@
 
   // Monora: the footer's categories column. The footer template doesn't get
   // the category list, so it comes from the public Help Center API, in the
-  // visitor's language, and is kept in the session for a few minutes so
-  // each page doesn't ask again. Text is set with textContent only.
+  // visitor's language. Text is set with textContent only.
 
 
-  const CACHE_KEY = "monora-footer-categories";
-  const CACHE_MS = 10 * 60 * 1000;
   const LIMIT = 5;
-
-  function readCache(key) {
-    try {
-      const cached = JSON.parse(window.sessionStorage.getItem(CACHE_KEY));
-      if (cached && cached.key === key && Date.now() - cached.time < CACHE_MS) {
-        return cached.items;
-      }
-    } catch (e) {
-      // Storage can be blocked or hold something else; ask the API instead
-    }
-    return null;
-  }
-
-  function writeCache(key, items) {
-    try {
-      window.sessionStorage.setItem(
-        CACHE_KEY,
-        JSON.stringify({ key, time: Date.now(), items })
-      );
-    } catch (e) {
-      // Storage can be blocked; the next page asks the API again
-    }
-  }
 
   function render(nav, items) {
     const list = nav.querySelector("ul");
@@ -2155,26 +2199,13 @@
   function initFooterCategories() {
     const nav = document.querySelector("[data-mn-footer-categories]");
     if (!nav || !window.fetch) return;
-    const locale = helpCenterLocale();
-    // Signed-in visitors can see categories that others can't
-    const key = `${locale}|${nav.getAttribute("data-mn-signed-in")}`;
-    const cached = readCache(key);
-    if (cached) {
-      render(nav, cached);
-      return;
-    }
-    fetch(`/api/v2/help_center/${locale}/categories.json?per_page=${LIMIT}`, {
-      credentials: "same-origin",
-      headers: { Accept: "application/json" },
-    })
-      .then((response) =>
-        response.ok ? response.json() : Promise.reject(response.status)
-      )
+    getJson(
+      `/api/v2/help_center/${helpCenterLocale()}/categories.json?per_page=${LIMIT}`
+    )
       .then((data) => {
         const items = (data.categories || [])
           .slice(0, LIMIT)
           .map((category) => ({ name: category.name, url: category.html_url }));
-        writeCache(key, items);
         render(nav, items);
       })
       .catch(() => {
@@ -2378,16 +2409,9 @@
     if (!match) return;
     const id = match[1];
     const locale = helpCenterLocale();
-    const get = (url) =>
-      fetch(url, {
-        credentials: "same-origin",
-        headers: { Accept: "application/json" },
-      }).then((response) =>
-        response.ok ? response.json() : Promise.reject(response.status)
-      );
     Promise.all([
-      get(`/api/v2/help_center/${locale}/sections/${id}.json`),
-      get(
+      getJson(`/api/v2/help_center/${locale}/sections/${id}.json`),
+      getJson(
         `/api/v2/help_center/${locale}/sections/${id}/articles.json?per_page=${
         HOME_FAQ_LIMIT + 1
       }&sort_by=position&sort_order=asc`
@@ -2753,14 +2777,6 @@
     const currentItem = list.firstElementChild;
     const chevron =
       '<svg class="mn-icon mn-disclosure__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-
-    const getJson = (url) =>
-      fetch(url, {
-        credentials: "same-origin",
-        headers: { Accept: "application/json" },
-      }).then((response) =>
-        response.ok ? response.json() : Promise.reject(response.status)
-      );
 
     getJson(`${api}/categories/${categoryId}/sections.json?per_page=100`)
       .then((data) => {

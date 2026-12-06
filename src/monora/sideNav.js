@@ -3,6 +3,8 @@
 // they come from the public Help Center API, in the visitor's language.
 // Text is set with textContent only.
 
+import { getJson } from "./api";
+
 const API = "/api/v2/help_center";
 const MAX_PAGES = 5;
 
@@ -14,20 +16,13 @@ export function helpCenterLocale() {
 
 // Follows next_page, so long lists aren't cut at 100 items
 function fetchAll(url, key, items, page) {
-  return fetch(url, {
-    credentials: "same-origin",
-    headers: { Accept: "application/json" },
-  })
-    .then((response) =>
-      response.ok ? response.json() : Promise.reject(response.status)
-    )
-    .then((data) => {
-      const all = items.concat(data[key] || []);
-      if (data.next_page && page < MAX_PAGES) {
-        return fetchAll(data.next_page, key, all, page + 1);
-      }
-      return all;
-    });
+  return getJson(url).then((data) => {
+    const all = items.concat(data[key] || []);
+    if (data.next_page && page < MAX_PAGES) {
+      return fetchAll(data.next_page, key, all, page + 1);
+    }
+    return all;
+  });
 }
 
 function categoryFromBreadcrumbs() {
