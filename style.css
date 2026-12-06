@@ -8022,20 +8022,21 @@ input:not([type=checkbox],
   background-color: transparent;
 }
 
-.mn-steps {
+:is(ol, ul).mn-steps {
   display: grid;
   gap: 1rem;
+  margin-inline: 0;
   padding: 0;
   list-style: none;
   counter-reset: mn-step;
 }
-.mn-steps > li {
+:is(ol, ul).mn-steps > li {
   position: relative;
   min-height: 1.75rem;
   padding-inline-start: 2.75rem;
   counter-increment: mn-step;
 }
-.mn-steps > li::before {
+:is(ol, ul).mn-steps > li::before {
   content: counter(mn-step);
   position: absolute;
   top: 0.0625rem;
@@ -8550,7 +8551,13 @@ input:not([type=checkbox],
 .mn-releases {
   --mn-release-indent: 2rem;
   padding-inline-start: var(--mn-release-indent);
-  border-inline-start: 1px solid var(--mn-border);
+  background-image: linear-gradient(var(--mn-border), var(--mn-border));
+  background-repeat: no-repeat;
+  background-size: 1px calc(100% - var(--mn-rail-start, 0px));
+  background-position: left 0 top var(--mn-rail-start, 0px);
+}
+[dir=rtl] .mn-releases {
+  background-position: right 0 top var(--mn-rail-start, 0px);
 }
 .mn-releases > :is(h2, h3) {
   position: relative;
@@ -8559,7 +8566,7 @@ input:not([type=checkbox],
   content: "";
   position: absolute;
   top: calc(0.625em - 5px);
-  inset-inline-start: calc(-1 * var(--mn-release-indent) - 5px);
+  inset-inline-start: calc(-1 * var(--mn-release-indent) - 4px);
   box-sizing: border-box;
   width: 9px;
   height: 9px;

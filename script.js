@@ -2244,6 +2244,26 @@
     window.addEventListener("hashchange", revealTarget);
   }
 
+  // Release notes: the timeline starts at the first version's dot, not
+  // above an introduction that comes before it
+  function initReleaseLines() {
+    document.querySelectorAll(".mn-releases").forEach((box) => {
+      const first = box.querySelector(":scope > h2, :scope > h3");
+      if (!first || !first.previousElementSibling) return;
+      const place = () => {
+        const dot = parseFloat(window.getComputedStyle(first).fontSize) * 0.625;
+        const top =
+          first.getBoundingClientRect().top - box.getBoundingClientRect().top;
+        box.style.setProperty(
+          "--mn-rail-start",
+          `${Math.max(0, Math.round(top + dot))}px`
+        );
+      };
+      place();
+      if ("ResizeObserver" in window) new ResizeObserver(place).observe(box);
+    });
+  }
+
   // Monora: article page behavior. Contents list with the current heading
   // highlighted, reading time, copy link, code copy buttons, scrollable tables,
   // tabs written by authors, previous/next links and the article tree.
@@ -2684,6 +2704,7 @@
     initSideDetails();
     initTree();
     initFaq();
+    initReleaseLines();
     initTabs();
     initCodeBlocks();
     initTables();

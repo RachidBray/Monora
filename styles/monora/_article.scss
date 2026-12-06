@@ -340,9 +340,11 @@
   background-color: transparent;
 }
 
-.mn-steps {
+// Specific enough to undo the base list margin and padding in articles
+:is(ol, ul).mn-steps {
   display: grid;
   gap: 1rem;
+  margin-inline: 0;
   padding: 0;
   list-style: none;
   counter-reset: mn-step;
@@ -928,7 +930,16 @@
 .mn-releases {
   --mn-release-indent: 2rem;
   padding-inline-start: var(--mn-release-indent);
-  border-inline-start: 1px solid var(--mn-border);
+  // The line runs from the first version down; the script moves its start
+  // below an introduction, when there is one
+  background-image: linear-gradient(var(--mn-border), var(--mn-border));
+  background-repeat: no-repeat;
+  background-size: 1px calc(100% - var(--mn-rail-start, 0px));
+  background-position: left 0 top var(--mn-rail-start, 0px);
+
+  [dir="rtl"] & {
+    background-position: right 0 top var(--mn-rail-start, 0px);
+  }
 
   > :is(h2, h3) {
     position: relative;
@@ -938,7 +949,7 @@
     content: "";
     position: absolute;
     top: calc(0.625em - 5px);
-    inset-inline-start: calc(-1 * var(--mn-release-indent) - 5px);
+    inset-inline-start: calc(-1 * var(--mn-release-indent) - 4px);
     box-sizing: border-box;
     width: 9px;
     height: 9px;
