@@ -370,6 +370,9 @@ template {
   --mn-logo-height: calc(var(--mn-logo-height-n) * 1px);
   --mn-section-space: clamp(3.5rem, 7vw, 6rem);
   --mn-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --mn-display: clamp(2.5rem, 1.9rem + 2vw, 3.5rem);
+  --mn-title: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+  --mn-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
   --mn-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --mn-dur-fast: 150ms;
   --mn-dur: 250ms;
@@ -5338,6 +5341,16 @@ input:is([type=submit], [type=button], [type=reset]):focus-visible {
   font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
 }
 
+.mn-display {
+  font-size: var(--mn-display);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.mn-section__title.mn-display {
+  margin-bottom: 2rem;
+}
+
 .mn-icon {
   display: block;
   flex: none;
@@ -6022,7 +6035,7 @@ body:has(#new-request-form) .mn-footer__help {
 .mn-hero__title {
   margin: 0;
   max-width: 16ch;
-  font-size: clamp(2.75rem, 1.5rem + 5vw, 5rem);
+  font-size: clamp(3rem, 1.5rem + 5vw, 5.25rem);
   line-height: 1;
   letter-spacing: -0.045em;
 }
@@ -6278,7 +6291,7 @@ body:has(#new-request-form) .mn-footer__help {
 .mn-topic__title {
   grid-area: title;
   margin: 0;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   letter-spacing: -0.015em;
   line-height: 1.3;
 }
@@ -6306,7 +6319,7 @@ body:has(#new-request-form) .mn-footer__help {
 .mn-topic__desc {
   grid-area: desc;
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--mn-text-muted);
 }
@@ -6336,7 +6349,7 @@ body:has(#new-request-form) .mn-footer__help {
   }
   .mn-topics--tiles .mn-topic__title {
     margin-top: 3rem;
-    font-size: 1.1875rem;
+    font-size: var(--mn-title);
   }
   .mn-topics--tiles .mn-topic__desc {
     margin-top: 0.375rem;
@@ -6432,6 +6445,13 @@ body:has(#new-request-form) .mn-footer__help {
   text-align: start;
 }
 
+.mn-recent--home .recent-activity-header {
+  margin-bottom: 2rem;
+  font-size: var(--mn-display);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
 .mn-recent .recent-activity-list {
   border-top: 1px solid var(--mn-border);
 }
@@ -6447,6 +6467,7 @@ body:has(#new-request-form) .mn-footer__help {
 }
 
 .mn-recent .recent-activity-item-link {
+  font-size: 1.0625rem;
   font-weight: 500;
   color: var(--mn-text);
 }
@@ -6523,15 +6544,15 @@ body:has(#new-request-form) .mn-footer__help {
 
 .mn-home-faq__title {
   margin: 0;
-  font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  font-size: var(--mn-display);
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .mn-home-faq__intro {
   max-width: 34rem;
   margin: 1rem auto 0;
-  font-size: 1.0625rem;
+  font-size: var(--mn-lead);
   line-height: 1.6;
   color: var(--mn-text-muted);
 }
@@ -6570,13 +6591,18 @@ body:has(#new-request-form) .mn-footer__help {
   border-top: 0;
 }
 .mn-home-faq__item .mn-faq__toggle {
-  padding: 1.125rem 1.25rem;
+  padding: 1.25rem 1.5rem;
 }
 .mn-home-faq__item .mn-faq__toggle:focus-visible {
   border-radius: inherit;
 }
 .mn-home-faq__item .mn-faq__answer {
-  padding: 0 1.25rem 1.25rem;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.mn-home-faq .mn-home-faq__item .mn-faq__question {
+  font-size: var(--mn-title);
+  line-height: 1.3;
 }
 
 .mn-home-faq .mn-home-faq__answer :is(h2, h3, h4) {
@@ -6620,15 +6646,15 @@ body:has(#new-request-form) .mn-footer__help {
 }
 .mn-guides__title {
   margin: 0;
-  font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  font-size: var(--mn-display);
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .mn-guides__intro {
   max-width: 30rem;
   margin: 1rem 0 0;
-  font-size: 1.0625rem;
+  font-size: var(--mn-lead);
   line-height: 1.6;
   color: var(--mn-text-muted);
 }
@@ -6701,8 +6727,8 @@ body:has(#new-request-form) .mn-footer__help {
 .mn-guide::before {
   content: counter(mn-guide, decimal-leading-zero);
   content: counter(mn-guide, decimal-leading-zero)/"";
-  padding-top: 0.25rem;
-  font-size: 0.8125rem;
+  padding-top: 0.375rem;
+  font-size: 0.875rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--mn-text-muted);
@@ -6728,8 +6754,8 @@ body:has(#new-request-form) .mn-footer__help {
 
 .mn-guide__title {
   margin: 0;
-  font-size: 1.1875rem;
-  line-height: 1.35;
+  font-size: var(--mn-title);
+  line-height: 1.3;
 }
 .mn-guide__title .mn-article-link__lock {
   display: inline-block;
@@ -6761,8 +6787,8 @@ body:has(#new-request-form) .mn-footer__help {
 .mn-guide__snippet {
   display: -webkit-box;
   overflow: hidden;
-  margin: 0.375rem 0 0;
-  font-size: 0.9375rem;
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--mn-text-muted);
   -webkit-box-orient: vertical;
@@ -6775,8 +6801,8 @@ body:has(#new-request-form) .mn-footer__help {
   flex-wrap: wrap;
   align-items: center;
   column-gap: 0.5rem;
-  margin: 0.625rem 0 0;
-  font-size: 0.8125rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
   color: var(--mn-text-muted);
 }
 
@@ -6802,7 +6828,7 @@ body:has(#new-request-form) .mn-footer__help {
   padding: 0.25rem 0.625rem;
   border-radius: 999px;
   background-color: var(--mn-surface);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: var(--mn-text-muted);
   white-space: nowrap;

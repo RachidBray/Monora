@@ -34,7 +34,7 @@
 {{#if settings.show_categories}}
   <section class="mn-section" aria-labelledby="mn-topics-title">
     <div class="mn-container">
-      <h2 class="mn-section__title" id="mn-topics-title">{{t 'categories'}}</h2>
+      <h2 class="mn-section__title mn-display" id="mn-topics-title">{{t 'categories'}}</h2>
       <ul class="mn-topics mn-topics--{{settings.category_style}}" role="list" data-mn-topic-icons="{{settings.category_icons}}">
         {{#each categories}}
           {{#if ../has_multiple_categories}}
@@ -102,7 +102,7 @@
       </section>
       {{#if settings.show_recent_activity}}
         <section class="mn-section">
-          <div class="mn-container mn-recent mn-reveal">{{recent_activity}}</div>
+          <div class="mn-container mn-recent mn-recent--home mn-reveal">{{recent_activity}}</div>
         </section>
       {{/if}}
     {{else}}
@@ -110,7 +110,7 @@
       <section class="mn-section">
         <div class="mn-container mn-split mn-split--two">
           <div class="mn-reveal">
-            <h2 class="mn-section__title">{{t 'promoted_articles'}}</h2>
+            <h2 class="mn-section__title mn-display">{{t 'promoted_articles'}}</h2>
             <ul class="mn-article-list" role="list">
               {{#each promoted_articles}}
                 <li>
@@ -122,7 +122,7 @@
               {{/each}}
             </ul>
           </div>
-          <div class="mn-recent mn-reveal mn-reveal--next">
+          <div class="mn-recent mn-recent--home mn-reveal mn-reveal--next">
             {{recent_activity}}
           </div>
         </div>
@@ -130,7 +130,7 @@
     {{else}}
       <section class="mn-section">
         <div class="mn-container mn-reveal">
-          <h2 class="mn-section__title">{{t 'promoted_articles'}}</h2>
+          <h2 class="mn-section__title mn-display">{{t 'promoted_articles'}}</h2>
           <ul class="mn-article-list" role="list">
             {{#each promoted_articles}}
               <li>
@@ -148,14 +148,14 @@
   {{else}}
     {{#if settings.show_recent_activity}}
       <section class="mn-section">
-        <div class="mn-container mn-recent mn-reveal">{{recent_activity}}</div>
+        <div class="mn-container mn-recent mn-recent--home mn-reveal">{{recent_activity}}</div>
       </section>
     {{/if}}
   {{/if}}
 {{else}}
   {{#if settings.show_recent_activity}}
     <section class="mn-section">
-      <div class="mn-container mn-recent mn-reveal">{{recent_activity}}</div>
+      <div class="mn-container mn-recent mn-recent--home mn-reveal">{{recent_activity}}</div>
     </section>
   {{/if}}
 {{/if}}

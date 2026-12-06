@@ -109,6 +109,17 @@ input:is([type="submit"], [type="button"], [type="reset"]):focus-visible {
   font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
 }
 
+// Home page section headings
+.mn-display {
+  font-size: var(--mn-display);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.mn-section__title.mn-display {
+  margin-bottom: 2rem;
+}
+
 // Icons drawn with strokes, like the mockups
 .mn-icon {
   display: block;
