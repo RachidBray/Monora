@@ -936,9 +936,14 @@
   }
 }
 
-// Closed answers stay findable with the browser's find, where supported
+// Closed answers stay findable with the browser's find, where supported.
+// Such an answer keeps its box, so it drops its padding while closed.
 .mn-faq__answer[hidden="until-found"] {
   display: revert;
+}
+
+.mn-faq .mn-faq__answer[hidden] {
+  padding-block: 0;
 }
 
 // Release notes: entries on a timeline. Each h2 (or h3) is a version.

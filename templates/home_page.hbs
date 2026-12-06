@@ -77,7 +77,7 @@
               <p class="mn-guides__intro" data-mn-t="promoted_intro">Articles our team recommends reading first.</p>
             {{/if}}
             {{#if settings.promoted_filters}}
-              <div class="mn-guides__filters" role="group" aria-label="Filter by category" data-mn-t-aria="filter_by_category" data-mn-guides-filters hidden></div>
+              <div class="mn-pills mn-guides__filters" role="group" aria-label="Filter by category" data-mn-t-aria="filter_by_category" data-mn-guides-filters hidden></div>
               <p class="mn-guides__count" aria-live="polite" data-mn-guides-count></p>
             {{/if}}
           </div>
@@ -160,12 +160,31 @@
   {{/if}}
 {{/if}}
 
-{{!-- Questions from one section, filled by the theme script from the Help Center API --}}
+{{!-- Questions from one or more sections, filled by the theme script from the
+      Help Center API. With several sections, each one is a topic filter. --}}
 {{#if settings.home_faq_section}}
   <section class="mn-section mn-home-faq" aria-labelledby="mn-home-faq-title" data-mn-home-faq="{{settings.home_faq_section}}" hidden>
     <div class="mn-container">
       <div class="mn-home-faq__inner">
-        <h2 class="mn-section__title" id="mn-home-faq-title" data-mn-home-faq-title></h2>
+        <div class="mn-home-faq__head">
+          {{#if settings.home_faq_title}}
+            <h2 class="mn-home-faq__title" id="mn-home-faq-title">{{settings.home_faq_title}}</h2>
+          {{else}}
+            <h2 class="mn-home-faq__title" id="mn-home-faq-title" data-mn-t="faq_title">Frequently asked questions</h2>
+          {{/if}}
+          {{#if settings.home_faq_intro}}
+            <p class="mn-home-faq__intro">{{settings.home_faq_intro}}</p>
+          {{else}}
+            <p class="mn-home-faq__intro" data-mn-t="faq_intro">Quick answers to the questions we hear most.</p>
+          {{/if}}
+        </div>
+        <div class="mn-home-faq__toolbar">
+          <div class="mn-pills" role="group" aria-label="Filter by topic" data-mn-t-aria="filter_by_topic" data-mn-home-faq-filters hidden></div>
+          <button type="button" class="mn-pill mn-home-faq__all" data-mn-home-faq-all>
+            <span data-mn-home-faq-all-label data-mn-t="expand_all">Expand all</span>
+          </button>
+        </div>
+        <p class="mn-visually-hidden" aria-live="polite" data-mn-home-faq-status></p>
         <div class="mn-faq mn-home-faq__list" data-mn-home-faq-list></div>
         <a class="mn-see-all" href="#" data-mn-home-faq-more hidden>
           <span data-mn-t="all_questions">See all questions</span>

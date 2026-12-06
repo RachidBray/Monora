@@ -1014,6 +1014,166 @@
       "zh-cn": "显示 {shown} / {total}",
       "zh-tw": "顯示 {shown} / {total}",
     },
+    faq_title: {
+      ar: "الأسئلة الشائعة",
+      bg: "Често задавани въпроси",
+      cs: "Časté dotazy",
+      da: "Ofte stillede spørgsmål",
+      de: "Häufig gestellte Fragen",
+      el: "Συχνές ερωτήσεις",
+      es: "Preguntas frecuentes",
+      fi: "Usein kysytyt kysymykset",
+      fr: "Questions fréquentes",
+      he: "שאלות נפוצות",
+      hi: "अक्सर पूछे जाने वाले प्रश्न",
+      hu: "Gyakori kérdések",
+      id: "Pertanyaan umum",
+      it: "Domande frequenti",
+      ja: "よくある質問",
+      ko: "자주 묻는 질문",
+      nl: "Veelgestelde vragen",
+      no: "Ofte stilte spørsmål",
+      pl: "Często zadawane pytania",
+      pt: "Perguntas frequentes",
+      ro: "Întrebări frecvente",
+      ru: "Часто задаваемые вопросы",
+      sk: "Často kladené otázky",
+      sv: "Vanliga frågor",
+      th: "คำถามที่พบบ่อย",
+      tr: "Sık sorulan sorular",
+      uk: "Поширені запитання",
+      vi: "Câu hỏi thường gặp",
+      "zh-cn": "常见问题",
+      "zh-tw": "常見問題",
+    },
+    faq_intro: {
+      ar: "إجابات سريعة عن أكثر الأسئلة التي تصلنا.",
+      bg: "Бързи отговори на въпросите, които чуваме най-често.",
+      cs: "Rychlé odpovědi na otázky, které slýcháme nejčastěji.",
+      da: "Hurtige svar på de spørgsmål, vi oftest får.",
+      de: "Schnelle Antworten auf die Fragen, die wir am häufigsten hören.",
+      el: "Γρήγορες απαντήσεις στις ερωτήσεις που ακούμε συχνότερα.",
+      es: "Respuestas rápidas a las preguntas que más recibimos.",
+      fi: "Nopeat vastaukset kysymyksiin, joita kuulemme useimmin.",
+      fr: "Des réponses rapides aux questions qu’on nous pose le plus.",
+      he: "תשובות מהירות לשאלות שאנחנו שומעים הכי הרבה.",
+      hi: "उन सवालों के झटपट जवाब जो हमसे सबसे ज़्यादा पूछे जाते हैं।",
+      hu: "Gyors válaszok a leggyakrabban feltett kérdésekre.",
+      id: "Jawaban cepat untuk pertanyaan yang paling sering kami terima.",
+      it: "Risposte rapide alle domande che riceviamo più spesso.",
+      ja: "よく寄せられる質問への簡単な回答です。",
+      ko: "자주 받는 질문에 대한 빠른 답변입니다.",
+      nl: "Snelle antwoorden op de vragen die we het vaakst krijgen.",
+      no: "Raske svar på spørsmålene vi får oftest.",
+      pl: "Szybkie odpowiedzi na najczęściej zadawane nam pytania.",
+      pt: "Respostas rápidas às perguntas que mais recebemos.",
+      ro: "Răspunsuri rapide la întrebările pe care le primim cel mai des.",
+      ru: "Короткие ответы на вопросы, которые нам задают чаще всего.",
+      sk: "Rýchle odpovede na otázky, ktoré počúvame najčastejšie.",
+      sv: "Snabba svar på de frågor vi får oftast.",
+      th: "คำตอบสั้นๆ สำหรับคำถามที่เราได้รับบ่อยที่สุด",
+      tr: "En sık aldığımız sorulara kısa yanıtlar.",
+      uk: "Швидкі відповіді на запитання, які ми чуємо найчастіше.",
+      vi: "Câu trả lời nhanh cho những câu hỏi chúng tôi nhận được nhiều nhất.",
+      "zh-cn": "快速解答我们最常收到的问题。",
+      "zh-tw": "快速解答我們最常收到的問題。",
+    },
+    expand_all: {
+      ar: "توسيع الكل",
+      bg: "Разгъване на всички",
+      cs: "Rozbalit vše",
+      da: "Udvid alle",
+      de: "Alle aufklappen",
+      el: "Ανάπτυξη όλων",
+      es: "Expandir todo",
+      fi: "Laajenna kaikki",
+      fr: "Tout déplier",
+      he: "הרחבת הכול",
+      hi: "सभी खोलें",
+      hu: "Összes kibontása",
+      id: "Buka semua",
+      it: "Espandi tutto",
+      ja: "すべて展開",
+      ko: "모두 펼치기",
+      nl: "Alles uitklappen",
+      no: "Vis alle",
+      pl: "Rozwiń wszystko",
+      pt: "Expandir tudo",
+      ro: "Extinde tot",
+      ru: "Развернуть все",
+      sk: "Rozbaliť všetko",
+      sv: "Visa alla",
+      th: "ขยายทั้งหมด",
+      tr: "Tümünü genişlet",
+      uk: "Розгорнути все",
+      vi: "Mở rộng tất cả",
+      "zh-cn": "全部展开",
+      "zh-tw": "全部展開",
+    },
+    collapse_all: {
+      ar: "طيّ الكل",
+      bg: "Свиване на всички",
+      cs: "Sbalit vše",
+      da: "Skjul alle",
+      de: "Alle zuklappen",
+      el: "Σύμπτυξη όλων",
+      es: "Contraer todo",
+      fi: "Tiivistä kaikki",
+      fr: "Tout replier",
+      he: "כיווץ הכול",
+      hi: "सभी बंद करें",
+      hu: "Összes összecsukása",
+      id: "Tutup semua",
+      it: "Comprimi tutto",
+      ja: "すべて折りたたむ",
+      ko: "모두 접기",
+      nl: "Alles inklappen",
+      no: "Skjul alle",
+      pl: "Zwiń wszystko",
+      pt: "Recolher tudo",
+      ro: "Restrânge tot",
+      ru: "Свернуть все",
+      sk: "Zbaliť všetko",
+      sv: "Dölj alla",
+      th: "ยุบทั้งหมด",
+      tr: "Tümünü daralt",
+      uk: "Згорнути все",
+      vi: "Thu gọn tất cả",
+      "zh-cn": "全部收起",
+      "zh-tw": "全部收合",
+    },
+    filter_by_topic: {
+      ar: "التصفية حسب الموضوع",
+      bg: "Филтриране по тема",
+      cs: "Filtrovat podle tématu",
+      da: "Filtrér efter emne",
+      de: "Nach Thema filtern",
+      el: "Φιλτράρισμα ανά θέμα",
+      es: "Filtrar por tema",
+      fi: "Suodata aiheen mukaan",
+      fr: "Filtrer par sujet",
+      he: "סינון לפי נושא",
+      hi: "विषय के अनुसार फ़िल्टर करें",
+      hu: "Szűrés téma szerint",
+      id: "Filter menurut topik",
+      it: "Filtra per argomento",
+      ja: "トピックで絞り込む",
+      ko: "주제별 필터",
+      nl: "Filteren op onderwerp",
+      no: "Filtrer etter emne",
+      pl: "Filtruj według tematu",
+      pt: "Filtrar por tópico",
+      ro: "Filtrează după subiect",
+      ru: "Фильтр по темам",
+      sk: "Filtrovať podľa témy",
+      sv: "Filtrera efter ämne",
+      th: "กรองตามหัวข้อ",
+      tr: "Konuya göre filtrele",
+      uk: "Фільтр за темою",
+      vi: "Lọc theo chủ đề",
+      "zh-cn": "按主题筛选",
+      "zh-tw": "依主題篩選",
+    },
   };
 
   // Article page phrases
@@ -2341,6 +2501,34 @@
       });
   }
 
+  // Filter buttons for the home page guide and FAQ: "All" and one button per
+  // option, with aria-pressed on the chosen one.
+
+
+  function buildFilters(container, options, onSelect) {
+    const buttons = [];
+    const select = (key) => {
+      buttons.forEach((button) =>
+        button.setAttribute("aria-pressed", String(button.mnKey === key))
+      );
+      onSelect(key);
+    };
+    [{ key: "", name: translate("all_categories") || "All" }]
+      .concat(options)
+      .forEach((option) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "mn-pill";
+        button.textContent = option.name;
+        button.mnKey = option.key;
+        button.setAttribute("aria-pressed", String(option.key === ""));
+        button.addEventListener("click", () => select(option.key));
+        container.appendChild(button);
+        buttons.push(button);
+      });
+    container.hidden = false;
+  }
+
   // Popular articles guide: category filter buttons, built from each row's
   // category label. They only appear when the rows come from two or more
   // categories; without the script, the full list shows.
@@ -2373,39 +2561,19 @@
     });
     if (categories.length < 2) return;
 
-    const buttons = [];
     const showing = (shown) =>
       (translate("guides_count") || "Showing {shown} of {total}")
         .replace("{shown}", shown)
         .replace("{total}", rows.length);
 
-    const select = (key) => {
+    buildFilters(filters, categories, (key) => {
       let shown = 0;
       rows.forEach((row) => {
         row.hidden = key !== "" && row.mnCategory !== key;
         if (!row.hidden) shown++;
       });
-      buttons.forEach((button) =>
-        button.setAttribute("aria-pressed", String(button.mnKey === key))
-      );
       if (count) count.textContent = showing(shown);
-    };
-
-    const add = (key, name) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "mn-guides__filter";
-      button.textContent = name;
-      button.mnKey = key;
-      button.setAttribute("aria-pressed", String(key === ""));
-      button.addEventListener("click", () => select(key));
-      filters.appendChild(button);
-      buttons.push(button);
-    };
-
-    add("", translate("all_categories") || "All");
-    categories.forEach((category) => add(category.key, category.name));
-    filters.hidden = false;
+    });
     if (count) count.textContent = showing(rows.length);
   }
 
@@ -2592,20 +2760,24 @@
     });
   }
 
-  // Home page FAQ: the first articles of one section (the "Home page FAQ"
-  // setting, an ID or the section's address) as questions that open. Hidden
-  // until they load, and if they can't.
+  // Home page FAQ: the first articles of one or more sections (the "Home page
+  // FAQ" setting: IDs or section addresses, separated by commas) as questions
+  // that open, each in its own card. With several sections, each one is a topic
+  // filter. Hidden until the questions load, and if they can't.
   const HOME_FAQ_LIMIT = 6;
 
-  function initHomeFaq() {
-    const box = document.querySelector("[data-mn-home-faq]");
-    if (!box || !window.fetch) return;
-    const value = box.getAttribute("data-mn-home-faq") || "";
-    const match = value.match(/sections\/(\d+)/) || value.match(/(\d{3,})/);
-    if (!match) return;
-    const id = match[1];
-    const locale = helpCenterLocale();
-    Promise.all([
+  function homeFaqSections(value) {
+    const ids = [];
+    value.split(",").forEach((part) => {
+      const match = part.match(/sections\/(\d+)/) || part.match(/(\d{3,})/);
+      if (match && ids.indexOf(match[1]) === -1) ids.push(match[1]);
+    });
+    return ids;
+  }
+
+  // One section and its first articles; a section that can't load is skipped
+  function loadFaqSection(locale, id) {
+    return Promise.all([
       getJson(`/api/v2/help_center/${locale}/sections/${id}.json`),
       getJson(
         `/api/v2/help_center/${locale}/sections/${id}/articles.json?per_page=${
@@ -2613,40 +2785,149 @@
       }&sort_by=position&sort_order=asc`
       ),
     ])
-      .then(([sectionData, articleData]) => {
-        const section = sectionData.section;
-        const articles = (articleData.articles || []).filter((a) => !a.draft);
-        const list = box.querySelector("[data-mn-home-faq-list]");
-        if (!section || !articles.length || !list) return;
-        box.querySelector("[data-mn-home-faq-title]").textContent = section.name;
-        articles.slice(0, HOME_FAQ_LIMIT).forEach((article) => {
-          const question = document.createElement("h3");
-          question.textContent = article.title;
-          const answer = document.createElement("div");
-          answer.className = "mn-prose mn-home-faq__answer";
-          // The article as the help center shows it on its own page
-          answer.innerHTML = article.body || "";
-          const more = document.createElement("p");
-          const link = document.createElement("a");
-          link.href = article.html_url;
-          link.textContent = translate("open_article") || "Open the article";
-          more.className = "mn-home-faq__open";
-          more.appendChild(link);
-          answer.appendChild(more);
-          list.appendChild(question);
-          list.appendChild(answer);
-        });
-        buildFaq(list);
-        const all = box.querySelector("[data-mn-home-faq-more]");
-        if (all && articles.length > HOME_FAQ_LIMIT) {
-          all.href = section.html_url;
-          all.hidden = false;
-        }
-        box.hidden = false;
-      })
-      .catch(() => {
-        // The section stays hidden
+      .then(([sectionData, articleData]) => ({
+        section: sectionData.section,
+        articles: (articleData.articles || []).filter((a) => !a.draft),
+      }))
+      .catch(() => null);
+  }
+
+  function faqQuestion(list, article, key) {
+    const question = document.createElement("h3");
+    question.textContent = article.title;
+    question.setAttribute("data-mn-faq-key", key);
+    const answer = document.createElement("div");
+    answer.className = "mn-prose mn-home-faq__answer";
+    // The article as the help center shows it on its own page
+    answer.innerHTML = article.body || "";
+    const more = document.createElement("p");
+    const link = document.createElement("a");
+    link.href = article.html_url;
+    link.textContent = translate("open_article") || "Open the article";
+    more.className = "mn-home-faq__open";
+    more.appendChild(link);
+    answer.appendChild(more);
+    list.appendChild(question);
+    list.appendChild(answer);
+  }
+
+  // Puts each question and its answer in a card
+  function wrapFaqItems(list) {
+    const items = [];
+    Array.prototype.slice.call(list.children).forEach((child) => {
+      if (!child.classList.contains("mn-faq__question")) return;
+      const item = document.createElement("div");
+      item.className = "mn-home-faq__item";
+      item.mnKey = child.getAttribute("data-mn-faq-key");
+      const answer = child.nextElementSibling;
+      list.insertBefore(item, child);
+      item.appendChild(child);
+      if (answer && answer.classList.contains("mn-faq__answer")) {
+        item.appendChild(answer);
+      }
+      items.push(item);
+    });
+    return items;
+  }
+
+  function initHomeFaqControls(box, items, groups) {
+    const all = box.querySelector("[data-mn-home-faq-all]");
+    const label = box.querySelector("[data-mn-home-faq-all-label]");
+    const status = box.querySelector("[data-mn-home-faq-status]");
+    const more = box.querySelector("[data-mn-home-faq-more]");
+    const toggles = (visibleOnly) =>
+      items
+        .filter((item) => !visibleOnly || !item.hidden)
+        .map((item) => item.querySelector(".mn-faq__toggle"))
+        .filter(Boolean);
+
+    // "Expand all" until every question shown is open, then "Collapse all"
+    const syncAll = () => {
+      const shown = toggles(true);
+      const open =
+        shown.length > 0 &&
+        shown.every((t) => t.getAttribute("aria-expanded") === "true");
+      if (label) {
+        label.textContent = open
+          ? translate("collapse_all") || "Collapse all"
+          : translate("expand_all") || "Expand all";
+      }
+      return open;
+    };
+    if (all) {
+      all.addEventListener("click", () => {
+        const open = !syncAll();
+        toggles(true).forEach((toggle) => setOpen(toggle, open));
+        syncAll();
       });
+      box.addEventListener("click", (event) => {
+        if (event.target.closest(".mn-faq__toggle")) syncAll();
+      });
+    }
+
+    // "See all questions": the section shown, when it has more than six
+    const syncMore = (key) => {
+      if (!more) return;
+      const group =
+        key === ""
+          ? groups.length === 1
+            ? groups[0]
+            : null
+          : groups.find((g) => String(g.section.id) === key);
+      more.hidden = !(group && group.articles.length > HOME_FAQ_LIMIT);
+      if (group) more.href = group.section.html_url;
+    };
+    syncMore("");
+
+    const filters = box.querySelector("[data-mn-home-faq-filters]");
+    if (filters && groups.length > 1) {
+      buildFilters(
+        filters,
+        groups.map((g) => ({ key: String(g.section.id), name: g.section.name })),
+        (key) => {
+          let shown = 0;
+          items.forEach((item) => {
+            item.hidden = key !== "" && item.mnKey !== key;
+            if (!item.hidden) shown++;
+          });
+          if (status) {
+            status.textContent = (
+              translate("guides_count") || "Showing {shown} of {total}"
+            )
+              .replace("{shown}", shown)
+              .replace("{total}", items.length);
+          }
+          syncMore(key);
+          syncAll();
+        }
+      );
+    }
+  }
+
+  function initHomeFaq() {
+    const box = document.querySelector("[data-mn-home-faq]");
+    if (!box || !window.fetch) return;
+    const ids = homeFaqSections(box.getAttribute("data-mn-home-faq") || "");
+    const list = box.querySelector("[data-mn-home-faq-list]");
+    if (!ids.length || !list) return;
+    const locale = helpCenterLocale();
+    Promise.all(ids.map((id) => loadFaqSection(locale, id))).then((results) => {
+      const groups = results.filter(
+        (r) => r && r.section && r.articles.length > 0
+      );
+      if (!groups.length) return;
+      groups.forEach((group) =>
+        group.articles
+          .slice(0, HOME_FAQ_LIMIT)
+          .forEach((article) =>
+            faqQuestion(list, article, String(group.section.id))
+          )
+      );
+      buildFaq(list);
+      const items = wrapFaqItems(list);
+      initHomeFaqControls(box, items, groups);
+      box.hidden = false;
+    });
   }
 
   // Monora: article page behavior. Contents list with the current heading

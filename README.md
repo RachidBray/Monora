@@ -67,7 +67,7 @@ The preview shows your local files on a real help center, only in your browser. 
 
 ## Theme settings
 
-Everything a buyer can change lives in the settings panel, defined in `manifest.json` (116 settings in 18 groups; Zendesk allows 200).
+Everything a buyer can change lives in the settings panel, defined in `manifest.json` (118 settings in 18 groups; Zendesk allows 200).
 
 - **Look** (colors, presets, dark mode, fonts, sizes, corners, spacing, motion) becomes CSS custom properties in `styles/_settings.scss`. Styles use the `--mn-*` tokens, never the settings directly. Settings that are lists reach CSS as data attributes on `<html>`, set early in `templates/document_head.hbs`.
 - **Content and toggles** (links, texts, show/hide options) are read in the templates with `{{settings.name}}`.

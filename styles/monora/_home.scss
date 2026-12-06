@@ -574,18 +574,101 @@
   }
 }
 
-// Home page FAQ: questions from one section, opening in place
+// Home page FAQ: a centered heading, topic filters and "Expand all", then
+// each question in its own card, opening in place
 .mn-home-faq__inner {
   max-width: 52rem;
+  margin-inline: auto;
 }
 
-.mn-home-faq__answer {
-  padding-bottom: 1.25rem;
+.mn-home-faq__head {
+  margin-bottom: 2.25rem;
+  text-align: center;
+}
+
+.mn-home-faq__title {
+  margin: 0;
+  font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.mn-home-faq__intro {
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--mn-text-muted);
+}
+
+.mn-home-faq__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+// At the end of the row, also when there are no filters
+.mn-home-faq__all {
+  margin-inline-start: auto;
+}
+
+.mn-home-faq__list.mn-faq.is-ready {
+  display: grid;
+  gap: 0.75rem;
+  border-bottom: 0;
+}
+
+.mn-home-faq__item {
+  border: 1px solid var(--mn-border);
+  border-radius: var(--mn-radius);
+  background-color: var(--mn-bg);
+  transition: border-color var(--mn-dur-fast) ease;
+
+  &:hover {
+    border-color: var(--mn-border-strong);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  .mn-faq__question {
+    border-top: 0;
+  }
+
+  .mn-faq__toggle {
+    padding: 1.125rem 1.25rem;
+  }
+
+  .mn-faq__toggle:focus-visible {
+    border-radius: inherit;
+  }
+
+  .mn-faq__answer {
+    padding: 0 1.25rem 1.25rem;
+  }
+}
+
+// Answers are whole articles: their headings keep a card's scale
+.mn-home-faq .mn-home-faq__answer :is(h2, h3, h4) {
+  margin-top: 1.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.mn-home-faq .mn-home-faq__answer > :first-child {
+  margin-top: 0;
 }
 
 .mn-home-faq__open {
   margin-top: 1rem;
   font-weight: 500;
+}
+
+.mn-home-faq [data-mn-home-faq-more] {
+  margin-top: 1.5rem;
 }
 
 .mn-home-faq [data-mn-home-faq-more][hidden] {
@@ -628,18 +711,22 @@
   color: var(--mn-text-muted);
 }
 
-.mn-guides__filters {
+// Filter buttons, shared by the guide and the home page FAQ
+.mn-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 1.75rem;
 
   &[hidden] {
     display: none;
   }
 }
 
-.mn-guides__filter {
+.mn-guides__filters {
+  margin-top: 1.75rem;
+}
+
+.mn-pill {
   min-height: 2.5rem;
   padding: 0 1rem;
   border: 1px solid var(--mn-border);

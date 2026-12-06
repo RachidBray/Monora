@@ -1,7 +1,7 @@
 {
   "name": "Monora",
   "author": "Addicted to Web",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "api_version": 4,
   "default_locale": "en-us",
   "settings": [
@@ -772,6 +772,20 @@
           "type": "text",
           "description": "home_faq_section_description",
           "label": "home_faq_section_label",
+          "value": ""
+        },
+        {
+          "identifier": "home_faq_title",
+          "type": "text",
+          "description": "home_faq_title_description",
+          "label": "home_faq_title_label",
+          "value": ""
+        },
+        {
+          "identifier": "home_faq_intro",
+          "type": "text",
+          "description": "home_faq_intro_description",
+          "label": "home_faq_intro_label",
           "value": ""
         }
       ]

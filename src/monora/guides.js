@@ -2,6 +2,7 @@
 // category label. They only appear when the rows come from two or more
 // categories; without the script, the full list shows.
 
+import { buildFilters } from "./filters";
 import { translate } from "./i18n";
 
 function categoryOf(row) {
@@ -31,38 +32,18 @@ export function initGuides() {
   });
   if (categories.length < 2) return;
 
-  const buttons = [];
   const showing = (shown) =>
     (translate("guides_count") || "Showing {shown} of {total}")
       .replace("{shown}", shown)
       .replace("{total}", rows.length);
 
-  const select = (key) => {
+  buildFilters(filters, categories, (key) => {
     let shown = 0;
     rows.forEach((row) => {
       row.hidden = key !== "" && row.mnCategory !== key;
       if (!row.hidden) shown++;
     });
-    buttons.forEach((button) =>
-      button.setAttribute("aria-pressed", String(button.mnKey === key))
-    );
     if (count) count.textContent = showing(shown);
-  };
-
-  const add = (key, name) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "mn-guides__filter";
-    button.textContent = name;
-    button.mnKey = key;
-    button.setAttribute("aria-pressed", String(key === ""));
-    button.addEventListener("click", () => select(key));
-    filters.appendChild(button);
-    buttons.push(button);
-  };
-
-  add("", translate("all_categories") || "All");
-  categories.forEach((category) => add(category.key, category.name));
-  filters.hidden = false;
+  });
   if (count) count.textContent = showing(rows.length);
 }

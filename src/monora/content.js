@@ -1,5 +1,6 @@
 import { helpCenterLocale } from "./sideNav";
 import { getJson } from "./api";
+import { buildFilters } from "./filters";
 import { translate } from "./i18n";
 
 // Article content blocks that need script: FAQ questions that open and
@@ -135,20 +136,24 @@ export function initReleaseLines() {
   });
 }
 
-// Home page FAQ: the first articles of one section (the "Home page FAQ"
-// setting, an ID or the section's address) as questions that open. Hidden
-// until they load, and if they can't.
+// Home page FAQ: the first articles of one or more sections (the "Home page
+// FAQ" setting: IDs or section addresses, separated by commas) as questions
+// that open, each in its own card. With several sections, each one is a topic
+// filter. Hidden until the questions load, and if they can't.
 const HOME_FAQ_LIMIT = 6;
 
-export function initHomeFaq() {
-  const box = document.querySelector("[data-mn-home-faq]");
-  if (!box || !window.fetch) return;
-  const value = box.getAttribute("data-mn-home-faq") || "";
-  const match = value.match(/sections\/(\d+)/) || value.match(/(\d{3,})/);
-  if (!match) return;
-  const id = match[1];
-  const locale = helpCenterLocale();
-  Promise.all([
+function homeFaqSections(value) {
+  const ids = [];
+  value.split(",").forEach((part) => {
+    const match = part.match(/sections\/(\d+)/) || part.match(/(\d{3,})/);
+    if (match && ids.indexOf(match[1]) === -1) ids.push(match[1]);
+  });
+  return ids;
+}
+
+// One section and its first articles; a section that can't load is skipped
+function loadFaqSection(locale, id) {
+  return Promise.all([
     getJson(`/api/v2/help_center/${locale}/sections/${id}.json`),
     getJson(
       `/api/v2/help_center/${locale}/sections/${id}/articles.json?per_page=${
@@ -156,38 +161,147 @@ export function initHomeFaq() {
       }&sort_by=position&sort_order=asc`
     ),
   ])
-    .then(([sectionData, articleData]) => {
-      const section = sectionData.section;
-      const articles = (articleData.articles || []).filter((a) => !a.draft);
-      const list = box.querySelector("[data-mn-home-faq-list]");
-      if (!section || !articles.length || !list) return;
-      box.querySelector("[data-mn-home-faq-title]").textContent = section.name;
-      articles.slice(0, HOME_FAQ_LIMIT).forEach((article) => {
-        const question = document.createElement("h3");
-        question.textContent = article.title;
-        const answer = document.createElement("div");
-        answer.className = "mn-prose mn-home-faq__answer";
-        // The article as the help center shows it on its own page
-        answer.innerHTML = article.body || "";
-        const more = document.createElement("p");
-        const link = document.createElement("a");
-        link.href = article.html_url;
-        link.textContent = translate("open_article") || "Open the article";
-        more.className = "mn-home-faq__open";
-        more.appendChild(link);
-        answer.appendChild(more);
-        list.appendChild(question);
-        list.appendChild(answer);
-      });
-      buildFaq(list);
-      const all = box.querySelector("[data-mn-home-faq-more]");
-      if (all && articles.length > HOME_FAQ_LIMIT) {
-        all.href = section.html_url;
-        all.hidden = false;
-      }
-      box.hidden = false;
-    })
-    .catch(() => {
-      // The section stays hidden
+    .then(([sectionData, articleData]) => ({
+      section: sectionData.section,
+      articles: (articleData.articles || []).filter((a) => !a.draft),
+    }))
+    .catch(() => null);
+}
+
+function faqQuestion(list, article, key) {
+  const question = document.createElement("h3");
+  question.textContent = article.title;
+  question.setAttribute("data-mn-faq-key", key);
+  const answer = document.createElement("div");
+  answer.className = "mn-prose mn-home-faq__answer";
+  // The article as the help center shows it on its own page
+  answer.innerHTML = article.body || "";
+  const more = document.createElement("p");
+  const link = document.createElement("a");
+  link.href = article.html_url;
+  link.textContent = translate("open_article") || "Open the article";
+  more.className = "mn-home-faq__open";
+  more.appendChild(link);
+  answer.appendChild(more);
+  list.appendChild(question);
+  list.appendChild(answer);
+}
+
+// Puts each question and its answer in a card
+function wrapFaqItems(list) {
+  const items = [];
+  Array.prototype.slice.call(list.children).forEach((child) => {
+    if (!child.classList.contains("mn-faq__question")) return;
+    const item = document.createElement("div");
+    item.className = "mn-home-faq__item";
+    item.mnKey = child.getAttribute("data-mn-faq-key");
+    const answer = child.nextElementSibling;
+    list.insertBefore(item, child);
+    item.appendChild(child);
+    if (answer && answer.classList.contains("mn-faq__answer")) {
+      item.appendChild(answer);
+    }
+    items.push(item);
+  });
+  return items;
+}
+
+function initHomeFaqControls(box, items, groups) {
+  const all = box.querySelector("[data-mn-home-faq-all]");
+  const label = box.querySelector("[data-mn-home-faq-all-label]");
+  const status = box.querySelector("[data-mn-home-faq-status]");
+  const more = box.querySelector("[data-mn-home-faq-more]");
+  const toggles = (visibleOnly) =>
+    items
+      .filter((item) => !visibleOnly || !item.hidden)
+      .map((item) => item.querySelector(".mn-faq__toggle"))
+      .filter(Boolean);
+
+  // "Expand all" until every question shown is open, then "Collapse all"
+  const syncAll = () => {
+    const shown = toggles(true);
+    const open =
+      shown.length > 0 &&
+      shown.every((t) => t.getAttribute("aria-expanded") === "true");
+    if (label) {
+      label.textContent = open
+        ? translate("collapse_all") || "Collapse all"
+        : translate("expand_all") || "Expand all";
+    }
+    return open;
+  };
+  if (all) {
+    all.addEventListener("click", () => {
+      const open = !syncAll();
+      toggles(true).forEach((toggle) => setOpen(toggle, open));
+      syncAll();
     });
+    box.addEventListener("click", (event) => {
+      if (event.target.closest(".mn-faq__toggle")) syncAll();
+    });
+  }
+
+  // "See all questions": the section shown, when it has more than six
+  const syncMore = (key) => {
+    if (!more) return;
+    const group =
+      key === ""
+        ? groups.length === 1
+          ? groups[0]
+          : null
+        : groups.find((g) => String(g.section.id) === key);
+    more.hidden = !(group && group.articles.length > HOME_FAQ_LIMIT);
+    if (group) more.href = group.section.html_url;
+  };
+  syncMore("");
+
+  const filters = box.querySelector("[data-mn-home-faq-filters]");
+  if (filters && groups.length > 1) {
+    buildFilters(
+      filters,
+      groups.map((g) => ({ key: String(g.section.id), name: g.section.name })),
+      (key) => {
+        let shown = 0;
+        items.forEach((item) => {
+          item.hidden = key !== "" && item.mnKey !== key;
+          if (!item.hidden) shown++;
+        });
+        if (status) {
+          status.textContent = (
+            translate("guides_count") || "Showing {shown} of {total}"
+          )
+            .replace("{shown}", shown)
+            .replace("{total}", items.length);
+        }
+        syncMore(key);
+        syncAll();
+      }
+    );
+  }
+}
+
+export function initHomeFaq() {
+  const box = document.querySelector("[data-mn-home-faq]");
+  if (!box || !window.fetch) return;
+  const ids = homeFaqSections(box.getAttribute("data-mn-home-faq") || "");
+  const list = box.querySelector("[data-mn-home-faq-list]");
+  if (!ids.length || !list) return;
+  const locale = helpCenterLocale();
+  Promise.all(ids.map((id) => loadFaqSection(locale, id))).then((results) => {
+    const groups = results.filter(
+      (r) => r && r.section && r.articles.length > 0
+    );
+    if (!groups.length) return;
+    groups.forEach((group) =>
+      group.articles
+        .slice(0, HOME_FAQ_LIMIT)
+        .forEach((article) =>
+          faqQuestion(list, article, String(group.section.id))
+        )
+    );
+    buildFaq(list);
+    const items = wrapFaqItems(list);
+    initHomeFaqControls(box, items, groups);
+    box.hidden = false;
+  });
 }
