@@ -6,7 +6,7 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 
 - First development version, on Templating API v4.
 - Self-hosted fonts: Geist (default for headings and text), Instrument Serif (optional for headings) and Geist Mono. No requests to third-party font services.
-- Theme settings: 109 settings in 18 groups covering brand (with an optional dark mode logo), colors and presets, dark mode, fonts, shape and layout, motion and accessibility, header, announcement bar, home page, search, category and section pages, article page, request form, footer and custom CSS. The look settings work through design tokens; setting labels and descriptions are translated into every language the theme supports.
+- Theme settings: 113 settings in 18 groups covering brand (with an optional dark mode logo), colors and presets, dark mode, fonts, shape and layout, motion and accessibility, header, announcement bar, home page, search, category and section pages, article page, request form, footer and custom CSS. The look settings work through design tokens; setting labels and descriptions are translated into every language the theme supports.
 - `yarn lint:manifest` checks the settings against Zendesk's limits.
 - Header, announcement bar, footer and home page in Monora's design: settings-driven links, dark mode switch, mobile menu, popular searches, topic tiles with icons chosen in the settings, promoted articles and recent activity. Every page, including the ones not redesigned yet, follows the color presets and dark mode.
 - Category and section pages: breadcrumbs with a compact search, a sidebar with the other topics or the category's sections (from the Help Center API, in the visitor's language, without the 100-item limit), sections in one or two columns, subsections, follow buttons and pagination.
@@ -35,3 +35,6 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - The settings labels and descriptions are translated into the 34 other languages, using Zendesk's own wording for shared terms (help center, request, community). Option names in the lists stay in English, so descriptions quote them in English too.
 - Category icons (was "Topic icons"): the setting starts with 42 common names (Getting started, Account, Billing, Order, Troubleshooting, FAQ, Contact and more), a name also matches longer names that contain it as whole words, plurals included, and the label and description explain the format in every language.
 - The minimal footer also hides the categories column, so a footer that switches style after the page loads stays one row.
+- Custom font: a "Custom font (below)" option in both font lists, with a font name and a stylesheet address (Google Fonts, Adobe Fonts or the help center's own), loaded only when set.
+- Category icon style: plain, or in a bordered tile with the icon in the accent color, everywhere category icons appear.
+- Home page FAQ: a section's address or ID shows its first six articles on the home page as questions that open, with the section's name as the heading and a link to the rest.

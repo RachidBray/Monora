@@ -1578,6 +1578,74 @@
     },
   });
 
+  // Home page FAQ
+  Object.assign(STRINGS, {
+    all_questions: {
+      ar: "عرض كل الأسئلة",
+      bg: "Вижте всички въпроси",
+      cs: "Zobrazit všechny otázky",
+      da: "Se alle spørgsmål",
+      de: "Alle Fragen anzeigen",
+      el: "Όλες οι ερωτήσεις",
+      es: "Ver todas las preguntas",
+      fi: "Näytä kaikki kysymykset",
+      fr: "Voir toutes les questions",
+      he: "לכל השאלות",
+      hi: "सभी प्रश्न देखें",
+      hu: "Az összes kérdés",
+      id: "Lihat semua pertanyaan",
+      it: "Vedi tutte le domande",
+      ja: "すべての質問を見る",
+      ko: "모든 질문 보기",
+      nl: "Alle vragen bekijken",
+      no: "Se alle spørsmål",
+      pl: "Zobacz wszystkie pytania",
+      pt: "Ver todas as perguntas",
+      ro: "Vedeți toate întrebările",
+      ru: "Все вопросы",
+      sk: "Zobraziť všetky otázky",
+      sv: "Se alla frågor",
+      th: "ดูคำถามทั้งหมด",
+      tr: "Tüm soruları görün",
+      uk: "Усі запитання",
+      vi: "Xem tất cả câu hỏi",
+      "zh-cn": "查看所有问题",
+      "zh-tw": "查看所有問題",
+    },
+    open_article: {
+      ar: "فتح المقالة",
+      bg: "Отваряне на статията",
+      cs: "Otevřít článek",
+      da: "Åbn artiklen",
+      de: "Beitrag öffnen",
+      el: "Άνοιγμα του άρθρου",
+      es: "Abrir el artículo",
+      fi: "Avaa artikkeli",
+      fr: "Ouvrir l’article",
+      he: "פתיחת המאמר",
+      hi: "लेख खोलें",
+      hu: "A cikk megnyitása",
+      id: "Buka artikel",
+      it: "Apri l’articolo",
+      ja: "記事を開く",
+      ko: "문서 열기",
+      nl: "Het artikel openen",
+      no: "Åpne artikkelen",
+      pl: "Otwórz artykuł",
+      pt: "Abrir o artigo",
+      ro: "Deschideți articolul",
+      ru: "Открыть статью",
+      sk: "Otvoriť článok",
+      sv: "Öppna artikeln",
+      th: "เปิดบทความ",
+      tr: "Makaleyi açın",
+      uk: "Відкрити статтю",
+      vi: "Mở bài viết",
+      "zh-cn": "打开文章",
+      "zh-tw": "開啟文章",
+    },
+  });
+
   function currentLanguage() {
     return (document.documentElement.getAttribute("lang") || "en").toLowerCase();
   }
@@ -2297,6 +2365,70 @@
     });
   }
 
+  // Home page FAQ: the first articles of one section (the "Home page FAQ"
+  // setting, an ID or the section's address) as questions that open. Hidden
+  // until they load, and if they can't.
+  const HOME_FAQ_LIMIT = 6;
+
+  function initHomeFaq() {
+    const box = document.querySelector("[data-mn-home-faq]");
+    if (!box || !window.fetch) return;
+    const value = box.getAttribute("data-mn-home-faq") || "";
+    const match = value.match(/sections\/(\d+)/) || value.match(/(\d{3,})/);
+    if (!match) return;
+    const id = match[1];
+    const locale = helpCenterLocale();
+    const get = (url) =>
+      fetch(url, {
+        credentials: "same-origin",
+        headers: { Accept: "application/json" },
+      }).then((response) =>
+        response.ok ? response.json() : Promise.reject(response.status)
+      );
+    Promise.all([
+      get(`/api/v2/help_center/${locale}/sections/${id}.json`),
+      get(
+        `/api/v2/help_center/${locale}/sections/${id}/articles.json?per_page=${
+        HOME_FAQ_LIMIT + 1
+      }&sort_by=position&sort_order=asc`
+      ),
+    ])
+      .then(([sectionData, articleData]) => {
+        const section = sectionData.section;
+        const articles = (articleData.articles || []).filter((a) => !a.draft);
+        const list = box.querySelector("[data-mn-home-faq-list]");
+        if (!section || !articles.length || !list) return;
+        box.querySelector("[data-mn-home-faq-title]").textContent = section.name;
+        articles.slice(0, HOME_FAQ_LIMIT).forEach((article) => {
+          const question = document.createElement("h3");
+          question.textContent = article.title;
+          const answer = document.createElement("div");
+          answer.className = "mn-prose mn-home-faq__answer";
+          // The article as the help center shows it on its own page
+          answer.innerHTML = article.body || "";
+          const more = document.createElement("p");
+          const link = document.createElement("a");
+          link.href = article.html_url;
+          link.textContent = translate("open_article") || "Open the article";
+          more.className = "mn-home-faq__open";
+          more.appendChild(link);
+          answer.appendChild(more);
+          list.appendChild(question);
+          list.appendChild(answer);
+        });
+        buildFaq(list);
+        const all = box.querySelector("[data-mn-home-faq-more]");
+        if (all && articles.length > HOME_FAQ_LIMIT) {
+          all.href = section.html_url;
+          all.hidden = false;
+        }
+        box.hidden = false;
+      })
+      .catch(() => {
+        // The section stays hidden
+      });
+  }
+
   // Monora: article page behavior. Contents list with the current heading
   // highlighted, reading time, copy link, code copy buttons, scrollable tables,
   // tabs written by authors, previous/next links and the article tree.
@@ -2737,6 +2869,7 @@
     initSideDetails();
     initTree();
     initFaq();
+    initHomeFaq();
     initReleaseLines();
     initTabs();
     initCodeBlocks();

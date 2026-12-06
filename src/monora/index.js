@@ -12,7 +12,12 @@ import { initPopularSearches, initTopicIcons, initReveal } from "./home";
 import { initSideNav } from "./sideNav";
 import { initFooterCategories } from "./footer";
 import { initFilterLists, initSearchButtons } from "./search";
-import { initFaq, initHashTargets, initReleaseLines } from "./content";
+import {
+  initFaq,
+  initHashTargets,
+  initReleaseLines,
+  initHomeFaq,
+} from "./content";
 import {
   initToc,
   initReadTime,
@@ -41,6 +46,7 @@ window.addEventListener("DOMContentLoaded", () => {
   initSideDetails();
   initTree();
   initFaq();
+  initHomeFaq();
   initReleaseLines();
   initTabs();
   initCodeBlocks();

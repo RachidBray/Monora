@@ -1,3 +1,6 @@
+import { helpCenterLocale } from "./sideNav";
+import { translate } from "./i18n";
+
 // Article content blocks that need script: FAQ questions that open and
 // close, and opening whatever a link's #anchor points to.
 //
@@ -11,7 +14,7 @@ const CHEVRON =
 
 let faqCount = 0;
 
-function buildFaq(container) {
+export function buildFaq(container) {
   const first = container.querySelector(
     ":scope > h2, :scope > h3, :scope > h4"
   );
@@ -129,4 +132,68 @@ export function initReleaseLines() {
     place();
     if ("ResizeObserver" in window) new ResizeObserver(place).observe(box);
   });
+}
+
+// Home page FAQ: the first articles of one section (the "Home page FAQ"
+// setting, an ID or the section's address) as questions that open. Hidden
+// until they load, and if they can't.
+const HOME_FAQ_LIMIT = 6;
+
+export function initHomeFaq() {
+  const box = document.querySelector("[data-mn-home-faq]");
+  if (!box || !window.fetch) return;
+  const value = box.getAttribute("data-mn-home-faq") || "";
+  const match = value.match(/sections\/(\d+)/) || value.match(/(\d{3,})/);
+  if (!match) return;
+  const id = match[1];
+  const locale = helpCenterLocale();
+  const get = (url) =>
+    fetch(url, {
+      credentials: "same-origin",
+      headers: { Accept: "application/json" },
+    }).then((response) =>
+      response.ok ? response.json() : Promise.reject(response.status)
+    );
+  Promise.all([
+    get(`/api/v2/help_center/${locale}/sections/${id}.json`),
+    get(
+      `/api/v2/help_center/${locale}/sections/${id}/articles.json?per_page=${
+        HOME_FAQ_LIMIT + 1
+      }&sort_by=position&sort_order=asc`
+    ),
+  ])
+    .then(([sectionData, articleData]) => {
+      const section = sectionData.section;
+      const articles = (articleData.articles || []).filter((a) => !a.draft);
+      const list = box.querySelector("[data-mn-home-faq-list]");
+      if (!section || !articles.length || !list) return;
+      box.querySelector("[data-mn-home-faq-title]").textContent = section.name;
+      articles.slice(0, HOME_FAQ_LIMIT).forEach((article) => {
+        const question = document.createElement("h3");
+        question.textContent = article.title;
+        const answer = document.createElement("div");
+        answer.className = "mn-prose mn-home-faq__answer";
+        // The article as the help center shows it on its own page
+        answer.innerHTML = article.body || "";
+        const more = document.createElement("p");
+        const link = document.createElement("a");
+        link.href = article.html_url;
+        link.textContent = translate("open_article") || "Open the article";
+        more.className = "mn-home-faq__open";
+        more.appendChild(link);
+        answer.appendChild(more);
+        list.appendChild(question);
+        list.appendChild(answer);
+      });
+      buildFaq(list);
+      const all = box.querySelector("[data-mn-home-faq-more]");
+      if (all && articles.length > HOME_FAQ_LIMIT) {
+        all.href = section.html_url;
+        all.hidden = false;
+      }
+      box.hidden = false;
+    })
+    .catch(() => {
+      // The section stays hidden
+    });
 }

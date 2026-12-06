@@ -290,6 +290,34 @@
   color: var(--mn-text);
 }
 
+// "In a tile": the icon sits in a square of the page color, drawn in the
+// accent color, so it stands out on the tiles and takes the brand color
+:root[data-icons="tile"] .mn-topic__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--mn-border);
+  border-radius: calc(var(--mn-radius) * 0.75);
+  background-color: var(--mn-bg);
+  color: var(--mn-accent);
+
+  svg {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+}
+
+:root[data-icons="tile"] .mn-topics--list .mn-topic__icon {
+  width: 2.25rem;
+  height: 2.25rem;
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
 .mn-topic__title {
   grid-area: title;
   margin: 0;
@@ -544,4 +572,22 @@
     opacity: 0;
     transform: translateY(0.75rem);
   }
+}
+
+// Home page FAQ: questions from one section, opening in place
+.mn-home-faq__inner {
+  max-width: 52rem;
+}
+
+.mn-home-faq__answer {
+  padding-bottom: 1.25rem;
+}
+
+.mn-home-faq__open {
+  margin-top: 1rem;
+  font-weight: 500;
+}
+
+.mn-home-faq [data-mn-home-faq-more][hidden] {
+  display: none;
 }

@@ -115,3 +115,19 @@
     </section>
   {{/if}}
 {{/if}}
+
+{{!-- Questions from one section, filled by the theme script from the Help Center API --}}
+{{#if settings.home_faq_section}}
+  <section class="mn-section mn-home-faq" aria-labelledby="mn-home-faq-title" data-mn-home-faq="{{settings.home_faq_section}}" hidden>
+    <div class="mn-container">
+      <div class="mn-home-faq__inner">
+        <h2 class="mn-section__title" id="mn-home-faq-title" data-mn-home-faq-title></h2>
+        <div class="mn-faq mn-home-faq__list" data-mn-home-faq-list></div>
+        <a class="mn-see-all" href="#" data-mn-home-faq-more hidden>
+          <span data-mn-t="all_questions">See all questions</span>
+          <svg class="mn-icon mn-icon--dir" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+{{/if}}

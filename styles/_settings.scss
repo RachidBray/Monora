@@ -32,7 +32,9 @@
   --mn-dark-link-hover: color-mix(in srgb, var(--mn-dark-text) 75%, var(--mn-dark-bg));
   --mn-dark-link-visited: var(--mn-dark-text);
 
-  // Type
+  // Type. "Custom font (below)" in the font lists sets var(--mn-custom-font):
+  // the name from the Custom font setting, then the system fonts
+  --mn-custom-font: "$custom_font_name", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --mn-font-heading: $heading_font;
   --mn-font-text: $text_font;
   --mn-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
