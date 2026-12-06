@@ -11,6 +11,7 @@ import {
 import { initPopularSearches, initTopicIcons, initReveal } from "./home";
 import { initSideNav } from "./sideNav";
 import { initFooterCategories } from "./footer";
+import { initGuides } from "./guides";
 import { initFilterLists, initSearchButtons } from "./search";
 import {
   initFaq,
@@ -47,6 +48,7 @@ window.addEventListener("DOMContentLoaded", () => {
   initTree();
   initFaq();
   initHomeFaq();
+  initGuides();
   initReleaseLines();
   initTabs();
   initCodeBlocks();

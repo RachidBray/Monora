@@ -1,7 +1,7 @@
 {
   "name": "Monora",
   "author": "Addicted to Web",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "api_version": 4,
   "default_locale": "en-us",
   "settings": [
@@ -727,6 +727,37 @@
           "type": "checkbox",
           "description": "show_promoted_articles_description",
           "label": "show_promoted_articles_label",
+          "value": true
+        },
+        {
+          "identifier": "promoted_style",
+          "type": "list",
+          "description": "promoted_style_description",
+          "label": "promoted_style_label",
+          "options": [
+            {
+              "label": "Numbered guide",
+              "value": "guide"
+            },
+            {
+              "label": "Simple list",
+              "value": "list"
+            }
+          ],
+          "value": "guide"
+        },
+        {
+          "identifier": "promoted_intro",
+          "type": "text",
+          "description": "promoted_intro_description",
+          "label": "promoted_intro_label",
+          "value": ""
+        },
+        {
+          "identifier": "promoted_filters",
+          "type": "checkbox",
+          "description": "promoted_filters_description",
+          "label": "promoted_filters_label",
           "value": true
         },
         {
