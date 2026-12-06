@@ -1,6 +1,6 @@
 // Monora: popular searches, topic icons and the fade-in as sections scroll into view.
 
-import { iconSvg, iconKey, parseIconSetting, DEFAULT_ICON } from "./icons";
+import { iconSvg, matchIcon, parseIconSetting, DEFAULT_ICON } from "./icons";
 
 export function initPopularSearches() {
   const box = document.querySelector("[data-mn-popular]");
@@ -37,8 +37,7 @@ export function initTopicIcons() {
         topic.getAttribute("data-mn-topic-name") ||
         (topic.querySelector(".mn-topic__title") || {}).textContent;
       const name =
-        map[topic.getAttribute("data-mn-topic-id")] ||
-        map[iconKey(title)] ||
+        matchIcon(map, topic.getAttribute("data-mn-topic-id"), title) ||
         fallback;
       slot.innerHTML = iconSvg(name, 24);
     });

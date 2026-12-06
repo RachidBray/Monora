@@ -1,6 +1,6 @@
 // Monora's topic icons. Admins pick one per category (or per section in a
-// help center with one category) in the "Topic icons" setting, as
-// "category ID:icon name" pairs. Names that aren't in this set are ignored,
+// help center with one category) in the "Category icons" setting, as
+// "name or ID:icon name" pairs. Icon names that aren't in this set are ignored,
 // so nothing from the setting reaches the page as markup.
 
 export const ICONS = {
@@ -86,6 +86,40 @@ export function iconKey(text) {
     .trim()
     .replace(/\s+/g, " ")
     .toLowerCase();
+}
+
+// Words of a name, lowercase, separated by single spaces, so names can be
+// compared as whole words ("Billing" in "Billing and plans")
+function words(text) {
+  return ` ${iconKey(text).replace(/[\s.,;:!?()[\]{}"'’&/\\|+–—-]+/g, " ")} `;
+}
+
+// The icon for a category or section: its ID or exact name first, then a
+// name from the setting that appears as whole words in it (or with a plural
+// "s"); the one that comes first in the name wins, then the longest
+export function matchIcon(map, id, title) {
+  if (id && map[id]) return map[id];
+  const key = iconKey(title);
+  if (!key) return null;
+  if (map[key]) return map[key];
+  const haystack = words(key);
+  let best = null;
+  Object.keys(map).forEach((name) => {
+    if (/^\d+$/.test(name)) return;
+    const needle = words(name).trim();
+    if (!needle) return;
+    let at = haystack.indexOf(` ${needle} `);
+    if (at < 0) at = haystack.indexOf(` ${needle}s `);
+    if (at < 0) return;
+    if (
+      !best ||
+      at < best.at ||
+      (at === best.at && needle.length > best.length)
+    ) {
+      best = { at, length: needle.length, icon: map[name] };
+    }
+  });
+  return best ? best.icon : null;
 }
 
 export function parseIconSetting(text) {

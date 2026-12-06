@@ -1,7 +1,7 @@
 {
   "name": "Monora",
   "author": "Addicted to Web",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "api_version": 4,
   "default_locale": "en-us",
   "settings": [
@@ -681,7 +681,7 @@
           "type": "text",
           "description": "category_icons_description",
           "label": "category_icons_label",
-          "value": ""
+          "value": "Getting started:compass, Account:user, Profile:user, Sign in:key, Password:key, Security:shield, Privacy:lock, Billing:card, Payment:card, Pricing:tag, Plan:tag, Subscription:receipt, Invoice:receipt, Order:cart, Shipping:truck, Delivery:truck, Return:return, Refund:return, Product:box, Feature:sparkle, Setup:settings, Settings:settings, Integration:bolt, API:code, Developer:terminal, Troubleshooting:wrench, FAQ:question, Question:question, Guide:book, Tutorial:play, Video:play, Community:chat, Contact:mail, Support:lifebuoy, Download:download, Release notes:star, Update:bell, Team:users, Mobile:device, Report:chart, Project:briefcase, Task:file"
         },
         {
           "identifier": "show_promoted_articles",
