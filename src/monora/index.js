@@ -23,6 +23,7 @@ import {
   initPager,
   initTree,
   initSideDetails,
+  initVoteNames,
 } from "./article";
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -45,6 +46,7 @@ window.addEventListener("DOMContentLoaded", () => {
   initTables();
   initToc();
   initReadTime();
+  initVoteNames();
   initCopyLink();
   initPager();
   initFilterLists();

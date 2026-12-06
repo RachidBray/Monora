@@ -64,8 +64,15 @@ export function initReveal() {
     },
     { rootMargin: "0px 0px -5% 0px" }
   );
-  document
-    .querySelectorAll(".mn-reveal")
-    .forEach((element) => observer.observe(element));
+  // What's already on screen is shown at once: hiding it to fade it in
+  // would only delay the first paint of the page's main content
+  const fold = window.innerHeight;
+  document.querySelectorAll(".mn-reveal").forEach((element) => {
+    if (element.getBoundingClientRect().top < fold) {
+      element.classList.add("is-visible");
+    } else {
+      observer.observe(element);
+    }
+  });
   root.classList.add("mn-reveal-ready");
 }

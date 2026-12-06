@@ -22,7 +22,8 @@
 
 <div class="mn-container mn-with-sidebar{{#unless settings.show_side_nav}} mn-with-sidebar--none{{/unless}}">
   {{#if settings.show_side_nav}}
-    <nav class="mn-side-nav" aria-labelledby="mn-side-nav-title" data-mn-side-nav="categories" data-mn-current-id="{{category.id}}" hidden>
+    {{!-- Shown from the start, so the page doesn't move when the list arrives; the script hides it if there's nothing to list --}}
+    <nav class="mn-side-nav" aria-labelledby="mn-side-nav-title" data-mn-side-nav="categories" data-mn-current-id="{{category.id}}">
       <details class="mn-disclosure mn-side-nav__panel" data-mn-side-details>
         <summary>
           <span id="mn-side-nav-title">{{t 'categories'}}</span>

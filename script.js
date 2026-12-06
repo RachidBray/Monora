@@ -1899,9 +1899,16 @@
       },
       { rootMargin: "0px 0px -5% 0px" }
     );
-    document
-      .querySelectorAll(".mn-reveal")
-      .forEach((element) => observer.observe(element));
+    // What's already on screen is shown at once: hiding it to fade it in
+    // would only delay the first paint of the page's main content
+    const fold = window.innerHeight;
+    document.querySelectorAll(".mn-reveal").forEach((element) => {
+      if (element.getBoundingClientRect().top < fold) {
+        element.classList.add("is-visible");
+      } else {
+        observer.observe(element);
+      }
+    });
     root.classList.add("mn-reveal-ready");
   }
 
@@ -2637,6 +2644,28 @@
     sync();
   }
 
+  // Zendesk's vote buttons show "Yes" and "No" but are named "This article
+  // was helpful" and "This article was not helpful", so people using speech
+  // input can't say what they see (WCAG 2.5.3). The group around the buttons
+  // already names the question, so each button keeps its visible text as its
+  // name, also if Zendesk sets the label again after a vote.
+  function initVoteNames() {
+    document.querySelectorAll(".mn-vote__button").forEach((button) => {
+      const useVisibleText = () => {
+        if (button.hasAttribute("aria-label")) {
+          button.removeAttribute("aria-label");
+        }
+      };
+      useVisibleText();
+      if ("MutationObserver" in window) {
+        new MutationObserver(useVisibleText).observe(button, {
+          attributes: true,
+          attributeFilter: ["aria-label"],
+        });
+      }
+    });
+  }
+
   // Monora's page behavior, bundled into script.js with the shared scripts.
 
 
@@ -2660,6 +2689,7 @@
     initTables();
     initToc();
     initReadTime();
+    initVoteNames();
     initCopyLink();
     initPager();
     initFilterLists();

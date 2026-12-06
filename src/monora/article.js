@@ -398,3 +398,25 @@ export function initSideDetails() {
   wide.addEventListener("change", sync);
   sync();
 }
+
+// Zendesk's vote buttons show "Yes" and "No" but are named "This article
+// was helpful" and "This article was not helpful", so people using speech
+// input can't say what they see (WCAG 2.5.3). The group around the buttons
+// already names the question, so each button keeps its visible text as its
+// name, also if Zendesk sets the label again after a vote.
+export function initVoteNames() {
+  document.querySelectorAll(".mn-vote__button").forEach((button) => {
+    const useVisibleText = () => {
+      if (button.hasAttribute("aria-label")) {
+        button.removeAttribute("aria-label");
+      }
+    };
+    useVisibleText();
+    if ("MutationObserver" in window) {
+      new MutationObserver(useVisibleText).observe(button, {
+        attributes: true,
+        attributeFilter: ["aria-label"],
+      });
+    }
+  });
+}

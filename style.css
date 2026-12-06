@@ -2935,6 +2935,7 @@ ul {
 }
 .status-label-pinned, .status-label-featured, .status-label-official {
   background-color: var(--mn-accent);
+  color: var(--mn-on-accent);
 }
 .status-label-official {
   border-radius: 0;
@@ -5294,6 +5295,11 @@ a:hover {
   outline-offset: 3px;
 }
 
+input:is([type=submit], [type=button], [type=reset]):focus-visible {
+  outline: 2px solid var(--mn-focus);
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   :root[data-motion=on] {
     scroll-behavior: smooth;
@@ -5408,6 +5414,15 @@ a:hover {
 @media (prefers-reduced-motion: no-preference) {
   :root[data-motion=on] :is(.mn-btn, .mn-icon-btn):active {
     transform: scale(0.97);
+  }
+}
+@media (forced-colors: active) {
+  :root :is(.mn-btn, .mn-search-submit, .mn-segment, .mn-chip, .mn-chip-toggle),
+  :root .mn-search-box :is(input[type=submit], .mn-search-submit) {
+    border: 1px solid ButtonBorder;
+  }
+  :root :is(.mn-topic, .mn-post, .mn-pager a, .mn-callout) {
+    border: 1px solid CanvasText;
   }
 }
 .mn-notice {
@@ -6178,6 +6193,10 @@ body:has(#new-request-form) .mn-footer__help {
   list-style: none;
 }
 
+.mn-popular__list > li {
+  display: inline-block;
+}
+
 .mn-popular__list > li:not(:last-child) {
   margin-inline-end: 1.25rem;
 }
@@ -6404,6 +6423,13 @@ body:has(#new-request-form) .mn-footer__help {
 .mn-recent .recent-activity-item-link {
   font-weight: 500;
   color: var(--mn-text);
+}
+
+.mn-recent .recent-activity-item-parent,
+.mn-recent .recent-activity-item-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
 }
 
 .mn-recent .recent-activity-item-meta {
@@ -7700,6 +7726,12 @@ input:not([type=checkbox],
   box-shadow: 0 0 0 1px var(--mn-text);
 }
 
+.profile-contribution-breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
+
 .mn-doc-layout {
   display: grid;
   gap: 2rem;
@@ -7718,12 +7750,12 @@ input:not([type=checkbox],
   }
 }
 @media (min-width: 80rem) {
-  .mn-doc-layout:has(> .mn-doc-toc:not([hidden])) {
+  .mn-doc-layout:has(> .mn-doc-toc) {
     grid-template-columns: minmax(0, 1fr) 12rem;
     align-items: start;
     column-gap: clamp(3rem, 5vw, 4.5rem);
   }
-  .mn-doc-layout:has(> .mn-side-nav):has(> .mn-doc-toc:not([hidden])) {
+  .mn-doc-layout:has(> .mn-side-nav):has(> .mn-doc-toc) {
     grid-template-columns: 15rem minmax(0, 1fr) 12rem;
   }
   .mn-doc-toc:not([hidden]) {

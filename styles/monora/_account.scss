@@ -220,3 +220,11 @@
   border-color: var(--mn-text);
   box-shadow: 0 0 0 1px var(--mn-text);
 }
+
+// Location links above each contribution sit close to its title, so they
+// get the 24px minimum target height (WCAG 2.5.8)
+.profile-contribution-breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}

@@ -20,14 +20,16 @@
   }
 }
 
+// The contents column is reserved whenever the setting is on, even before
+// the script fills it, so the article doesn't narrow and re-wrap after load
 @media (min-width: 80rem) {
-  .mn-doc-layout:has(> .mn-doc-toc:not([hidden])) {
+  .mn-doc-layout:has(> .mn-doc-toc) {
     grid-template-columns: minmax(0, 1fr) 12rem;
     align-items: start;
     column-gap: clamp(3rem, 5vw, 4.5rem);
   }
 
-  .mn-doc-layout:has(> .mn-side-nav):has(> .mn-doc-toc:not([hidden])) {
+  .mn-doc-layout:has(> .mn-side-nav):has(> .mn-doc-toc) {
     grid-template-columns: 15rem minmax(0, 1fr) 12rem;
   }
 

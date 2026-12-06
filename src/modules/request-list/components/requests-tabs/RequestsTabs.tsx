@@ -131,6 +131,9 @@ export default function RequestsTabs({
                 key={tabName}
                 data-test-id={`tab-${tabName}`}
                 item={tabName}
+                // The list below the tabs isn't a tab panel, so the tabs
+                // don't point to one (no aria-controls to a missing ID)
+                aria-controls={undefined}
               >
                 {getTabLabel(tabName)}
               </Tabs.Tab>

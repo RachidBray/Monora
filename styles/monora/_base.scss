@@ -62,6 +62,14 @@ a {
   outline-offset: 3px;
 }
 
+// The base styles remove the outline from inputs and mark focus with a
+// border color, which doesn't show on a filled button, so submit and other
+// button inputs get the same ring as buttons (comment forms, for example)
+input:is([type="submit"], [type="button"], [type="reset"]):focus-visible {
+  outline: 2px solid var(--mn-focus);
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   :root[data-motion="on"] {
     scroll-behavior: smooth;
@@ -183,5 +191,19 @@ a {
 @media (prefers-reduced-motion: no-preference) {
   :root[data-motion="on"] :is(.mn-btn, .mn-icon-btn):active {
     transform: scale(0.97);
+  }
+}
+
+// Windows high contrast (forced colors) drops background colors, so
+// buttons, cards and tiles that are drawn only with a background get a
+// system-color border there
+@media (forced-colors: active) {
+  :root :is(.mn-btn, .mn-search-submit, .mn-segment, .mn-chip, .mn-chip-toggle),
+  :root .mn-search-box :is(input[type="submit"], .mn-search-submit) {
+    border: 1px solid ButtonBorder;
+  }
+
+  :root :is(.mn-topic, .mn-post, .mn-pager a, .mn-callout) {
+    border: 1px solid CanvasText;
   }
 }

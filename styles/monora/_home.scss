@@ -227,6 +227,12 @@
   list-style: none;
 }
 
+// The script adds the items without spaces between them; inline blocks
+// still give the line a place to wrap on narrow screens (WCAG 1.4.10)
+.mn-popular__list > li {
+  display: inline-block;
+}
+
 .mn-popular__list > li:not(:last-child) {
   margin-inline-end: 1.25rem;
 }
@@ -473,6 +479,15 @@
 .mn-recent .recent-activity-item-link {
   font-weight: 500;
   color: var(--mn-text);
+}
+
+// Both links sit close together, so each gets the 24px minimum target
+// height (WCAG 2.5.8)
+.mn-recent .recent-activity-item-parent,
+.mn-recent .recent-activity-item-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
 }
 
 .mn-recent .recent-activity-item-meta {

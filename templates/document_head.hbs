@@ -1,4 +1,12 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+{{!-- The main Geist file starts loading with the page, so text rarely re-flows when it arrives --}}
+{{#is settings.text_font "Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"}}
+<link rel="preload" href="{{asset 'geist-latin-wght-normal.woff2'}}" as="font" type="font/woff2" crossorigin />
+{{else}}
+{{#is settings.heading_font "Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"}}
+<link rel="preload" href="{{asset 'geist-latin-wght-normal.woff2'}}" as="font" type="font/woff2" crossorigin />
+{{/is}}
+{{/is}}
 <script type="text/javascript">
   // Monora: page-wide theme settings, applied before the page renders (see styles/_settings.scss).
   (function () {

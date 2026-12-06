@@ -22,6 +22,9 @@
   &-featured,
   &-official {
     background-color: $brand_color;
+    // The accent can be light (dark mode, or a light brand color), so the
+    // text uses the accent's own text color instead of white
+    color: var(--mn-on-accent);
   }
 
   &-official {
