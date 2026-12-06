@@ -5,7 +5,7 @@
   "scripts": {
     "start": "concurrently -k -r 'rollup -c -w' 'wait-on script.js style.css && zcli themes:preview'",
     "build": "node bin/build-templates.mjs && NODE_ENV=production rollup -c",
-    "package": "rm -f theme.zip && zip -rq theme.zip manifest.json script.js style.css thumbnail.png templates assets settings translations -x '*.DS_Store' '*/.gitkeep'",
+    "package": "rm -f theme.zip && zip -rq theme.zip manifest.json script.js style.css thumbnail.png templates assets settings translations src LICENSE NOTICE -x '*.DS_Store' '*/.gitkeep'",
     "package:source": "git archive --format=zip -o theme-source.zip HEAD",
     "prebuild": "rm -f assets/*-bundle.js",
     "build:templates": "node bin/build-templates.mjs",

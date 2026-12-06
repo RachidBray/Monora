@@ -9,6 +9,7 @@ import replace from "@rollup/plugin-replace";
 import terser from "@rollup/plugin-terser";
 import svgr from "@svgr/rollup";
 import { generateImportMap } from "./generate-import-map.mjs";
+import { thirdPartyLicenses } from "./third-party-licenses.mjs";
 import { defineConfig } from "rollup";
 
 const fileNames = "[name]-bundle.js";
@@ -98,6 +99,7 @@ export default defineConfig([
       dynamicImportVars(),
       isProduction && terser(),
       generateImportMap(),
+      thirdPartyLicenses({ output: "assets/third-party-licenses.txt" }),
     ],
     watch: {
       clearScreen: false,
