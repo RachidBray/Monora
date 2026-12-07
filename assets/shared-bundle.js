@@ -26,7 +26,7 @@ function e(e,t){return t.forEach((function(t){t&&"string"!=typeof t&&!Array.isAr
     &:hover:not(${t}) {
       border-color: ${e=>Ua({theme:e.theme,variable:"border.primaryEmphasis",dark:{offset:-100},light:{offset:100}})};
     }
-  `},ph=fh(!1),hh=fh(!0);function mh(e){return dh({...Vt,rtl:"rtl"===document.dir,fonts:{...Vt.fonts,system:`var(--mn-font-text, ${Vt.fonts.system})`},borderRadii:{...Vt.borderRadii,md:`var(--mn-radius-input, ${Vt.borderRadii.md})`},colors:{...Vt.colors,primaryHue:e.brand_color,variables:{...Vt.colors.variables,light:{...Vt.colors.variables.light,background:{...Vt.colors.variables.light.background,default:e.background_color,raised:e.background_color,recessed:e.background_color,subtle:e.background_color},foreground:{...Vt.colors.variables.light.foreground,default:e.text_color}}}},components:{"buttons.anchor":gt`
+  `},ph=fh(!1),hh=fh(!0);function mh(e){return dh({...Vt,rtl:"rtl"===document.dir,fonts:{...Vt.fonts,system:`var(--mn-font-text, ${Vt.fonts.system})`},fontSizes:{...Vt.fontSizes,sm:"13px",md:"16px"},lineHeights:{...Vt.lineHeights,md:"24px"},borderRadii:{...Vt.borderRadii,md:`var(--mn-radius-input, ${Vt.borderRadii.md})`},colors:{...Vt.colors,primaryHue:e.brand_color,variables:{...Vt.colors.variables,light:{...Vt.colors.variables.light,background:{...Vt.colors.variables.light.background,default:e.background_color,raised:e.background_color,recessed:e.background_color,subtle:e.background_color},foreground:{...Vt.colors.variables.light.foreground,default:e.text_color}}}},components:{"buttons.anchor":gt`
         color: var(--mn-link, ${e.link_color});
 
         :hover,
@@ -45,6 +45,8 @@ function e(e,t){return t.forEach((function(t){t&&"string"!=typeof t&&!Array.isAr
         ${t=>t.isPrimary&&gt`
             color: var(--mn-on-accent, ${e.brand_text_color});
           `}
+      `,"tags.tag_view":gt`
+        border-radius: var(--mn-radius-btn, 4px);
       `,"forms.input":ph,"forms.textarea":ph,"forms.faux_input":ph,"dropdowns.combobox.trigger":hh}})}const gh=f.createContext(null),bh=jt.div`
   z-index: ${hp};
   position: fixed;

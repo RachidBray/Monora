@@ -40,7 +40,7 @@
 .mn-aside-block__title {
   margin: 0 0 0.75rem;
   font-family: var(--mn-font-text);
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: 0;
 }
@@ -59,7 +59,7 @@
 
 .mn-aside-block__list,
 .mn-aside-block__text {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--mn-text-muted);
 }
@@ -81,7 +81,7 @@
     gap: 1rem;
     min-height: 2.75rem;
     border-bottom: 1px solid var(--mn-border);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 500;
     color: var(--mn-text);
     text-decoration: none;
@@ -169,4 +169,36 @@
   --hc-wysiwyg-button-default-hover-border-color: var(--mn-border-strong);
   --hc-wysiwyg-button-default-active-border-color: var(--mn-text-muted);
   --hc-wysiwyg-list-item-active-indicator-color: var(--mn-text);
+}
+
+// Request page: the details panel (requester, status, CCs) at a readable
+// size; the base theme sets it at 13 px
+.request-details :is(dt, dd) {
+  font-size: 0.9375rem;
+}
+
+// Long values (dates, names) wrap instead of being cut off
+.request-details dd {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+// The requests table sizes its columns to their content and wraps text
+// between words instead of cutting it off (subjects, dates, headings)
+#main-content [data-garden-id="tables.table"] {
+  table-layout: auto;
+}
+
+#main-content
+  [data-garden-id="tables.table"]
+  :is(
+    [data-garden-id="typography.ellipsis"],
+    [data-garden-id="buttons.anchor"],
+    [data-garden-id="tables.sortable"]
+  ) {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: break-word;
 }

@@ -57,6 +57,18 @@ export function createTheme(settings: Settings): IGardenTheme {
       ...DEFAULT_THEME.fonts,
       system: `var(--mn-font-text, ${DEFAULT_THEME.fonts.system})`,
     },
+    // Forms and lists at the theme's text size: 16 px fields also stop
+    // phones from zooming in when a field gets focus. Pixel values, because
+    // Garden computes line heights and paddings from them.
+    fontSizes: {
+      ...DEFAULT_THEME.fontSizes,
+      sm: "13px",
+      md: "16px",
+    },
+    lineHeights: {
+      ...DEFAULT_THEME.lineHeights,
+      md: "24px",
+    },
     borderRadii: {
       ...DEFAULT_THEME.borderRadii,
       md: `var(--mn-radius-input, ${DEFAULT_THEME.borderRadii.md})`,
@@ -107,6 +119,12 @@ export function createTheme(settings: Settings): IGardenTheme {
           css`
             color: var(--mn-on-accent, ${settings.brand_text_color});
           `}
+      `,
+      // Tags (a request's status in the list, for example) take their corners
+      // from the "Button shape" and "Corner radius" settings, like the
+      // theme's status labels
+      "tags.tag_view": css`
+        border-radius: var(--mn-radius-btn, 4px);
       `,
       "forms.input": accessibleFormInputStyle,
       "forms.textarea": accessibleFormInputStyle,

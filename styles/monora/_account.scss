@@ -35,6 +35,18 @@
   font-size: 0.875rem;
 }
 
+// Fields at 16 px or more: phones zoom in on smaller text when a field
+// gets focus. The rich text editor's writing area counts as a field; its
+// own styles (injected by the editor) set 15 px, hence the longer selector.
+.form-field :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select),
+.ck.ck-editor__editable.ck-content {
+  font-size: 1rem;
+}
+
+.ck.ck-editor__editable.ck-content p {
+  font-size: inherit;
+}
+
 // Request details panel
 @media (min-width: 1024px) {
   .request-sidebar {
