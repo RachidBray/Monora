@@ -61,6 +61,11 @@
   --mn-title: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
   --mn-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
 
+  // Article pages: title and headings in the text
+  --mn-page-title: clamp(2.25rem, 1.65rem + 2vw, 3.5rem);
+  --mn-h2: clamp(1.5rem, 1.25rem + 0.9vw, 1.875rem);
+  --mn-h3: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
+
   // Motion
   --mn-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --mn-dur-fast: 150ms;
