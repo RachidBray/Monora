@@ -1,7 +1,7 @@
 {
   "name": "Monora",
   "author": "Addicted to Web",
-  "version": "0.1.20",
+  "version": "0.1.21",
   "api_version": 4,
   "default_locale": "en-us",
   "settings": [
@@ -61,6 +61,10 @@
           "label": "color_preset_label",
           "options": [
             {
+              "label": "Default",
+              "value": "default"
+            },
+            {
               "label": "Your colors (below)",
               "value": "custom"
             },
@@ -75,6 +79,18 @@
             {
               "label": "Graphite",
               "value": "graphite"
+            },
+            {
+              "label": "Midnight",
+              "value": "midnight"
+            },
+            {
+              "label": "Sand",
+              "value": "sand"
+            },
+            {
+              "label": "Sage",
+              "value": "sage"
             },
             {
               "label": "Blue",
@@ -101,7 +117,7 @@
               "value": "orange"
             }
           ],
-          "value": "custom"
+          "value": "default"
         },
         {
           "identifier": "brand_color",

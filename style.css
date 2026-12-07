@@ -382,6 +382,23 @@ template {
   --mn-dur-slow: 600ms;
 }
 
+:root[data-preset=default] {
+  --mn-light-bg: #ffffff;
+  --mn-light-surface: #f5f5f5;
+  --mn-light-border: #e5e5e5;
+  --mn-light-text: #111111;
+  --mn-light-accent: #111111;
+  --mn-light-on-accent: #ffffff;
+  --mn-light-link: #111111;
+  --mn-light-link-hover: #555555;
+  --mn-light-link-visited: #111111;
+  --mn-dark-bg: #0e0e0e;
+  --mn-dark-surface: #181818;
+  --mn-dark-text: #f2f2f2;
+  --mn-dark-accent: #f2f2f2;
+  --mn-dark-on-accent: #0e0e0e;
+}
+
 :root[data-preset=paper] {
   --mn-light-bg: #fbfaf7;
   --mn-light-surface: #f2eee6;
@@ -431,6 +448,66 @@ template {
   --mn-dark-text: #ededef;
   --mn-dark-accent: #ededef;
   --mn-dark-on-accent: #121214;
+}
+
+:root[data-preset=midnight] {
+  --mn-light-bg: #ffffff;
+  --mn-light-surface: #f4f6fa;
+  --mn-light-border: #dfe5ee;
+  --mn-light-text: #001435;
+  --mn-light-accent: #0070ba;
+  --mn-light-on-accent: #ffffff;
+  --mn-light-link: #0070ba;
+  --mn-light-link-hover: #002991;
+  --mn-light-link-visited: #0070ba;
+  --mn-dark-bg: #000f29;
+  --mn-dark-surface: #0b224d;
+  --mn-dark-text: #e6edf8;
+  --mn-dark-accent: #5eb1ef;
+  --mn-dark-on-accent: #000f29;
+  --mn-dark-link: #5eb1ef;
+  --mn-dark-link-hover: #e6edf8;
+  --mn-dark-link-visited: #5eb1ef;
+}
+
+:root[data-preset=sand] {
+  --mn-light-bg: #fdfcf9;
+  --mn-light-surface: #f4f1ea;
+  --mn-light-border: #e6e0d4;
+  --mn-light-text: #231e19;
+  --mn-light-accent: #8a4b22;
+  --mn-light-on-accent: #ffffff;
+  --mn-light-link: #8a4b22;
+  --mn-light-link-hover: #6b3a19;
+  --mn-light-link-visited: #8a4b22;
+  --mn-dark-bg: #1a1612;
+  --mn-dark-surface: #241e18;
+  --mn-dark-text: #f3ede4;
+  --mn-dark-accent: #e0a070;
+  --mn-dark-on-accent: #1a1612;
+  --mn-dark-link: #e0a070;
+  --mn-dark-link-hover: #f3ede4;
+  --mn-dark-link-visited: #e0a070;
+}
+
+:root[data-preset=sage] {
+  --mn-light-bg: #ffffff;
+  --mn-light-surface: #f3f7f4;
+  --mn-light-border: #dce6e0;
+  --mn-light-text: #11261e;
+  --mn-light-accent: #1b5e43;
+  --mn-light-on-accent: #ffffff;
+  --mn-light-link: #1b5e43;
+  --mn-light-link-hover: #0f3b2a;
+  --mn-light-link-visited: #1b5e43;
+  --mn-dark-bg: #0c1a14;
+  --mn-dark-surface: #12241c;
+  --mn-dark-text: #e3eee8;
+  --mn-dark-accent: #6fcf9f;
+  --mn-dark-on-accent: #0c1a14;
+  --mn-dark-link: #6fcf9f;
+  --mn-dark-link-hover: #e3eee8;
+  --mn-dark-link-visited: #6fcf9f;
 }
 
 :root[data-preset=blue] {
