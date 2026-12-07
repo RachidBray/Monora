@@ -8,7 +8,7 @@
 .mn-search-head__title {
   margin: 0;
   max-width: 40ch;
-  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+  font-size: var(--mn-page-title);
   line-height: 1.15;
   letter-spacing: -0.03em;
   text-wrap: balance;
@@ -38,7 +38,7 @@
   margin: 0 0 0.25rem;
   padding-inline: 0.75rem;
   font-family: var(--mn-font-text);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0;
   color: var(--mn-text-muted);
@@ -51,7 +51,7 @@
 
 .mn-filters__count {
   flex: none;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   color: var(--mn-text-muted);
 }
@@ -72,7 +72,7 @@
   border-radius: var(--mn-radius-btn);
   background: none;
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--mn-text);
   text-decoration: underline;
@@ -138,7 +138,7 @@
 
 .mn-result__title {
   margin: 0;
-  font-size: 1.1875rem;
+  font-size: var(--mn-h3);
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -164,6 +164,7 @@
 .mn-result__excerpt {
   margin: 0;
   max-width: 70ch;
+  font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--mn-text-muted);
 
@@ -179,7 +180,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 0;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--mn-text-muted);
 
   > * + *::before {

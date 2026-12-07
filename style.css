@@ -7279,7 +7279,7 @@ body:has(#new-request-form) .mn-footer__help {
 .mn-search-head__title {
   margin: 0;
   max-width: 40ch;
-  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+  font-size: var(--mn-page-title);
   line-height: 1.15;
   letter-spacing: -0.03em;
   text-wrap: balance;
@@ -7307,7 +7307,7 @@ body:has(#new-request-form) .mn-footer__help {
   margin: 0 0 0.25rem;
   padding-inline: 0.75rem;
   font-family: var(--mn-font-text);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0;
   color: var(--mn-text-muted);
@@ -7320,7 +7320,7 @@ body:has(#new-request-form) .mn-footer__help {
 
 .mn-filters__count {
   flex: none;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   color: var(--mn-text-muted);
 }
@@ -7341,7 +7341,7 @@ body:has(#new-request-form) .mn-footer__help {
   border-radius: var(--mn-radius-btn);
   background: none;
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--mn-text);
   text-decoration: underline;
@@ -7403,7 +7403,7 @@ body:has(#new-request-form) .mn-footer__help {
 
 .mn-result__title {
   margin: 0;
-  font-size: 1.1875rem;
+  font-size: var(--mn-h3);
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -7427,6 +7427,7 @@ body:has(#new-request-form) .mn-footer__help {
 .mn-result__excerpt {
   margin: 0;
   max-width: 70ch;
+  font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--mn-text-muted);
 }
@@ -7441,7 +7442,7 @@ body:has(#new-request-form) .mn-footer__help {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 0;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--mn-text-muted);
 }
 .mn-result__meta > * + *::before {
@@ -8077,7 +8078,7 @@ body:has(#new-request-form) .mn-footer__help {
 }
 
 .my-activities-header h1 {
-  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  font-size: var(--mn-page-title);
   line-height: 1.05;
   letter-spacing: -0.04em;
 }
@@ -8111,7 +8112,7 @@ body:has(#new-request-form) .mn-footer__help {
 }
 :root .profile-header .basic-info .name {
   display: block;
-  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+  font-size: var(--mn-page-title);
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
@@ -8150,10 +8151,10 @@ body:has(#new-request-form) .mn-footer__help {
 :root .profile-header .profile-stats .stat-label {
   flex: none;
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 :root .profile-header .stat-value {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 :root .profile-header .profile-stats-activity {
@@ -8238,6 +8239,37 @@ input:not([type=checkbox],
   display: inline-flex;
   align-items: center;
   min-height: 1.5rem;
+}
+
+.collapsible-nav {
+  font-size: 1rem;
+}
+
+.profile-section-title {
+  font-size: var(--mn-h2);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.profile-section-description {
+  font-size: 0.9375rem;
+}
+
+.profile-contribution-title {
+  font-size: var(--mn-h3);
+  line-height: 1.3;
+}
+
+.profile-contribution-body {
+  font-size: 1.0625rem;
+}
+
+.profile-contribution :is(.meta-data, .comment-link) {
+  font-size: 0.9375rem;
+}
+
+.striped-list-title {
+  font-size: var(--mn-lead);
 }
 
 .mn-doc-layout {
