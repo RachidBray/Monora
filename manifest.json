@@ -1,7 +1,7 @@
 {
   "name": "Monora",
   "author": "Addicted to Web",
-  "version": "0.1.19",
+  "version": "0.1.20",
   "api_version": 4,
   "default_locale": "en-us",
   "settings": [
@@ -75,6 +75,30 @@
             {
               "label": "Graphite",
               "value": "graphite"
+            },
+            {
+              "label": "Blue",
+              "value": "blue"
+            },
+            {
+              "label": "Green",
+              "value": "green"
+            },
+            {
+              "label": "Teal",
+              "value": "teal"
+            },
+            {
+              "label": "Violet",
+              "value": "violet"
+            },
+            {
+              "label": "Rose",
+              "value": "rose"
+            },
+            {
+              "label": "Orange",
+              "value": "orange"
             }
           ],
           "value": "custom"

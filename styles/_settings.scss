@@ -125,6 +125,130 @@
   --mn-dark-on-accent: #121214;
 }
 
+// Color presets: white pages with surfaces tinted by the hue, and the hue on
+// buttons, links and highlights. Each accent passes AA with white text in
+// light mode and against the dark background in dark mode.
+
+:root[data-preset="blue"] {
+  --mn-light-bg: #ffffff;
+  --mn-light-surface: #f1f5fd;
+  --mn-light-border: #dde5f5;
+  --mn-light-text: #0f172a;
+  --mn-light-accent: #1d4ed8;
+  --mn-light-on-accent: #ffffff;
+  --mn-light-link: #1d4ed8;
+  --mn-light-link-hover: #1e3a8a;
+  --mn-light-link-visited: #1d4ed8;
+  --mn-dark-bg: #0b1120;
+  --mn-dark-surface: #111a2e;
+  --mn-dark-text: #e2e8f0;
+  --mn-dark-accent: #60a5fa;
+  --mn-dark-on-accent: #0b1120;
+  --mn-dark-link: #60a5fa;
+  --mn-dark-link-hover: #e2e8f0;
+  --mn-dark-link-visited: #60a5fa;
+}
+
+:root[data-preset="green"] {
+  --mn-light-bg: #ffffff;
+  --mn-light-surface: #f0f7f2;
+  --mn-light-border: #dbeadf;
+  --mn-light-text: #0f1a14;
+  --mn-light-accent: #15803d;
+  --mn-light-on-accent: #ffffff;
+  --mn-light-link: #15803d;
+  --mn-light-link-hover: #14532d;
+  --mn-light-link-visited: #15803d;
+  --mn-dark-bg: #0a130e;
+  --mn-dark-surface: #111d16;
+  --mn-dark-text: #e3efe7;
+  --mn-dark-accent: #4ade80;
+  --mn-dark-on-accent: #0a130e;
+  --mn-dark-link: #4ade80;
+  --mn-dark-link-hover: #e3efe7;
+  --mn-dark-link-visited: #4ade80;
+}
+
+:root[data-preset="teal"] {
+  --mn-light-bg: #ffffff;
+  --mn-light-surface: #eff7f6;
+  --mn-light-border: #d6e9e6;
+  --mn-light-text: #0f1b1a;
+  --mn-light-accent: #0f766e;
+  --mn-light-on-accent: #ffffff;
+  --mn-light-link: #0f766e;
+  --mn-light-link-hover: #134e4a;
+  --mn-light-link-visited: #0f766e;
+  --mn-dark-bg: #091615;
+  --mn-dark-surface: #0f1f1d;
+  --mn-dark-text: #e0f0ed;
+  --mn-dark-accent: #2dd4bf;
+  --mn-dark-on-accent: #091615;
+  --mn-dark-link: #2dd4bf;
+  --mn-dark-link-hover: #e0f0ed;
+  --mn-dark-link-visited: #2dd4bf;
+}
+
+:root[data-preset="violet"] {
+  --mn-light-bg: #ffffff;
+  --mn-light-surface: #f5f3fd;
+  --mn-light-border: #e4e0f6;
+  --mn-light-text: #1a1530;
+  --mn-light-accent: #6d28d9;
+  --mn-light-on-accent: #ffffff;
+  --mn-light-link: #6d28d9;
+  --mn-light-link-hover: #4c1d95;
+  --mn-light-link-visited: #6d28d9;
+  --mn-dark-bg: #110d1f;
+  --mn-dark-surface: #1a1430;
+  --mn-dark-text: #ece8fa;
+  --mn-dark-accent: #a78bfa;
+  --mn-dark-on-accent: #110d1f;
+  --mn-dark-link: #a78bfa;
+  --mn-dark-link-hover: #ece8fa;
+  --mn-dark-link-visited: #a78bfa;
+}
+
+:root[data-preset="rose"] {
+  --mn-light-bg: #ffffff;
+  --mn-light-surface: #fdf2f4;
+  --mn-light-border: #f5dde2;
+  --mn-light-text: #1f1217;
+  --mn-light-accent: #be123c;
+  --mn-light-on-accent: #ffffff;
+  --mn-light-link: #be123c;
+  --mn-light-link-hover: #881337;
+  --mn-light-link-visited: #be123c;
+  --mn-dark-bg: #170c10;
+  --mn-dark-surface: #22131a;
+  --mn-dark-text: #f8e8ec;
+  --mn-dark-accent: #fb7185;
+  --mn-dark-on-accent: #170c10;
+  --mn-dark-link: #fb7185;
+  --mn-dark-link-hover: #f8e8ec;
+  --mn-dark-link-visited: #fb7185;
+}
+
+:root[data-preset="orange"] {
+  --mn-light-bg: #ffffff;
+  --mn-light-surface: #fdf5ef;
+  --mn-light-border: #f3e2d5;
+  --mn-light-text: #1f150e;
+  --mn-light-accent: #c2410c;
+  --mn-light-on-accent: #ffffff;
+  --mn-light-link: #c2410c;
+  --mn-light-link-hover: #7c2d12;
+  --mn-light-link-visited: #c2410c;
+  --mn-dark-bg: #160f0a;
+  --mn-dark-surface: #221810;
+  --mn-dark-text: #f6ebe2;
+  --mn-dark-accent: #fb923c;
+  --mn-dark-on-accent: #160f0a;
+  --mn-dark-link: #fb923c;
+  --mn-dark-link-hover: #f6ebe2;
+  --mn-dark-link-visited: #fb923c;
+}
+
 // Active colors: light by default
 @mixin mn-colors($scheme) {
   color-scheme: $scheme;
