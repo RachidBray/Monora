@@ -6831,7 +6831,7 @@ body:has(#new-request-form) .mn-footer__help {
 .mn-guide__steps--category > [data-mn-step*="/categories/"] {
   display: inline-block;
   padding: 0.25rem 0.625rem;
-  border-radius: 999px;
+  border-radius: var(--mn-radius-btn);
   background-color: var(--mn-surface);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -7951,9 +7951,51 @@ body:has(#new-request-form) .mn-footer__help {
 }
 
 .status-label {
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--mn-radius-btn);
   font-size: 0.8125rem;
+  line-height: 1.3;
 }
 
+.status-label-official,
+[dir=rtl] .status-label-official {
+  position: static;
+  width: auto;
+  margin: 0 0 0.75rem;
+  border-radius: var(--mn-radius-btn);
+}
+
+.comment-wrapper.comment-official {
+  padding: 1.25rem;
+}
+
+@media (max-width: 47.99rem) {
+  .post-info-container {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .post-info,
+  [dir=rtl] .post-info {
+    padding-right: 0;
+    padding-left: 0;
+  }
+  .post-actions-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--mn-border);
+  }
+  .post-vote {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .post-vote .vote-sum {
+    min-width: 1.5rem;
+    margin: 0 0.25rem;
+  }
+}
 .post-container,
 .request-title,
 .form-header {

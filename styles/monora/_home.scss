@@ -913,7 +913,7 @@
   > [data-mn-step*="/categories/"] {
     display: inline-block;
     padding: 0.25rem 0.625rem;
-    border-radius: 999px;
+    border-radius: var(--mn-radius-btn);
     background-color: var(--mn-surface);
     font-size: 0.8125rem;
     font-weight: 500;
