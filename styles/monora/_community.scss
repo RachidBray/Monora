@@ -313,6 +313,16 @@
   padding: 1.25rem;
 }
 
+// A post's follow button sits under its title at every width, as on
+// section pages: the title's width then never depends on the button, which
+// changes once Zendesk's script has loaded (it moved the page by 0.2 CLS)
+.post-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
 // Phones: the post's text takes the full width, and the votes and the
 // post's menu sit under it in a row
 @media (max-width: 47.99rem) {

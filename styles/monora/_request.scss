@@ -190,6 +190,11 @@
   table-layout: auto;
 }
 
+// On the narrowest screens the table scrolls in its own box, never the page
+#main-content :has(> [data-garden-id="tables.table"]) {
+  overflow-x: auto;
+}
+
 #main-content
   [data-garden-id="tables.table"]
   :is(

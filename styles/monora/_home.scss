@@ -871,16 +871,14 @@
   text-underline-offset: 0.2em;
 }
 
+// Zendesk already shortens the summary to about 120 characters, so it
+// shows whole: a line limit would cut text when visitors widen the
+// spacing (WCAG 1.4.12)
 .mn-guide__snippet {
-  display: -webkit-box;
-  overflow: hidden;
   margin: 0.5rem 0 0;
   font-size: 1rem;
   line-height: 1.55;
   color: var(--mn-text-muted);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
 }
 
 .mn-guide__meta {
