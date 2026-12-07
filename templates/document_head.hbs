@@ -34,12 +34,16 @@
     try {
       if (noticeId && window.localStorage.getItem("monora-notice-dismissed") === noticeId) root.classList.add("mn-notice-dismissed");
     } catch (e) {}
-    // A visitor's light or dark choice, only when the header switch is on
-    if (darkMode === "switch") {
+    // With a header switch, a visitor's own light or dark choice wins;
+    // without one, "Light/Dark, plus a header switch" set where pages start
+    // ("System, plus a header switch" follows the visitor's system)
+    if (darkMode === "switch" || darkMode === "light_switch" || darkMode === "dark_switch") {
+      var start = darkMode === "light_switch" ? "light" : darkMode === "dark_switch" ? "dark" : "";
       try {
         var mode = window.localStorage.getItem("monora-color-mode");
-        if (mode === "light" || mode === "dark") root.setAttribute("data-mode", mode);
+        if (mode === "light" || mode === "dark") start = mode;
       } catch (e) {}
+      if (start) root.setAttribute("data-mode", start);
     }
   })();
 </script>

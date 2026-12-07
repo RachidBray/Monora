@@ -1,7 +1,7 @@
 {
   "name": "Monora",
   "author": "Addicted to Web",
-  "version": "0.1.18",
+  "version": "0.1.19",
   "api_version": 4,
   "default_locale": "en-us",
   "settings": [
@@ -164,6 +164,14 @@
             {
               "label": "System, plus a header switch",
               "value": "switch"
+            },
+            {
+              "label": "Light, plus a header switch",
+              "value": "light_switch"
+            },
+            {
+              "label": "Dark, plus a header switch",
+              "value": "dark_switch"
             },
             {
               "label": "Always dark",
