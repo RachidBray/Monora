@@ -24,13 +24,13 @@
 // the script fills it, so the article doesn't narrow and re-wrap after load
 @media (min-width: 80rem) {
   .mn-doc-layout:has(> .mn-doc-toc) {
-    grid-template-columns: minmax(0, 1fr) 12rem;
+    grid-template-columns: minmax(0, 1fr) 13.5rem;
     align-items: start;
     column-gap: clamp(3rem, 5vw, 4.5rem);
   }
 
   .mn-doc-layout:has(> .mn-side-nav):has(> .mn-doc-toc) {
-    grid-template-columns: 15rem minmax(0, 1fr) 12rem;
+    grid-template-columns: 15rem minmax(0, 1fr) 13.5rem;
   }
 
   .mn-doc-toc:not([hidden]) {
@@ -138,7 +138,7 @@
 
 .mn-doc-toc__title {
   margin: 0 0 0.75rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--mn-text-muted);
 }
@@ -148,7 +148,7 @@
   padding: 0;
   list-style: none;
   border-inline-start: 1px solid var(--mn-border);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 
   a,
   a:visited {
@@ -1019,7 +1019,7 @@
 .mn-topic__count {
   grid-area: count;
   margin: 0.375rem 0 0;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--mn-text-muted);
 }
 
