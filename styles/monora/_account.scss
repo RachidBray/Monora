@@ -15,15 +15,24 @@
 
 .form-header {
   margin-bottom: 2rem;
-  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  font-size: var(--mn-page-title);
   line-height: 1.08;
   letter-spacing: -0.04em;
 }
 
 .post-title h1 {
-  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  font-size: var(--mn-page-title);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+// Form labels readable at a glance (the base theme sets them at 13 px)
+.form-field label {
+  font-size: 0.9375rem;
+}
+
+.form-field .optional {
+  font-size: 0.875rem;
 }
 
 // Request details panel

@@ -486,7 +486,9 @@
 
 .mn-recent .recent-activity-header {
   margin: 0 0 1.5rem;
-  font-size: 1.25rem;
+  font-size: var(--mn-h2);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   text-align: start;
 }
 
