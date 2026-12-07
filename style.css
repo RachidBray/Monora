@@ -343,6 +343,7 @@ template {
   --mn-light-link: $link_color;
   --mn-light-link-hover: $hover_link_color;
   --mn-light-link-visited: $visited_link_color;
+  --mn-light-accent-hover: color-mix(in srgb, var(--mn-light-accent) 82%, var(--mn-light-bg));
   --mn-dark-bg: $dark_background_color;
   --mn-dark-surface: $dark_surface_color;
   --mn-dark-text: $dark_text_color;
@@ -352,6 +353,7 @@ template {
   --mn-dark-link: var(--mn-dark-text);
   --mn-dark-link-hover: color-mix(in srgb, var(--mn-dark-text) 75%, var(--mn-dark-bg));
   --mn-dark-link-visited: var(--mn-dark-text);
+  --mn-dark-accent-hover: color-mix(in srgb, var(--mn-dark-accent) 82%, var(--mn-dark-bg));
   --mn-custom-font: "$custom_font_name", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --mn-font-heading: $heading_font;
   --mn-font-text: $text_font;
@@ -630,6 +632,18 @@ template {
   --mn-dark-link-visited: #fb923c;
 }
 
+:root:is([data-preset=midnight],
+[data-preset=sand],
+[data-preset=sage],
+[data-preset=blue],
+[data-preset=green],
+[data-preset=teal],
+[data-preset=violet],
+[data-preset=rose],
+[data-preset=orange]) {
+  --mn-light-accent-hover: color-mix(in srgb, var(--mn-light-accent) 50%, var(--mn-light-link-hover));
+}
+
 :root {
   color-scheme: light;
   --mn-bg: var(--mn-light-bg);
@@ -641,12 +655,12 @@ template {
   --mn-link: var(--mn-light-link);
   --mn-link-hover: var(--mn-light-link-hover);
   --mn-link-visited: var(--mn-light-link-visited);
+  --mn-accent-hover: var(--mn-light-accent-hover);
   --mn-footer-ink: var(--mn-light-text);
   --mn-footer-paper: var(--mn-light-bg);
   --mn-text-muted: color-mix(in srgb, var(--mn-text) 64%, var(--mn-bg));
   --mn-surface-hover: color-mix(in srgb, var(--mn-text) 6%, var(--mn-surface));
   --mn-border-strong: color-mix(in srgb, var(--mn-text) 22%, var(--mn-bg));
-  --mn-accent-hover: color-mix(in srgb, var(--mn-accent) 82%, var(--mn-bg));
   --mn-focus: var(--mn-text);
   --mn-danger: #b42318;
 }
@@ -663,6 +677,7 @@ template {
   --mn-link: var(--mn-dark-link);
   --mn-link-hover: var(--mn-dark-link-hover);
   --mn-link-visited: var(--mn-dark-link-visited);
+  --mn-accent-hover: var(--mn-dark-accent-hover);
   --mn-footer-ink: var(--mn-dark-surface);
   --mn-footer-paper: var(--mn-dark-text);
   --mn-text-muted: color-mix(in srgb, var(--mn-text) 68%, var(--mn-bg));
@@ -681,6 +696,7 @@ template {
     --mn-link: var(--mn-dark-link);
     --mn-link-hover: var(--mn-dark-link-hover);
     --mn-link-visited: var(--mn-dark-link-visited);
+    --mn-accent-hover: var(--mn-dark-accent-hover);
     --mn-footer-ink: var(--mn-dark-surface);
     --mn-footer-paper: var(--mn-dark-text);
     --mn-text-muted: color-mix(in srgb, var(--mn-text) 68%, var(--mn-bg));

@@ -10,6 +10,8 @@ export interface PageColors {
   text: string;
   accent: string;
   onAccent: string;
+  /** The theme's button hover color, when the page has one */
+  accentHover: string;
 }
 
 export function readPageColors(): PageColors | null {
@@ -26,6 +28,7 @@ export function readPageColors(): PageColors | null {
     text,
     accent,
     onAccent,
+    accentHover: read("--mn-accent-hover"),
   };
 }
 
@@ -44,7 +47,28 @@ function parseColor(value: string): Rgb | null {
   }
   const rgb = /^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/i.exec(value);
   if (rgb) return [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])];
+  // How browsers give a computed color-mix() in sRGB: channels from 0 to 1
+  const srgb = /^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/i.exec(value);
+  if (srgb)
+    return [srgb[1], srgb[2], srgb[3]].map((channel) =>
+      Math.round(Number(channel) * 255)
+    ) as Rgb;
   return null;
+}
+
+// Tokens built with color-mix() read back as the expression, so the browser
+// computes them on a hidden element first
+function resolveColor(value: string): Rgb | null {
+  const parsed = parseColor(value);
+  if (parsed || !value) return parsed;
+  const probe = document.createElement("span");
+  probe.style.color = value;
+  if (!probe.style.color) return null;
+  probe.hidden = true;
+  document.documentElement.appendChild(probe);
+  const computed = window.getComputedStyle(probe).color;
+  probe.remove();
+  return parseColor(computed);
 }
 
 function mix(color: Rgb, base: Rgb, weight: number): string {
@@ -126,6 +150,14 @@ function accentPalette(page: PageColors): Record<number, string> | null {
   const palette: Record<number, string> = {};
   for (const [shade, weight] of Object.entries(SHADE_WEIGHTS[page.scheme])) {
     palette[Number(shade)] = mix(accent, background, weight);
+  }
+  // Light mode hover and active follow the theme's button hover, which the
+  // colored presets make darker: lighter shades of a mid-tone accent would
+  // drop white text under 4.5:1. Active sits halfway back to the accent.
+  const hover = resolveColor(page.accentHover);
+  if (page.scheme === "light" && hover) {
+    palette[800] = mix(hover, background, 1);
+    palette[900] = mix(hover, accent, 0.5);
   }
   return palette;
 }

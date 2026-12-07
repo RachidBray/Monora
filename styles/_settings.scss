@@ -20,6 +20,8 @@
   --mn-light-link: $link_color;
   --mn-light-link-hover: $hover_link_color;
   --mn-light-link-visited: $visited_link_color;
+  // Button hover: lighter, which suits dark accents with white text
+  --mn-light-accent-hover: color-mix(in srgb, var(--mn-light-accent) 82%, var(--mn-light-bg));
 
   // Dark colors
   --mn-dark-bg: $dark_background_color;
@@ -31,6 +33,7 @@
   --mn-dark-link: var(--mn-dark-text);
   --mn-dark-link-hover: color-mix(in srgb, var(--mn-dark-text) 75%, var(--mn-dark-bg));
   --mn-dark-link-visited: var(--mn-dark-text);
+  --mn-dark-accent-hover: color-mix(in srgb, var(--mn-dark-accent) 82%, var(--mn-dark-bg));
 
   // Type. "Custom font (below)" in the font lists sets var(--mn-custom-font):
   // the name from the Custom font setting, then the system fonts
@@ -330,6 +333,23 @@
   --mn-dark-link-visited: #fb923c;
 }
 
+// Button hover on the colored presets: darker, between the accent and the
+// link hover color. A lighter hover drops white text on mid-tone accents
+// under 4.5:1; this keeps every colored preset above 6.5:1.
+:root:is(
+    [data-preset="midnight"],
+    [data-preset="sand"],
+    [data-preset="sage"],
+    [data-preset="blue"],
+    [data-preset="green"],
+    [data-preset="teal"],
+    [data-preset="violet"],
+    [data-preset="rose"],
+    [data-preset="orange"]
+  ) {
+  --mn-light-accent-hover: color-mix(in srgb, var(--mn-light-accent) 50%, var(--mn-light-link-hover));
+}
+
 // Active colors: light by default
 @mixin mn-colors($scheme) {
   color-scheme: $scheme;
@@ -342,6 +362,7 @@
   --mn-link: var(--mn-#{$scheme}-link);
   --mn-link-hover: var(--mn-#{$scheme}-link-hover);
   --mn-link-visited: var(--mn-#{$scheme}-link-visited);
+  --mn-accent-hover: var(--mn-#{$scheme}-accent-hover);
 
   // Dark footer: the text color as its background in light mode, the
   // surface color in dark mode, so it never turns white
@@ -361,7 +382,6 @@
   --mn-text-muted: color-mix(in srgb, var(--mn-text) 64%, var(--mn-bg));
   --mn-surface-hover: color-mix(in srgb, var(--mn-text) 6%, var(--mn-surface));
   --mn-border-strong: color-mix(in srgb, var(--mn-text) 22%, var(--mn-bg));
-  --mn-accent-hover: color-mix(in srgb, var(--mn-accent) 82%, var(--mn-bg));
   --mn-focus: var(--mn-text);
   --mn-danger: #b42318;
 }
