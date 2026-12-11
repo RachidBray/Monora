@@ -20,7 +20,9 @@ $secondary-text-color: var(--mn-text-muted);
 $primary-shade: var(--mn-surface);
 $secondary-shade: var(--mn-surface-hover);
 $button-color: var(--mn-accent);
-$high-contrast-border-color: var(--mn-border-strong);
+// The base stylesheet's border for fields and controls, meant to keep 3:1:
+// the same grey edge as Monora's fields
+$high-contrast-border-color: var(--mn-field-border);
 $low-contrast-border-color: var(--mn-border);
 $menu-border-color: var(--mn-border);
 $field-text-color: var(--mn-text-muted);

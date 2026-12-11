@@ -75,3 +75,4 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - Fix: checkboxes in Zendesk's forms are square again, with corners of 4 px at most; they took the field radius and looked like radio buttons.
 - A service's request panel (the requester and the submit button) is a card like the request form's side blocks, with rounded corners and no border; on phones it stays a bar along the bottom.
 - Version 0.1.25: one grey edge for every form field, square checkboxes and the service request panel as a card.
+- Fix: the fields drawn by the base stylesheet (the topic drop-down and "Related to" on the new post page, the community editor, the attachments box on request pages, the search page's fields) still had the paler edge. The base stylesheet's border for fields and controls now uses the same grey.
