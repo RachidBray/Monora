@@ -60,3 +60,4 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - Headings a step smaller: home page section headings 36 to 48 px (were 40 to 56), page titles 32 to 48 px (were 36 to 56), headings in article text 22 to 28 px (were 24 to 30).
 - Fix: home page FAQ questions no longer draw a second line under their card's top border.
 - Home page recent activity as cards: a grid of up to three columns under the heading and an intro line, each card with the topic or section as a pill, the title (the whole card opens it), and what happened, when and the comment count in its footer. "See more" is the last card. New setting: recent activity intro (empty shows a default line in the visitor's language). The community pages keep the list.
+- The home page title ("How can we help?") a step smaller: 44 to 72 px (was 48 to 84).
