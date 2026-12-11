@@ -225,6 +225,8 @@
   "show_side_nav_label": "Zobraziť bočný panel",
   "show_suggested_articles_in_new_request_form_description": "Zobrazovanie navrhovaných článkov vo formulári novej požiadavky",
   "show_suggested_articles_label": "Zobraziť navrhované články",
+  "show_theme_credit_description": "Zobrazí v dolnej časti päty riadok s odkazom na Addicted to Web, autora témy.",
+  "show_theme_credit_label": "Uvedenie autora témy",
   "show_toc_description": "Nadpisy článku, zvýraznené počas čítania.",
   "show_toc_label": "Obsah",
   "show_updated_date_description": "Kedy bol článok naposledy upravený.",

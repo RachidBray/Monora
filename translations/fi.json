@@ -225,6 +225,8 @@
   "show_side_nav_label": "Näytä sivupalkki",
   "show_suggested_articles_in_new_request_form_description": "Näytä ehdotetut artikkelit uudessa pyyntölomakkeessa",
   "show_suggested_articles_label": "Näytä ehdotetut artikkelit",
+  "show_theme_credit_description": "Näyttää alatunnisteen alaosassa rivin, joka mainitsee teeman suunnittelijan Addicted to Webin ja linkittää sen verkkosivustolle.",
+  "show_theme_credit_label": "Teeman tekijä",
   "show_toc_description": "Artikkelin otsikot, korostettuina lukemisen aikana.",
   "show_toc_label": "Sisällysluettelo",
   "show_updated_date_description": "Milloin artikkelia muokattiin viimeksi.",

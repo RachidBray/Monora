@@ -225,6 +225,8 @@
   "show_side_nav_label": "عرض الشريط الجانبي",
   "show_suggested_articles_in_new_request_form_description": "إظهار المقالات المقترحة في نموذج الطلب الجديد",
   "show_suggested_articles_label": "إظهار المقالات المقترحة",
+  "show_theme_credit_description": "يعرض أسفل التذييل سطرًا يشير إلى Addicted to Web، مصمم القالب، مع رابط إلى موقعه.",
+  "show_theme_credit_label": "إشارة إلى مصمم القالب",
   "show_toc_description": "عناوين المقالة، مع تمييز موضع القراءة.",
   "show_toc_label": "قائمة المحتويات",
   "show_updated_date_description": "آخر مرة عُدّلت فيها المقالة.",

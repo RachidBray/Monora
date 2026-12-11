@@ -1230,6 +1230,13 @@
           "description": "social_github_description",
           "label": "social_github_label",
           "value": ""
+        },
+        {
+          "identifier": "show_theme_credit",
+          "type": "checkbox",
+          "description": "show_theme_credit_description",
+          "label": "show_theme_credit_label",
+          "value": true
         }
       ]
     },

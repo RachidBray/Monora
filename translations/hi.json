@@ -225,6 +225,8 @@
   "show_side_nav_label": "साइडबार दिखाएँ",
   "show_suggested_articles_in_new_request_form_description": "नए अनुरोध फॉर्म पर सुझाए गए लेख दिखाएं",
   "show_suggested_articles_label": "सुझाए गए आलेख दिखाएँ",
+  "show_theme_credit_description": "फ़ुटर के निचले हिस्से में एक पंक्ति दिखाता है जो थीम के डिज़ाइनर Addicted to Web को उनकी वेबसाइट के लिंक के साथ श्रेय देती है।",
+  "show_theme_credit_label": "थीम का श्रेय",
   "show_toc_description": "लेख के शीर्षक, पढ़ते समय हाइलाइट होते हैं।",
   "show_toc_label": "विषय-सूची",
   "show_updated_date_description": "लेख को आख़िरी बार कब संपादित किया गया।",

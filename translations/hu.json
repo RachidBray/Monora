@@ -225,6 +225,8 @@
   "show_side_nav_label": "Oldalsáv megjelenítése",
   "show_suggested_articles_in_new_request_form_description": "Javasolt cikkek megjelenítése az új kérelem űrlapon",
   "show_suggested_articles_label": "Javasolt cikkek megjelenítése",
+  "show_theme_credit_description": "A lábléc alján egy sort jelenít meg, amely hivatkozással feltünteti a téma készítőjét, az Addicted to Web-et.",
+  "show_theme_credit_label": "Téma készítőjének feltüntetése",
   "show_toc_description": "A cikk címsorai, olvasás közben kiemelve.",
   "show_toc_label": "Tartalomjegyzék",
   "show_updated_date_description": "Mikor szerkesztették utoljára a cikket.",

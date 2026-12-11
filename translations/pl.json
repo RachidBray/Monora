@@ -225,6 +225,8 @@
   "show_side_nav_label": "Pokaż pasek boczny",
   "show_suggested_articles_in_new_request_form_description": "Pokaż proponowane artykuły w nowym formularzu zlecenia",
   "show_suggested_articles_label": "Pokaż proponowane artykuły",
+  "show_theme_credit_description": "Pokazuje na dole stopki wiersz z informacją o Addicted to Web, autorze motywu, z linkiem do jego strony.",
+  "show_theme_credit_label": "Informacja o autorze motywu",
   "show_toc_description": "Nagłówki artykułu, wyróżniane podczas czytania.",
   "show_toc_label": "Spis treści",
   "show_updated_date_description": "Kiedy artykuł był ostatnio edytowany.",

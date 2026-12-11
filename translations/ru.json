@@ -225,6 +225,8 @@
   "show_side_nav_label": "Показывать боковую панель",
   "show_suggested_articles_in_new_request_form_description": "Показывать предложенные статьи в форме нового запроса",
   "show_suggested_articles_label": "Показать рекомендуемые статьи",
+  "show_theme_credit_description": "Показывает внизу подвала строку со ссылкой на Addicted to Web, автора темы.",
+  "show_theme_credit_label": "Указание автора темы",
   "show_toc_description": "Заголовки статьи с подсветкой при чтении.",
   "show_toc_label": "Содержание",
   "show_updated_date_description": "Когда статья была изменена в последний раз.",

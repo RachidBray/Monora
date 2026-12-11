@@ -6180,6 +6180,22 @@ body:has(#new-request-form) .mn-footer__help {
   font-size: 0.875rem;
 }
 
+.mn-footer__credit::before {
+  content: "·"/"";
+  margin-inline: 0.5rem;
+}
+
+.mn-footer__credit a,
+.mn-footer__credit a:visited {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
 .mn-footer__bar-end {
   display: flex;
   flex-wrap: wrap;

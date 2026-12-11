@@ -6,7 +6,7 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 
 - First development version, on Templating API v4.
 - Self-hosted fonts: Geist (default for headings and text), Instrument Serif (optional for headings) and Geist Mono. No requests to third-party font services.
-- Theme settings: 119 settings in 18 groups covering brand (with an optional dark mode logo), colors and presets, dark mode, fonts, shape and layout, motion and accessibility, header, announcement bar, home page, search, category and section pages, article page, request form, footer and custom CSS. The look settings work through design tokens; setting labels and descriptions are translated into every language the theme supports.
+- Theme settings: 120 settings in 18 groups covering brand (with an optional dark mode logo), colors and presets, dark mode, fonts, shape and layout, motion and accessibility, header, announcement bar, home page, search, category and section pages, article page, request form, footer and custom CSS. The look settings work through design tokens; setting labels and descriptions are translated into every language the theme supports.
 - `yarn lint:manifest` checks the settings against Zendesk's limits.
 - Header, announcement bar, footer and home page in Monora's design: settings-driven links, dark mode switch, mobile menu, popular searches, topic tiles with icons chosen in the settings, promoted articles and recent activity. Every page, including the ones not redesigned yet, follows the color presets and dark mode.
 - Category and section pages: breadcrumbs with a compact search, a sidebar with the other topics or the category's sections (from the Help Center API, in the visitor's language, without the 100-item limit), sections in one or two columns, subsections, follow buttons and pagination.
@@ -62,3 +62,4 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - Home page recent activity as cards: a grid of up to three columns under the heading and an intro line, each card with the topic or section as a pill, the title (the whole card opens it), and what happened, when and the comment count in its footer. "See more" is the last card. New setting: recent activity intro (empty shows a default line in the visitor's language). The community pages keep the list.
 - The home page title ("How can we help?") a step smaller: 44 to 72 px (was 48 to 84).
 - Bigger category icons: 32 px plain (was 24); in a tile, 32 px in a 60 px square (was 26 in 52), and 24 in 40 px in list layouts (was 20 in 36).
+- Footer: "Theme by Addicted to Web" after the copyright, translated, with a link to the designer's site. New setting: theme credit (on by default) to hide it.

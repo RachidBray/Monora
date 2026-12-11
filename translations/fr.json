@@ -225,6 +225,8 @@
   "show_side_nav_label": "Afficher la barre latérale",
   "show_suggested_articles_in_new_request_form_description": "Afficher les articles suggérés dans le nouveau formulaire de demande",
   "show_suggested_articles_label": "Afficher les articles suggérés",
+  "show_theme_credit_description": "Affiche en bas du pied de page une ligne qui mentionne Addicted to Web, le créateur du thème, avec un lien vers son site.",
+  "show_theme_credit_label": "Mention du thème",
   "show_toc_description": "Les titres de l’article, mis en évidence pendant la lecture.",
   "show_toc_label": "Sommaire",
   "show_updated_date_description": "Date de la dernière modification de l’article.",

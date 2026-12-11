@@ -278,6 +278,24 @@ body:has(#new-request-form) .mn-footer__help {
   font-size: 0.875rem;
 }
 
+// "Theme by …" after the copyright, set apart by a dot (wraps under it on
+// narrow screens)
+.mn-footer__credit::before {
+  content: "\00B7" / "";
+  margin-inline: 0.5rem;
+}
+
+.mn-footer__credit a,
+.mn-footer__credit a:visited {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
 .mn-footer__bar-end {
   display: flex;
   flex-wrap: wrap;

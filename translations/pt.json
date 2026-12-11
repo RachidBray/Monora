@@ -225,6 +225,8 @@
   "show_side_nav_label": "Mostrar a barra lateral",
   "show_suggested_articles_in_new_request_form_description": "Mostrar artigos sugeridos no formulário de novo pedido",
   "show_suggested_articles_label": "Mostrar artigos sugeridos",
+  "show_theme_credit_description": "Apresenta na parte inferior do rodapé uma linha que menciona a Addicted to Web, criadora do tema, com uma ligação para o site.",
+  "show_theme_credit_label": "Crédito do tema",
   "show_toc_description": "Os títulos do artigo, destacados durante a leitura.",
   "show_toc_label": "Índice",
   "show_updated_date_description": "Quando o artigo foi editado pela última vez.",

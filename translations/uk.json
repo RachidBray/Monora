@@ -225,6 +225,8 @@
   "show_side_nav_label": "Показувати бічну панель",
   "show_suggested_articles_in_new_request_form_description": "Показувати запропоновані статті за новою формою запиту",
   "show_suggested_articles_label": "Показати запропоновані статті",
+  "show_theme_credit_description": "Показує внизу нижнього колонтитула рядок із посиланням на Addicted to Web, автора теми.",
+  "show_theme_credit_label": "Зазначення автора теми",
   "show_toc_description": "Заголовки статті з підсвічуванням під час читання.",
   "show_toc_label": "Зміст",
   "show_updated_date_description": "Коли статтю востаннє редагували.",

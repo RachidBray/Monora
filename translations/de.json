@@ -225,6 +225,8 @@
   "show_side_nav_label": "Seitenleiste anzeigen",
   "show_suggested_articles_in_new_request_form_description": "Vorgeschlagene Beiträge im neuen Anfrageformular anzeigen",
   "show_suggested_articles_label": "Vorgeschlagene Beiträge anzeigen",
+  "show_theme_credit_description": "Zeigt unten in der Fußzeile eine Zeile mit Link, die Addicted to Web als Designer des Themes nennt.",
+  "show_theme_credit_label": "Theme-Hinweis",
   "show_toc_description": "Die Überschriften des Beitrags, beim Lesen hervorgehoben.",
   "show_toc_label": "Inhaltsverzeichnis",
   "show_updated_date_description": "Wann der Beitrag zuletzt bearbeitet wurde.",

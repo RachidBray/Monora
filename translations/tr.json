@@ -225,6 +225,8 @@
   "show_side_nav_label": "Kenar çubuğunu göster",
   "show_suggested_articles_in_new_request_form_description": "Yeni talep formunda önerilen makaleleri göster",
   "show_suggested_articles_label": "Önerilen makaleleri göster",
+  "show_theme_credit_description": "Altbilginin en altında, temanın tasarımcısı Addicted to Web'i web sitesine bağlantıyla birlikte belirten bir satır gösterir.",
+  "show_theme_credit_label": "Tema künyesi",
   "show_toc_description": "Makalenin başlıkları, okurken vurgulanır.",
   "show_toc_label": "İçindekiler",
   "show_updated_date_description": "Makalenin son düzenlendiği tarih.",
