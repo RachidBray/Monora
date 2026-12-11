@@ -102,7 +102,7 @@
 .ck {
   --ck-color-base-background: var(--mn-bg);
   --ck-color-base-foreground: var(--mn-surface);
-  --ck-color-base-border: var(--mn-border-strong);
+  --ck-color-base-border: var(--mn-field-border);
   --ck-color-base-text: var(--mn-text);
   --ck-color-base-hover: var(--mn-surface);
   --ck-color-base-active: var(--mn-text);
@@ -113,7 +113,7 @@
   --ck-color-text-placeholder: var(--mn-text-muted);
   --ck-color-focus-border: var(--mn-text);
   --ck-color-toolbar-background: var(--mn-bg);
-  --ck-color-toolbar-border: var(--mn-border-strong);
+  --ck-color-toolbar-border: var(--mn-field-border);
   --ck-color-button-default-background: transparent;
   --ck-color-button-default-hover-background: var(--mn-surface);
   --ck-color-button-default-active-background: var(--mn-surface-hover);
@@ -128,7 +128,7 @@
   --ck-color-panel-background: var(--mn-bg);
   --ck-color-panel-border: var(--mn-border-strong);
   --ck-color-input-background: var(--mn-bg);
-  --ck-color-input-border: var(--mn-border-strong);
+  --ck-color-input-border: var(--mn-field-border);
   --ck-color-input-text: var(--mn-text);
   --ck-color-labeled-field-label-background: var(--mn-bg);
   --ck-color-list-background: var(--mn-bg);
@@ -146,8 +146,8 @@
   --ck-color-surface-subtle: var(--mn-surface);
   --ck-color-surface-inverse: var(--mn-text);
   --ck-color-border-subtle: var(--mn-border);
-  --ck-color-border-container: var(--mn-border-strong);
-  --ck-color-border-control: var(--mn-border-strong);
+  --ck-color-border-container: var(--mn-field-border);
+  --ck-color-border-control: var(--mn-field-border);
   --ck-color-border-accent: var(--mn-text);
   --ck-editor-editable-background: var(--mn-bg);
   --ck-editor-editable-focus-border-color: var(--mn-text);
@@ -155,9 +155,9 @@
   --ck-border-radius-surface: var(--mn-radius-input);
   --ck-editor-outer-radius: var(--mn-radius-input);
   --ck-toolbar-border-radius: var(--mn-radius-input);
-  --ck-toolbar-border-color: var(--mn-border-strong);
-  --ck-editor-frame-border-color: var(--mn-border-strong);
-  --ck-editor-frame-border: 1px solid var(--mn-border-strong);
+  --ck-toolbar-border-color: var(--mn-field-border);
+  --ck-editor-frame-border-color: var(--mn-field-border);
+  --ck-editor-frame-border: 1px solid var(--mn-field-border);
   --ck-color-base-border-light: var(--mn-border);
   --ck-focus-ring: 1px solid var(--mn-text);
   --ck-focus-outer-shadow: 0 0 0 1px var(--mn-text);

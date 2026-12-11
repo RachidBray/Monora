@@ -20,15 +20,16 @@ const createAccessibleFormControlStyle = (isWrapper: boolean) => {
     : '[aria-invalid="true"]';
 
   return css`
-    /* Boost default border contrast - use :not() to preserve validation colors */
+    /* The theme's field edge (grey, 3:1 against the page), or Garden's
+       border with more contrast; :not() keeps the validation colors */
     &:not(${invalidSelector}) {
       border-color: ${(p) =>
-        getColor({
+        `var(--mn-field-border, ${getColor({
           theme: p.theme,
           variable: "border.default",
           dark: { offset: -100 },
           light: { offset: 300 },
-        })};
+        })})`};
     }
 
     /* Enhanced hover state */
@@ -150,6 +151,17 @@ export function createTheme(settings: Settings): IGardenTheme {
       "forms.textarea": accessibleFormInputStyle,
       "forms.faux_input": accessibleFormInputStyle,
       "dropdowns.combobox.trigger": accessibleFormWrapperStyle,
+      // The attachments drop zone has the same edge as the fields; hover
+      // keeps Garden's color, and a file dragged over it still tints it
+      "forms.file_upload": css`
+        &:not(:hover):not(:active):not([aria-disabled="true"]) {
+          border-color: ${(p) =>
+            `var(--mn-field-border, ${getColor({
+              theme: p.theme,
+              variable: "border.emphasis",
+            })})`};
+        }
+      `,
     },
   });
 }

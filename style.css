@@ -661,6 +661,7 @@ template {
   --mn-text-muted: color-mix(in srgb, var(--mn-text) 64%, var(--mn-bg));
   --mn-surface-hover: color-mix(in srgb, var(--mn-text) 6%, var(--mn-surface));
   --mn-border-strong: color-mix(in srgb, var(--mn-text) 22%, var(--mn-bg));
+  --mn-field-border: color-mix(in srgb, var(--mn-text) 50%, var(--mn-bg));
   --mn-focus: var(--mn-text);
   --mn-danger: #b42318;
 }
@@ -707,6 +708,7 @@ template {
   :root {
     --mn-text-muted: color-mix(in srgb, var(--mn-text) 85%, var(--mn-bg));
     --mn-border: color-mix(in srgb, var(--mn-text) 45%, var(--mn-bg));
+    --mn-field-border: color-mix(in srgb, var(--mn-text) 70%, var(--mn-bg));
   }
 }
 :root[data-buttons=square] {
@@ -6321,7 +6323,7 @@ body:has(#new-request-form) .mn-footer__help {
   gap: 0.75rem;
   padding: 0.375rem;
   padding-inline-start: 3rem;
-  border: 1px solid var(--mn-border-strong);
+  border: 1px solid var(--mn-field-border);
   border-radius: calc(var(--mn-radius-field) + 0.375rem);
   background-color: var(--mn-bg);
   transition: border-color var(--mn-dur-fast) ease, box-shadow var(--mn-dur-fast) ease;
@@ -7998,7 +8000,7 @@ body:has(#new-request-form) .mn-footer__help {
 .ck {
   --ck-color-base-background: var(--mn-bg);
   --ck-color-base-foreground: var(--mn-surface);
-  --ck-color-base-border: var(--mn-border-strong);
+  --ck-color-base-border: var(--mn-field-border);
   --ck-color-base-text: var(--mn-text);
   --ck-color-base-hover: var(--mn-surface);
   --ck-color-base-active: var(--mn-text);
@@ -8009,7 +8011,7 @@ body:has(#new-request-form) .mn-footer__help {
   --ck-color-text-placeholder: var(--mn-text-muted);
   --ck-color-focus-border: var(--mn-text);
   --ck-color-toolbar-background: var(--mn-bg);
-  --ck-color-toolbar-border: var(--mn-border-strong);
+  --ck-color-toolbar-border: var(--mn-field-border);
   --ck-color-button-default-background: transparent;
   --ck-color-button-default-hover-background: var(--mn-surface);
   --ck-color-button-default-active-background: var(--mn-surface-hover);
@@ -8024,7 +8026,7 @@ body:has(#new-request-form) .mn-footer__help {
   --ck-color-panel-background: var(--mn-bg);
   --ck-color-panel-border: var(--mn-border-strong);
   --ck-color-input-background: var(--mn-bg);
-  --ck-color-input-border: var(--mn-border-strong);
+  --ck-color-input-border: var(--mn-field-border);
   --ck-color-input-text: var(--mn-text);
   --ck-color-labeled-field-label-background: var(--mn-bg);
   --ck-color-list-background: var(--mn-bg);
@@ -8042,8 +8044,8 @@ body:has(#new-request-form) .mn-footer__help {
   --ck-color-surface-subtle: var(--mn-surface);
   --ck-color-surface-inverse: var(--mn-text);
   --ck-color-border-subtle: var(--mn-border);
-  --ck-color-border-container: var(--mn-border-strong);
-  --ck-color-border-control: var(--mn-border-strong);
+  --ck-color-border-container: var(--mn-field-border);
+  --ck-color-border-control: var(--mn-field-border);
   --ck-color-border-accent: var(--mn-text);
   --ck-editor-editable-background: var(--mn-bg);
   --ck-editor-editable-focus-border-color: var(--mn-text);
@@ -8051,9 +8053,9 @@ body:has(#new-request-form) .mn-footer__help {
   --ck-border-radius-surface: var(--mn-radius-input);
   --ck-editor-outer-radius: var(--mn-radius-input);
   --ck-toolbar-border-radius: var(--mn-radius-input);
-  --ck-toolbar-border-color: var(--mn-border-strong);
-  --ck-editor-frame-border-color: var(--mn-border-strong);
-  --ck-editor-frame-border: 1px solid var(--mn-border-strong);
+  --ck-toolbar-border-color: var(--mn-field-border);
+  --ck-editor-frame-border-color: var(--mn-field-border);
+  --ck-editor-frame-border: 1px solid var(--mn-field-border);
   --ck-color-base-border-light: var(--mn-border);
   --ck-focus-ring: 1px solid var(--mn-text);
   --ck-focus-outer-shadow: 0 0 0 1px var(--mn-text);
@@ -8604,7 +8606,7 @@ body:has(#new-request-form) .mn-footer__help {
 .form-field input[type=text],
 .form-field textarea,
 .form-field .nesty-input {
-  border-color: var(--mn-border-strong);
+  border-color: var(--mn-field-border);
   border-radius: var(--mn-radius-input);
 }
 
