@@ -6805,9 +6805,6 @@ body:has(#new-request-form) .mn-footer__help {
 .mn-home-faq__item[hidden] {
   display: none;
 }
-.mn-home-faq__item .mn-faq__question {
-  border-top: 0;
-}
 .mn-home-faq__item .mn-faq__toggle {
   padding: 1.25rem 1.5rem;
 }
@@ -6819,6 +6816,7 @@ body:has(#new-request-form) .mn-footer__help {
 }
 
 .mn-home-faq .mn-home-faq__item .mn-faq__question {
+  border-top: 0;
   font-size: var(--mn-title);
   line-height: 1.3;
 }

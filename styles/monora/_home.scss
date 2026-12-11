@@ -645,10 +645,6 @@
     display: none;
   }
 
-  .mn-faq__question {
-    border-top: 0;
-  }
-
   .mn-faq__toggle {
     padding: 1.25rem 1.5rem;
   }
@@ -662,9 +658,11 @@
   }
 }
 
-// Questions take the home page title size (more specific than the article
-// FAQ rule, which comes later in the stylesheet)
+// Questions take the home page title size, and no line of their own: the
+// card has its border (more specific than the article FAQ rule, which comes
+// later in the stylesheet)
 .mn-home-faq .mn-home-faq__item .mn-faq__question {
+  border-top: 0;
   font-size: var(--mn-title);
   line-height: 1.3;
 }
