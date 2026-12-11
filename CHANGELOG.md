@@ -64,3 +64,4 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - Bigger category icons: 32 px plain (was 24); in a tile, 32 px in a 60 px square (was 26 in 52), and 24 in 40 px in list layouts (was 20 in 36).
 - Footer: "Theme by AddictedToWeb" after the copyright, translated, with a link to the designer's site. New setting: theme credit (on by default) to hide it.
 - Version 0.1.22: the heading sizes, the FAQ fix, the recent activity cards, the bigger category icons and the theme credit.
+- Fix: a service's page in the service catalog no longer shows "Something went wrong", and neither do the AI answer suggestions on the request form. Zendesk's form components now get the theme's field corners as a length they can calculate with, instead of a CSS variable.

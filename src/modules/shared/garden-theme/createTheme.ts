@@ -44,6 +44,26 @@ const createAccessibleFormControlStyle = (isWrapper: boolean) => {
   `;
 };
 
+// The page's field corner radius as a length, such as "9.6px". Garden computes
+// with this value (avatars add or take a pixel), so it can't be a CSS variable.
+// Read through a hidden element, which resolves the theme's calc().
+export function pageInputRadius(): string | null {
+  const root = document.documentElement;
+  if (
+    !document.body ||
+    !getComputedStyle(root).getPropertyValue("--mn-radius-input").trim()
+  ) {
+    return null;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText =
+    "position:absolute;visibility:hidden;border-top-left-radius:var(--mn-radius-input)";
+  document.body.appendChild(probe);
+  const value = getComputedStyle(probe).borderTopLeftRadius;
+  probe.remove();
+  return /^\d+(\.\d+)?px$/.test(value) ? value : null;
+}
+
 const accessibleFormInputStyle = createAccessibleFormControlStyle(false);
 const accessibleFormWrapperStyle = createAccessibleFormControlStyle(true);
 
@@ -71,7 +91,7 @@ export function createTheme(settings: Settings): IGardenTheme {
     },
     borderRadii: {
       ...DEFAULT_THEME.borderRadii,
-      md: `var(--mn-radius-input, ${DEFAULT_THEME.borderRadii.md})`,
+      md: pageInputRadius() || DEFAULT_THEME.borderRadii.md,
     },
     colors: {
       ...DEFAULT_THEME.colors,
