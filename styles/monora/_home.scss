@@ -285,9 +285,14 @@
 
 .mn-topic__icon {
   grid-area: icon;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 2rem;
+  height: 2rem;
   color: var(--mn-text);
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
 }
 
 // "In a tile": the icon sits in a square of the page color, drawn in the
@@ -295,26 +300,26 @@
 :root[data-icons="tile"] .mn-topic__icon {
   display: grid;
   place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 3.75rem;
+  height: 3.75rem;
   border: 1px solid var(--mn-border);
   border-radius: calc(var(--mn-radius) * 0.75);
   background-color: var(--mn-bg);
   color: var(--mn-accent);
 
   svg {
-    width: 1.625rem;
-    height: 1.625rem;
+    width: 2rem;
+    height: 2rem;
   }
 }
 
 :root[data-icons="tile"] .mn-topics--list .mn-topic__icon {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
 
   svg {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.5rem;
+    height: 1.5rem;
   }
 }
 

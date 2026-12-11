@@ -61,3 +61,4 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - Fix: home page FAQ questions no longer draw a second line under their card's top border.
 - Home page recent activity as cards: a grid of up to three columns under the heading and an intro line, each card with the topic or section as a pill, the title (the whole card opens it), and what happened, when and the comment count in its footer. "See more" is the last card. New setting: recent activity intro (empty shows a default line in the visitor's language). The community pages keep the list.
 - The home page title ("How can we help?") a step smaller: 44 to 72 px (was 48 to 84).
+- Bigger category icons: 32 px plain (was 24); in a tile, 32 px in a 60 px square (was 26 in 52), and 24 in 40 px in list layouts (was 20 in 36).
