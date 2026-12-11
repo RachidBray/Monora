@@ -63,3 +63,4 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - The home page title ("How can we help?") a step smaller: 44 to 72 px (was 48 to 84).
 - Bigger category icons: 32 px plain (was 24); in a tile, 32 px in a 60 px square (was 26 in 52), and 24 in 40 px in list layouts (was 20 in 36).
 - Footer: "Theme by Addicted to Web" after the copyright, translated, with a link to the designer's site. New setting: theme credit (on by default) to hide it.
+- Version 0.1.22: the heading sizes, the FAQ fix, the recent activity cards, the bigger category icons and the theme credit.
