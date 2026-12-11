@@ -65,3 +65,4 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - Footer: "Theme by AddictedToWeb" after the copyright, translated, with a link to the designer's site. New setting: theme credit (on by default) to hide it.
 - Version 0.1.22: the heading sizes, the FAQ fix, the recent activity cards, the bigger category icons and the theme credit.
 - Fix: a service's page in the service catalog no longer shows "Something went wrong", and neither do the AI answer suggestions on the request form. Zendesk's form components now get the theme's field corners as a length they can calculate with, instead of a CSS variable.
+- Zendesk's components that ask for blue by name (the service catalog's categories, approval links and status labels, the catalog's preview banner, the sources of AI answers) use the accent color, so they follow the color presets and dark mode.

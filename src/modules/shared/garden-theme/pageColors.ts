@@ -173,7 +173,9 @@ export function withPageColors(theme: IGardenTheme): IGardenTheme {
     ...theme,
     palette: {
       ...theme.palette,
-      ...(palette && { monoraAccent: palette }),
+      // Some of Zendesk's components ask for "blue" by name (the service
+      // catalog's categories, approval links and labels): blue is the accent
+      ...(palette && { monoraAccent: palette, blue: palette }),
       ...(neutral && { monoraNeutral: neutral }),
     },
     colors: {
