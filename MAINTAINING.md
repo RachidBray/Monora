@@ -22,6 +22,7 @@ Then resolve the conflicts:
 - Module translation titles (`src/modules/*/translations/en-us.yml`, line `title:`) have no theme name. Keep ours.
 - The service catalog list (`src/modules/service-catalog`: `renderServiceCatalogPage.tsx`, `ServiceCatalogPage.tsx`, `PageLoadingState.tsx`) is a `div`, not a `main`: the page template already has the main landmark. Keep ours.
 - The approval request list's title and an approval request's subject (`src/modules/approval-requests`: `ApprovalRequestListPage.tsx`, `ApprovalRequestPage.tsx`) are `h1` headings. Keep ours.
+- A service's request panel (`ItemRequestForm.tsx`, `ButtonWrapper`) has the class `service-catalog-request-panel`, which the theme styles. Keep ours.
 - Everything else: keep our design changes and Zendesk's new features.
 
 Finish with:

@@ -73,3 +73,4 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - Version 0.1.24: the approval comment box fix and the approval pages' headings and phone layout.
 - Form fields have one grey edge everywhere: fields, drop-downs, the rich text editor, the attachments box and the search boxes, in Monora's pages and in Zendesk's forms. A new color (half the text color into the background, about #888 on white) keeps 3:1 against the page in every preset and in dark mode, as WCAG asks of a field's edge; the editor, the attachments box and the search boxes were well under that, and the other fields were near-black.
 - Fix: checkboxes in Zendesk's forms are square again, with corners of 4 px at most; they took the field radius and looked like radio buttons.
+- A service's request panel (the requester and the submit button) is a card like the request form's side blocks, with rounded corners and no border; on phones it stays a bar along the bottom.

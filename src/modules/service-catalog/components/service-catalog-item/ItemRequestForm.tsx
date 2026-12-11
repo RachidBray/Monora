@@ -386,7 +386,7 @@ export function ItemRequestForm({
           <FieldsContainer>{renderRequestFields()}</FieldsContainer>
         </LeftColumn>
         <RightColumn>
-          <ButtonWrapper>
+          <ButtonWrapper className="service-catalog-request-panel">
             <ButtonContainer>
               <UserNameWrapper>
                 <Span isBold>

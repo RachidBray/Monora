@@ -5458,6 +5458,13 @@ zd-summary-block {
   gap: 20px;
 }
 
+@media (min-width: 769px) {
+  #service-catalog-item .service-catalog-request-panel {
+    border: 0;
+    border-radius: var(--mn-radius);
+    background-color: var(--mn-surface);
+  }
+}
 .is-service-catalog-preview #navbar-container,
 .is-service-catalog-preview .navbar-container,
 .is-service-catalog-preview .assembly-bar,

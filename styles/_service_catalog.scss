@@ -34,6 +34,17 @@
   }
 }
 
+// A service's request panel (the requester and the submit button): a card like
+// the request form's side blocks. On phones it stays Zendesk's bar along the
+// bottom of the screen. The ID outweighs the component's own styles.
+@media (min-width: #{$tablet-width + 1px}) {
+  #service-catalog-item .service-catalog-request-panel {
+    border: 0;
+    border-radius: var(--mn-radius);
+    background-color: var(--mn-surface);
+  }
+}
+
 // Preview mode marker class added to <html> when the page is opened with
 // `?preview=true` (synchronously via the inline script in service_page.hbs)
 // or when the React app detects a draft item via the API response
