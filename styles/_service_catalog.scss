@@ -1,10 +1,4 @@
 .service-catalog {
-  &-hero {
-    background-image: url($service_catalog_hero_image);
-    margin-bottom: 10px;
-    height: 320px;
-  }
-
   &-description {
     @include content-body;
   }
@@ -12,10 +6,25 @@
   &-main-content {
     display: flex;
     gap: 32px;
+
+    // Phones: the categories above the services, both full width
+    @include mobile {
+      flex-direction: column;
+      gap: 24px;
+    }
+  }
+
+  &-sidebar {
+    @include mobile {
+      > div {
+        width: auto;
+      }
+    }
   }
 
   &-list {
     width: 100%;
+    min-width: 0;
   }
 
   &-breadcrumbs {

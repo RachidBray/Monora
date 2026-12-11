@@ -20,6 +20,7 @@ Then resolve the conflicts:
 - `CHANGELOG.md` and `README.md` keep our version automatically. This needs a one-time setting in each clone: `git config merge.ours.driver true`.
 - `translations.yml` and `bin/update-translations.js` were removed on purpose. If the merge brings them back, remove them again: `git rm translations.yml bin/update-translations.js`. The settings labels they would have generated arrive in `translations/*.json`, which merges normally.
 - Module translation titles (`src/modules/*/translations/en-us.yml`, line `title:`) have no theme name. Keep ours.
+- The service catalog list (`src/modules/service-catalog`: `renderServiceCatalogPage.tsx`, `ServiceCatalogPage.tsx`, `PageLoadingState.tsx`) is a `div`, not a `main`: the page template already has the main landmark. Keep ours.
 - Everything else: keep our design changes and Zendesk's new features.
 
 Finish with:

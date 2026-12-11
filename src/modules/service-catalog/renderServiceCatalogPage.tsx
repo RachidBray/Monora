@@ -88,9 +88,9 @@ export async function renderServiceCatalogPage(
       <ErrorBoundary
         helpCenterPath={helpCenterPath}
         fallback={
-          <main className="service-catalog-list">
+          <div className="service-catalog-list">
             <ErrorScreen helpCenterPath={helpCenterPath} />
-          </main>
+          </div>
         }
       >
         <ServiceCatalogPage
