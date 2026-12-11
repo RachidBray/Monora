@@ -48,7 +48,11 @@ function e(e,t){return t.forEach((function(t){t&&"string"!=typeof t&&!Array.isAr
           `}
       `,"tags.tag_view":gt`
         border-radius: var(--mn-radius-btn, 4px);
-      `,"forms.input":mh,"forms.textarea":mh,"forms.faux_input":mh,"dropdowns.combobox.trigger":gh,"forms.file_upload":gt`
+      `,"forms.input":mh,"forms.textarea":mh,"forms.faux_input":mh,"dropdowns.combobox.trigger":gh,"forms.checkbox":gt`
+        & ~ [data-garden-id="forms.checkbox_label"]::before {
+          border-radius: min(var(--mn-radius-input, 4px), 4px);
+        }
+      `,"forms.file_upload":gt`
         &:not(:hover):not(:active):not([aria-disabled="true"]) {
           border-color: ${e=>`var(--mn-field-border, ${Ua({theme:e.theme,variable:"border.emphasis"})})`};
         }

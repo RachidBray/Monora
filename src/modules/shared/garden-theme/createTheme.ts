@@ -151,6 +151,13 @@ export function createTheme(settings: Settings): IGardenTheme {
       "forms.textarea": accessibleFormInputStyle,
       "forms.faux_input": accessibleFormInputStyle,
       "dropdowns.combobox.trigger": accessibleFormWrapperStyle,
+      // Checkboxes stay square: Garden gives them the field radius, which
+      // made them look round like radio buttons
+      "forms.checkbox": css`
+        & ~ [data-garden-id="forms.checkbox_label"]::before {
+          border-radius: min(var(--mn-radius-input, 4px), 4px);
+        }
+      `,
       // The attachments drop zone has the same edge as the fields; hover
       // keeps Garden's color, and a file dragged over it still tints it
       "forms.file_upload": css`
