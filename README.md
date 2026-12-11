@@ -1,6 +1,6 @@
 # Monora
 
-A Zendesk help center theme by Addicted to Web. Minimal, flat and accessible, with dark mode and an on/off animations setting.
+A Zendesk help center theme by AddictedToWeb. Minimal, flat and accessible, with dark mode and an on/off animations setting.
 
 It uses Zendesk's current theme framework (Templating API v4) and supports the request form, request list, service catalog, approvals and AI-generated answers in search.
 
