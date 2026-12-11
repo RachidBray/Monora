@@ -174,6 +174,8 @@
   "promoted_style_description": "«Numbered guide» numera gli articoli e aggiunge un’introduzione e i filtri per categoria. «Simple list» li mostra accanto all’attività recente.",
   "promoted_style_label": "Layout degli articoli popolari",
   "recent_activity_description": "Mostra attività recente nella home page",
+  "recent_activity_intro_description": "Una breve frase sotto il titolo. Se vuoto, viene mostrata una frase predefinita nella lingua dei visitatori.",
+  "recent_activity_intro_label": "Introduzione dell’attività recente",
   "recent_activity_label": "Attività recente",
   "recently_viewed_articles_description": "Mostra articoli visti di recente",
   "recently_viewed_articles_label": "Visti di recente",

@@ -174,6 +174,8 @@
   "promoted_style_description": "„Numbered guide“ номерира статиите и добавя въведение и филтри по категории. „Simple list“ ги показва до последната активност.",
   "promoted_style_label": "Оформление на популярните статии",
   "recent_activity_description": "Показване на последната активност на началната страница",
+  "recent_activity_intro_description": "Кратко изречение под заглавието. Ако е празно, се показва изречение по подразбиране на езика на посетителите.",
+  "recent_activity_intro_label": "Въведение към последната активност",
   "recent_activity_label": "Последна активност",
   "recently_viewed_articles_description": "Показване на последно разглежданите статии",
   "recently_viewed_articles_label": "Последно разглеждани",

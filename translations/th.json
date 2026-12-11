@@ -174,6 +174,8 @@
   "promoted_style_description": "“Numbered guide” จะใส่หมายเลขให้บทความ พร้อมเพิ่มคำแนะนำและตัวกรองหมวดหมู่ “Simple list” จะแสดงบทความไว้ข้างกิจกรรมเมื่อเร็วๆ นี้",
   "promoted_style_label": "เลย์เอาต์บทความยอดนิยม",
   "recent_activity_description": "แสดงกิจกรรมเมื่อเร็วๆ นี้บนหน้าหลัก",
+  "recent_activity_intro_description": "ประโยคสั้นๆ ใต้ชื่อ หากเว้นว่างไว้ จะแสดงประโยคเริ่มต้นในภาษาของผู้เยี่ยมชม",
+  "recent_activity_intro_label": "คำแนะนำกิจกรรมเมื่อเร็วๆ นี้",
   "recent_activity_label": "กิจกรรมเมื่อเร็วๆ นี้",
   "recently_viewed_articles_description": "แสดงบทความที่ดูล่าสุด",
   "recently_viewed_articles_label": "ดูล่าสุด",

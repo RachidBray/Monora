@@ -174,6 +174,8 @@
   "promoted_style_description": "“Numbered guide” लेखों पर क्रमांक लगाता है और एक परिचय व श्रेणी फ़िल्टर जोड़ता है। “Simple list” उन्हें हाल ही की गतिविधि के बगल में दिखाता है।",
   "promoted_style_label": "लोकप्रिय लेखों का लेआउट",
   "recent_activity_description": "होम पेज पर हाल ही की गतिविधि दिखाएं",
+  "recent_activity_intro_description": "शीर्षक के नीचे एक छोटा वाक्य। खाली छोड़ने पर आपके विज़िटर की भाषा में एक डिफ़ॉल्ट वाक्य दिखता है।",
+  "recent_activity_intro_label": "हाल ही की गतिविधि का परिचय",
   "recent_activity_label": "हाल ही की गतिविधि",
   "recently_viewed_articles_description": "हाल में देखे गए आलेख दिखाएं",
   "recently_viewed_articles_label": "हाल में देखे गए",

@@ -174,6 +174,8 @@
   "promoted_style_description": "«Numbered guide» нумерует статьи и добавляет вступление и фильтры по категориям. «Simple list» показывает их рядом с последними действиями.",
   "promoted_style_label": "Оформление популярных статей",
   "recent_activity_description": "Показывать последние действия на главной странице",
+  "recent_activity_intro_description": "Короткая фраза под заголовком. Если поле пустое, показывается стандартная фраза на языке посетителя.",
+  "recent_activity_intro_label": "Вступление к последним действиям",
   "recent_activity_label": "Последние действия",
   "recently_viewed_articles_description": "Показывать недавно просмотренные статьи",
   "recently_viewed_articles_label": "Недавно просмотренные",

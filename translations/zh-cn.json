@@ -174,6 +174,8 @@
   "promoted_style_description": "“Numbered guide”为文章编号，并添加简介和类别筛选。“Simple list”将文章列在最近的活动旁边。",
   "promoted_style_label": "热门文章布局",
   "recent_activity_description": "在主页显示最近的活动",
+  "recent_activity_intro_description": "显示在标题下方的一句简短文字。留空时，以访客的语言显示默认文字。",
+  "recent_activity_intro_label": "最近的活动简介",
   "recent_activity_label": "最近的活动",
   "recently_viewed_articles_description": "显示最近查看的文章",
   "recently_viewed_articles_label": "最近查看的",

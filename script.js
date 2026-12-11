@@ -1046,6 +1046,38 @@
       "zh-cn": "常见问题",
       "zh-tw": "常見問題",
     },
+    recent_intro: {
+      ar: "أحدث التحديثات والنقاشات.",
+      bg: "Най-новите промени и разговори.",
+      cs: "Nejnovější změny a diskuse.",
+      da: "De seneste opdateringer og samtaler.",
+      de: "Die neuesten Änderungen und Diskussionen.",
+      el: "Οι πιο πρόσφατες ενημερώσεις και συζητήσεις.",
+      es: "Las últimas novedades y conversaciones.",
+      fi: "Uusimmat päivitykset ja keskustelut.",
+      fr: "Les dernières mises à jour et discussions.",
+      he: "העדכונים והדיונים האחרונים.",
+      hi: "ताज़ा अपडेट और बातचीत।",
+      hu: "A legfrissebb változások és beszélgetések.",
+      id: "Pembaruan dan percakapan terbaru.",
+      it: "Gli ultimi aggiornamenti e le ultime discussioni.",
+      ja: "最新の更新とディスカッションです。",
+      ko: "최신 업데이트와 토론입니다.",
+      nl: "De nieuwste updates en gesprekken.",
+      no: "De nyeste oppdateringene og samtalene.",
+      pl: "Najnowsze zmiany i dyskusje.",
+      pt: "As atualizações e conversas mais recentes.",
+      ro: "Cele mai noi actualizări și discuții.",
+      ru: "Последние обновления и обсуждения.",
+      sk: "Najnovšie zmeny a diskusie.",
+      sv: "De senaste uppdateringarna och samtalen.",
+      th: "อัปเดตและการสนทนาล่าสุด",
+      tr: "En son güncellemeler ve tartışmalar.",
+      uk: "Останні оновлення та обговорення.",
+      vi: "Các cập nhật và thảo luận mới nhất.",
+      "zh-cn": "最新的更新和讨论。",
+      "zh-tw": "最新的更新與討論。",
+    },
     faq_intro: {
       ar: "إجابات سريعة عن أكثر الأسئلة التي تصلنا.",
       bg: "Бързи отговори на въпросите, които чуваме най-често.",
@@ -2301,6 +2333,27 @@
     root.classList.add("mn-reveal-ready");
   }
 
+  // Recent activity on the home page: Zendesk draws the heading after the page
+  // loads, so the intro line waits in the template (hidden) and moves under the
+  // heading once it's there
+  function initRecentIntro() {
+    document.querySelectorAll("[data-mn-recent-intro]").forEach(function (intro) {
+      const box = intro.parentElement;
+      function place() {
+        const header = box.querySelector(".recent-activity-header");
+        if (!header) return false;
+        header.insertAdjacentElement("afterend", intro);
+        intro.hidden = false;
+        return true;
+      }
+      if (place()) return;
+      const observer = new MutationObserver(function () {
+        if (place()) observer.disconnect();
+      });
+      observer.observe(box, { childList: true, subtree: true });
+    });
+  }
+
   // Reads lists the templates don't get (categories, sections,
   // articles) from the public Help Center API. Answers are kept in the
   // visitor's session for a few minutes, so moving between pages doesn't ask
@@ -3357,6 +3410,7 @@
     initMobileMenu();
     initPopularSearches();
     initTopicIcons();
+    initRecentIntro();
     initSideNav();
     initFooterCategories();
     initSideDetails();

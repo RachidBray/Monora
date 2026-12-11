@@ -174,6 +174,8 @@
   "promoted_style_description": "„Numbered guide“ články očísluje a přidá úvod a filtry podle kategorií. „Simple list“ je zobrazí vedle nedávné aktivity.",
   "promoted_style_label": "Rozvržení oblíbených článků",
   "recent_activity_description": "Zobrazí na domovské stránce nedávnou aktivitu.",
+  "recent_activity_intro_description": "Krátká věta pod nadpisem. Když je pole prázdné, zobrazí se výchozí věta v jazyce návštěvníků.",
+  "recent_activity_intro_label": "Úvod k nedávné aktivitě",
   "recent_activity_label": "Nedávná aktivita",
   "recently_viewed_articles_description": "Zobrazí nedávno zobrazené články.",
   "recently_viewed_articles_label": "Nedávno zobrazené",

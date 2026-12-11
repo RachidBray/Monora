@@ -8,7 +8,12 @@ import {
   initMobileMenu,
   initYear,
 } from "./header";
-import { initPopularSearches, initTopicIcons, initReveal } from "./home";
+import {
+  initPopularSearches,
+  initTopicIcons,
+  initReveal,
+  initRecentIntro,
+} from "./home";
 import { initSideNav } from "./sideNav";
 import { initFooterCategories } from "./footer";
 import { initGuides } from "./guides";
@@ -42,6 +47,7 @@ window.addEventListener("DOMContentLoaded", () => {
   initMobileMenu();
   initPopularSearches();
   initTopicIcons();
+  initRecentIntro();
   initSideNav();
   initFooterCategories();
   initSideDetails();

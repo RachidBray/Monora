@@ -174,6 +174,8 @@
   "promoted_style_description": "„Numbered guide” numeruje artykuły i dodaje wstęp oraz filtry kategorii. „Simple list” pokazuje je obok ostatniej aktywności.",
   "promoted_style_label": "Układ popularnych artykułów",
   "recent_activity_description": "Pokaż ostatnią aktywność na stronie głównej",
+  "recent_activity_intro_description": "Krótkie zdanie pod tytułem. Puste pole pokazuje domyślne zdanie w języku odwiedzających.",
+  "recent_activity_intro_label": "Wstęp do ostatniej aktywności",
   "recent_activity_label": "Ostatnia aktywność",
   "recently_viewed_articles_description": "Pokaż ostatnio wyświetlane artykuły",
   "recently_viewed_articles_label": "Ostatnio wyświetlane",

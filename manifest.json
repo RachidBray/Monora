@@ -816,6 +816,13 @@
           "value": true
         },
         {
+          "identifier": "recent_activity_intro",
+          "type": "text",
+          "description": "recent_activity_intro_description",
+          "label": "recent_activity_intro_label",
+          "value": ""
+        },
+        {
           "identifier": "home_faq_section",
           "type": "text",
           "description": "home_faq_section_description",

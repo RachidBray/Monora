@@ -174,6 +174,8 @@
   "promoted_style_description": "‘Numbered guide’ nummert de artikelen en voegt een introductie en categoriefilters toe. ‘Simple list’ toont ze naast de recente activiteit.",
   "promoted_style_label": "Indeling van populaire artikelen",
   "recent_activity_description": "Recente activiteit op startpagina weergeven",
+  "recent_activity_intro_description": "Een korte zin onder de titel. Leeg toont een standaardzin in de taal van uw bezoekers.",
+  "recent_activity_intro_label": "Introductie bij recente activiteit",
   "recent_activity_label": "Recente activiteit",
   "recently_viewed_articles_description": "Onlangs bekeken artikelen weergeven",
   "recently_viewed_articles_label": "Onlangs bekeken",

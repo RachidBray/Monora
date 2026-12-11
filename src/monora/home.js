@@ -75,3 +75,24 @@ export function initReveal() {
   });
   root.classList.add("mn-reveal-ready");
 }
+
+// Recent activity on the home page: Zendesk draws the heading after the page
+// loads, so the intro line waits in the template (hidden) and moves under the
+// heading once it's there
+export function initRecentIntro() {
+  document.querySelectorAll("[data-mn-recent-intro]").forEach(function (intro) {
+    const box = intro.parentElement;
+    function place() {
+      const header = box.querySelector(".recent-activity-header");
+      if (!header) return false;
+      header.insertAdjacentElement("afterend", intro);
+      intro.hidden = false;
+      return true;
+    }
+    if (place()) return;
+    const observer = new MutationObserver(function () {
+      if (place()) observer.disconnect();
+    });
+    observer.observe(box, { childList: true, subtree: true });
+  });
+}

@@ -174,6 +174,8 @@
   "promoted_style_description": "\"Numbered guide\" numbers the articles and adds an intro and category filters. \"Simple list\" shows them next to recent activity.",
   "promoted_style_label": "Popular articles layout",
   "recent_activity_description": "Show recent activity on home page",
+  "recent_activity_intro_description": "A short line under the title. Empty shows a default line in your visitors' language.",
+  "recent_activity_intro_label": "Recent activity intro",
   "recent_activity_label": "Recent activity",
   "recently_viewed_articles_description": "Show recently viewed articles",
   "recently_viewed_articles_label": "Recently viewed",

@@ -102,7 +102,7 @@
       </section>
       {{#if settings.show_recent_activity}}
         <section class="mn-section">
-          <div class="mn-container mn-recent mn-recent--home mn-reveal">{{recent_activity}}</div>
+          <div class="mn-container mn-recent mn-recent--home mn-reveal">{{#if settings.recent_activity_intro}}<p class="mn-recent__intro" data-mn-recent-intro hidden>{{settings.recent_activity_intro}}</p>{{else}}<p class="mn-recent__intro" data-mn-recent-intro data-mn-t="recent_intro" hidden>The latest updates and conversations.</p>{{/if}}{{recent_activity}}</div>
         </section>
       {{/if}}
     {{else}}
@@ -123,6 +123,7 @@
             </ul>
           </div>
           <div class="mn-recent mn-recent--home mn-reveal mn-reveal--next">
+            {{#if settings.recent_activity_intro}}<p class="mn-recent__intro" data-mn-recent-intro hidden>{{settings.recent_activity_intro}}</p>{{else}}<p class="mn-recent__intro" data-mn-recent-intro data-mn-t="recent_intro" hidden>The latest updates and conversations.</p>{{/if}}
             {{recent_activity}}
           </div>
         </div>
@@ -148,14 +149,14 @@
   {{else}}
     {{#if settings.show_recent_activity}}
       <section class="mn-section">
-        <div class="mn-container mn-recent mn-recent--home mn-reveal">{{recent_activity}}</div>
+        <div class="mn-container mn-recent mn-recent--home mn-reveal">{{#if settings.recent_activity_intro}}<p class="mn-recent__intro" data-mn-recent-intro hidden>{{settings.recent_activity_intro}}</p>{{else}}<p class="mn-recent__intro" data-mn-recent-intro data-mn-t="recent_intro" hidden>The latest updates and conversations.</p>{{/if}}{{recent_activity}}</div>
       </section>
     {{/if}}
   {{/if}}
 {{else}}
   {{#if settings.show_recent_activity}}
     <section class="mn-section">
-      <div class="mn-container mn-recent mn-recent--home mn-reveal">{{recent_activity}}</div>
+      <div class="mn-container mn-recent mn-recent--home mn-reveal">{{#if settings.recent_activity_intro}}<p class="mn-recent__intro" data-mn-recent-intro hidden>{{settings.recent_activity_intro}}</p>{{else}}<p class="mn-recent__intro" data-mn-recent-intro data-mn-t="recent_intro" hidden>The latest updates and conversations.</p>{{/if}}{{recent_activity}}</div>
     </section>
   {{/if}}
 {{/if}}
