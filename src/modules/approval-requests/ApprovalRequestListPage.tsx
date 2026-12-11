@@ -80,7 +80,7 @@ function ApprovalRequestListPage({
 
   return (
     <Container>
-      <XXL isBold>
+      <XXL isBold tag="h1">
         {t("approval-requests.list.header", "Approval requests")}
       </XXL>
       <ApprovalRequestListFilters

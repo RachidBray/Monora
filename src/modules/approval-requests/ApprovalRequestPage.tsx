@@ -152,7 +152,9 @@ function ApprovalRequestPage({
       />
       <Container>
         <LeftColumn>
-          <XXL isBold>{approvalRequest.subject}</XXL>
+          <XXL isBold tag="h1">
+            {approvalRequest.subject}
+          </XXL>
           <StyledDescription>{collapsedMessage}</StyledDescription>
           {approvalRequest.ticket_details && (
             <ApprovalTicketDetails

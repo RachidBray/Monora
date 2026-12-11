@@ -207,3 +207,29 @@
   white-space: normal;
   overflow-wrap: break-word;
 }
+
+// Approval requests: the list's title and a request's subject are the page's
+// heading, the size of the other pages' titles
+:is(#approval-request-list, #approval-request) h1 {
+  font-family: var(--mn-font-heading);
+  font-size: var(--mn-page-title);
+  font-weight: var(--mn-heading-weight);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+#approval-request-list h1 {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+// On phones the approval table keeps readable columns, the subject the
+// widest, and scrolls in its box
+@include mobile {
+  #approval-request-list [data-garden-id="tables.table"] {
+    min-width: 44rem;
+
+    :is(th, td):first-child {
+      min-width: 12rem;
+    }
+  }
+}
