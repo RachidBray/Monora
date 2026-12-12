@@ -76,3 +76,4 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - A service's request panel (the requester and the submit button) is a card like the request form's side blocks, with rounded corners and no border; on phones it stays a bar along the bottom.
 - Version 0.1.25: one grey edge for every form field, square checkboxes and the service request panel as a card.
 - Fix: the fields drawn by the base stylesheet (the topic drop-down and "Related to" on the new post page, the community editor, the attachments box on request pages, the search page's fields) still had the paler edge. The base stylesheet's border for fields and controls now uses the same grey.
+- Version 0.1.26: the same grey edge for the fields the base stylesheet draws.
