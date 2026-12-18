@@ -65,8 +65,25 @@ export function pageInputRadius(): string | null {
   return /^\d+(\.\d+)?px$/.test(value) ? value : null;
 }
 
-const accessibleFormInputStyle = createAccessibleFormControlStyle(false);
-const accessibleFormWrapperStyle = createAccessibleFormControlStyle(true);
+// Fields the same size as the rest of the page: 44 px tall, like the buttons,
+// the search boxes and the fields the theme draws itself, and the same inset
+// as a button's label. Zendesk's own fields are 40 px with a 12 px inset,
+// which reads tighter than everything around them.
+const formControlSizeStyle = css`
+  && {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+  }
+`;
+
+const accessibleFormInputStyle = css`
+  ${createAccessibleFormControlStyle(false)}
+  ${formControlSizeStyle}
+`;
+const accessibleFormWrapperStyle = css`
+  ${createAccessibleFormControlStyle(true)}
+  ${formControlSizeStyle}
+`;
 
 // Colors come from the page's design tokens when it has them (presets and
 // dark mode included), with the settings as the fallback
