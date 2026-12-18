@@ -77,3 +77,5 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - Version 0.1.25: one grey edge for every form field, square checkboxes and the service request panel as a card.
 - Fix: the fields drawn by the base stylesheet (the topic drop-down and "Related to" on the new post page, the community editor, the attachments box on request pages, the search page's fields) still had the paler edge. The base stylesheet's border for fields and controls now uses the same grey.
 - Version 0.1.26: the same grey edge for the fields the base stylesheet draws.
+- Form fields have a light grey edge (about #d9d9d9 on white), close to the greys Zendesk's own forms use, instead of the mid grey of 0.1.25. Visitors whose system asks for more contrast still get the stronger edge, and so does Windows high contrast mode.
+- Version 0.1.27: the lighter field edge.
