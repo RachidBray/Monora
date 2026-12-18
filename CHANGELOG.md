@@ -79,3 +79,5 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - Version 0.1.26: the same grey edge for the fields the base stylesheet draws.
 - Form fields have a light grey edge (about #d9d9d9 on white), close to the greys Zendesk's own forms use, instead of the mid grey of 0.1.25. Visitors whose system asks for more contrast still get the stronger edge, and so does Windows high contrast mode.
 - Version 0.1.27: the lighter field edge.
+- The field edge goes back to the grey that meets WCAG's 3:1 for the edge of a field (about #888 on white). The lighter grey of 0.1.27 was about 1.5:1, which the theme's accessibility promise doesn't allow.
+- Version 0.1.28: the accessible field edge again.
