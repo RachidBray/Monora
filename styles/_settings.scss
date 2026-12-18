@@ -382,10 +382,9 @@
   --mn-text-muted: color-mix(in srgb, var(--mn-text) 64%, var(--mn-bg));
   --mn-surface-hover: color-mix(in srgb, var(--mn-text) 6%, var(--mn-surface));
   --mn-border-strong: color-mix(in srgb, var(--mn-text) 22%, var(--mn-bg));
-  // Form fields' edges: a light grey, about #d9d9d9 on white, like the greys
-  // Zendesk's own forms use. Visitors who ask their system for more contrast
-  // get a 3:1 edge instead (see prefers-contrast below).
-  --mn-field-border: color-mix(in srgb, var(--mn-text) 16%, var(--mn-bg));
+  // Form fields' edges: grey, and at least 3:1 against the page, as WCAG asks
+  // of the edge that shows where a field is (about #888 on white)
+  --mn-field-border: color-mix(in srgb, var(--mn-text) 50%, var(--mn-bg));
   --mn-focus: var(--mn-text);
   --mn-danger: #b42318;
 }
@@ -410,7 +409,7 @@
   :root {
     --mn-text-muted: color-mix(in srgb, var(--mn-text) 85%, var(--mn-bg));
     --mn-border: color-mix(in srgb, var(--mn-text) 45%, var(--mn-bg));
-    --mn-field-border: color-mix(in srgb, var(--mn-text) 50%, var(--mn-bg));
+    --mn-field-border: color-mix(in srgb, var(--mn-text) 70%, var(--mn-bg));
   }
 }
 
