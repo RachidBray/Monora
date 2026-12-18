@@ -81,3 +81,5 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - Version 0.1.27: the lighter field edge.
 - The field edge goes back to the grey that meets WCAG's 3:1 for the edge of a field (about #888 on white). The lighter grey of 0.1.27 was about 1.5:1, which the theme's accessibility promise doesn't allow.
 - Version 0.1.28: the accessible field edge again.
+- Fields in Zendesk's forms are 44 px tall with a 16 px inset, the same as the theme's buttons, search boxes and its own fields. They were 40 px with a 12 px inset, which read tighter than everything around them.
+- Version 0.1.29: fields the same size as the rest of the page.
