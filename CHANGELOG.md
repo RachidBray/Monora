@@ -83,3 +83,5 @@ Notable changes to the theme. Versions follow semantic versioning and match `ver
 - Version 0.1.28: the accessible field edge again.
 - Fields in Zendesk's forms are 44 px tall with a 16 px inset, the same as the theme's buttons, search boxes and its own fields. They were 40 px with a 12 px inset, which read tighter than everything around them.
 - Version 0.1.29: fields the same size as the rest of the page.
+- Field groups in forms sit 24 px apart, three times the gap between a label and its field, so a label belongs to the field under it. Zendesk's forms had 20 px, and the pages drawn by the base stylesheet 25 px with a 5 px label gap; both follow the same rhythm now.
+- Version 0.1.30: the form spacing.
