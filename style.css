@@ -7927,6 +7927,10 @@ body:has(#new-request-form) .mn-footer__help {
   max-width: 44rem;
 }
 
+:is(#new-request-form, #service-catalog-item) form {
+  row-gap: 1.5rem;
+}
+
 @media (min-width: 64rem) {
   .mn-request--aside {
     grid-template-columns: minmax(0, 1fr) 19rem;
@@ -8621,6 +8625,14 @@ body:has(#new-request-form) .mn-footer__help {
 .form-field select,
 .form-field .nesty-input {
   min-height: 2.75rem;
+}
+
+.form-field ~ .form-field {
+  margin-top: 1.5rem;
+}
+
+.form-field label {
+  margin-bottom: 0.5rem;
 }
 
 .form-field input:focus,

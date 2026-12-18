@@ -205,6 +205,16 @@
   min-height: 2.75rem;
 }
 
+// The same rhythm as the React forms: 24 px between field groups, 8 px
+// between a label and its field
+.form-field ~ .form-field {
+  margin-top: 1.5rem;
+}
+
+.form-field label {
+  margin-bottom: 0.5rem;
+}
+
 .form-field input:focus,
 .form-field input[type="text"]:focus,
 .form-field textarea:focus,

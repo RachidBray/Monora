@@ -13,6 +13,14 @@
   max-width: 44rem;
 }
 
+// Field groups sit 24 px apart, three times the gap between a label and its
+// own field, so each label clearly belongs to the field under it. Zendesk's
+// form puts 20 px there, which reads as one block, and 24 px is the rhythm
+// the cards and the article body already use.
+:is(#new-request-form, #service-catalog-item) form {
+  row-gap: 1.5rem;
+}
+
 @media (min-width: 64rem) {
   .mn-request--aside {
     grid-template-columns: minmax(0, 1fr) 19rem;
