@@ -45,6 +45,11 @@ export function useShowManyUsers(ids: number[]): UseShowManyUsers {
   }
 
   useEffect(() => {
+    // No one to look up: the API answers an empty list with an error
+    if (!userIds) {
+      setRequestState({ users: [], isLoading: false });
+      return;
+    }
     return withAbort(fetchUsers);
   }, [userIds]);
 

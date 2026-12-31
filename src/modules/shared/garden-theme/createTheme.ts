@@ -164,6 +164,13 @@ export function createTheme(settings: Settings): IGardenTheme {
       "tags.tag_view": css`
         border-radius: var(--mn-radius-btn, 4px);
       `,
+      // A table's sort buttons (the request list's column headers) are at
+      // least 24px tall, like every other control (WCAG 2.5.8). The negative
+      // margin keeps their text in line with the headers that don't sort.
+      "tables.sortable": css`
+        padding-block: 3px;
+        margin-block: -3px;
+      `,
       "forms.input": accessibleFormInputStyle,
       "forms.textarea": accessibleFormInputStyle,
       "forms.faux_input": accessibleFormInputStyle,

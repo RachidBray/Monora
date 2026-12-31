@@ -24,6 +24,8 @@ Then resolve the conflicts:
 - The approval request list's title and an approval request's subject (`src/modules/approval-requests`: `ApprovalRequestListPage.tsx`, `ApprovalRequestPage.tsx`) are `h1` headings. Keep ours.
 - A service's request panel (`ItemRequestForm.tsx`, `ButtonWrapper`) has the class `service-catalog-request-panel`, which the theme styles. Keep ours.
 - `src/navigation.js` has no `console.log("escape")` in the collapsible keyup handler: Zendesk's review asks for a clean console. Keep ours.
+- `ApprovalRequestDetails.tsx` passes `getDecisionOriginLabel` a small wrapper around `t`, because Monora's newer i18next types `t()` more strictly. Keep ours, unless Zendesk has updated i18next too.
+- `src/modules/request-list/hooks/useShowManyUsers.ts` doesn't call the users API when there are no user IDs (the API answers `ids=` with a 403, which shows in the console). Keep ours.
 - Everything else: keep our design changes and Zendesk's new features.
 
 Finish with:
