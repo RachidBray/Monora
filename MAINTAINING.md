@@ -32,7 +32,7 @@ yarn install
 yarn build
 yarn test
 yarn eslint src
-# and search the repository for the upstream project's name: only the git history should contain it
+# and search the repository for the upstream project's name: only the local git history should contain it (see Public repository)
 ```
 
 ## Translations
@@ -48,3 +48,24 @@ The test copy is updated in place with `yarn zcli themes:update . --themeId <id>
 
 - `yarn package` builds `theme.zip` for importing in Admin Center.
 - `yarn package:source` builds `theme-source.zip` from the last commit for buyers of the source code. It has no git history and leaves out the internal files listed above. Commit first.
+
+## Public repository
+
+The public repository (`origin`) holds one commit per release, built from this repository's tree, and none of the history that came from the upstream project. Keep the full history here, locally, because taking in a new Zendesk release needs it.
+
+- Never push `main` to `origin`: it carries the upstream history. Push the `public` branch instead.
+- First publication, after committing the release on `main`:
+
+  ```bash
+  git branch public "$(git commit-tree 'main^{tree}' -m 'feat: Monora 1.0.0')"
+  git push origin public:main
+  ```
+
+- Each later release, after committing it on `main`:
+
+  ```bash
+  git branch -f public "$(git commit-tree 'main^{tree}' -p public -m 'feat: Monora <version>')"
+  git push origin public:main
+  ```
+
+`commit-tree` copies the files exactly as they are in `main`'s last commit; uncommitted changes are left out.
