@@ -32,7 +32,7 @@ yarn install
 yarn build
 yarn test
 yarn eslint src
-# and search the repository for the upstream project's name: only the git history should contain it
+# and search the repository for the upstream project's name: only the git history and the credit in `README.md`'s License section should contain it
 ```
 
 ## Translations

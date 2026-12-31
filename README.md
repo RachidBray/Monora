@@ -111,4 +111,4 @@ Questions about setting Monora up: [support.addictedtoweb.com](https://support.a
 
 ## License
 
-The code is licensed under the Apache License 2.0 (see `LICENSE` and `NOTICE`). The bundled fonts are licensed under the SIL Open Font License 1.1 (see `assets/font-licenses.txt`).
+Monora started from Zendesk's open-source [Copenhagen theme](https://github.com/zendesk/copenhagen_theme) (Apache 2.0). The code is licensed under the Apache License 2.0 (see `LICENSE` and `NOTICE`). The bundled fonts are licensed under the SIL Open Font License 1.1 (see `assets/font-licenses.txt`).

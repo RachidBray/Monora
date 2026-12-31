@@ -8,7 +8,7 @@ Monora is a Zendesk Guide (Help Center) theme for the Zendesk Marketplace. It's 
 
 ### This theme
 - The `upstream` git remote tracks the open-source project this theme started from. See `MAINTAINING.md` for taking in its releases.
-- Never name other themes, including the upstream project, in any file of this repository. Buyers of the source code see everything.
+- Never name other themes in any file of this repository. The one exception is the credit to the upstream project in the License section of `README.md`.
 - Keep the product name in `manifest.json`, `package.json`, `README.md`, `NOTICE` and `CHANGELOG.md` only, so renaming stays easy.
 - Styles use the `--mn-*` design tokens from `styles/_settings.scss`, never theme settings directly. New settings need labels in every `translations/*.json`; run `yarn lint:manifest`.
 - Fonts are self-hosted in `assets/` and declared in `styles/_fonts.scss`. Never load fonts or other assets from third-party CDNs.
