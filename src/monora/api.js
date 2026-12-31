@@ -7,10 +7,10 @@
 const PREFIX = "monora-api:";
 const CACHE_MS = 10 * 60 * 1000;
 
-// A short, opaque key for the current visitor: no name or email is stored
+// A short, opaque key for the current visitor: no name or email is stored.
+// templates/document_head.hbs puts the visitor's role and ID on <html>.
 function visitorKey() {
-  const user = window.HelpCenter && window.HelpCenter.user;
-  const source = user ? `${user.role || ""}|${user.identifier || ""}` : "";
+  const source = document.documentElement.getAttribute("data-mn-visitor") || "";
   let hash = 5381;
   for (let i = 0; i < source.length; i++) {
     hash = ((hash << 5) + hash + source.charCodeAt(i)) | 0;

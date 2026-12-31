@@ -31,6 +31,8 @@
     for (var i = 0; i < noticeText.length; i++) noticeHash = (noticeHash * 33 + noticeText.charCodeAt(i)) % 2147483647;
     var noticeId = noticeText ? String(noticeHash) : "";
     root.setAttribute("data-mn-notice-id", noticeId);
+    // Who is visiting, for src/monora/api.js: lists are cached per visitor, because signed-in people can see content others can't
+    root.setAttribute("data-mn-visitor", {{json user.role}} + "|" + {{json user.id}});
     try {
       if (noticeId && window.localStorage.getItem("monora-notice-dismissed") === noticeId) root.classList.add("mn-notice-dismissed");
     } catch (e) {}
