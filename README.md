@@ -2,15 +2,30 @@
 
 A Zendesk help center theme by AddictedToWeb. Minimal, flat and accessible, with dark mode and an on/off animations setting.
 
-It uses Zendesk's current theme framework (Templating API v4) and supports the request form, request list, service catalog, approvals and AI-generated answers in search.
+It uses Zendesk's current theme framework (Templating API v4) and supports the request form, request list, service catalog, approvals and AI-generated answers in search. Monora is free.
 
-## Requirements
+![Monora's home page: a large title, a search field with popular searches, and category tiles with icons](.github/screenshot.png)
 
-- Zendesk Suite or Guide plan with theme customization (Professional or higher to edit code).
+- **Demo:** [d3v-addictedtoweb.zendesk.com](https://d3v-addictedtoweb.zendesk.com/hc/en-us), with a Customize panel to try the settings
+- **Support:** [support.addictedtoweb.com](https://support.addictedtoweb.com)
+
+## Install it on your help center
+
+You need a Zendesk plan with help center themes. Editing the theme's code needs Guide Professional or higher.
+
+- **From the Zendesk Marketplace** (once the listing is live): in Knowledge admin, open **Customize design**, select **Marketplace**, find Monora and select **Install**.
+- **From this repository:** build the package (see below) with `yarn package`, then in **Customize design** select **Add theme** › **Import theme** and upload `theme.zip`.
+
+Either way, Monora is added next to your current theme and isn't live until you publish it. Set it up in its **Customize** panel first.
+
+## Develop
+
+### Requirements
+
 - Node.js 22 (see `.nvmrc`).
 - Yarn 4, bundled in `.yarn/releases` and enabled with `corepack enable`.
 
-## Getting started
+### Getting started
 
 ```bash
 corepack enable
@@ -20,7 +35,7 @@ yarn build
 
 `PUPPETEER_SKIP_DOWNLOAD=1` skips a 150 MB browser download that only the accessibility audit needs.
 
-## Commands
+### Commands
 
 | Command | What it does |
 |---|---|
@@ -34,7 +49,7 @@ yarn build
 
 `script.js`, `style.css` and the `assets/*-bundle.js` files are generated. Edit `src/` and `styles/`, then build.
 
-## Local preview
+### Local preview
 
 The preview shows your local files on a real help center, only in your browser. The live theme does not change.
 
@@ -52,7 +67,7 @@ The preview shows your local files on a real help center, only in your browser. 
 
 3. Open the link it prints, `https://<subdomain>.zendesk.com/hc/admin/local_preview/start`, while signed in to Zendesk as an admin. To leave preview mode, open `/hc/admin/local_preview/stop` and stop the command with Ctrl+C.
 
-## Project structure
+### Project structure
 
 | Path | Contents |
 |---|---|
@@ -65,9 +80,9 @@ The preview shows your local files on a real help center, only in your browser. 
 | `settings/` | Default files for `file` settings (logo, favicon, images) |
 | `translations/` | Settings labels in each language |
 
-## Theme settings
+### Theme settings
 
-Everything a buyer can change lives in the settings panel, defined in `manifest.json` (119 settings in 17 groups; Zendesk allows 200).
+Everything a help center admin can change lives in the settings panel, defined in `manifest.json` (119 settings in 17 groups; Zendesk allows 200).
 
 - **Look** (colors, presets, dark mode, fonts, sizes, corners, spacing, motion) becomes CSS custom properties in `styles/_settings.scss`. Styles use the `--mn-*` tokens, never the settings directly. Settings that are lists reach CSS as data attributes on `<html>`, set early in `templates/document_head.hbs`.
 - **Content and toggles** (links, texts, show/hide options) are read in the templates with `{{settings.name}}`.
@@ -79,7 +94,7 @@ To add a setting:
 2. Add those keys to every `translations/*.json` (English in the other languages until translated).
 3. Run `yarn lint:manifest`. It checks Zendesk's limits and the translations, and fails on anything that would break the import.
 
-## Fonts
+### Fonts
 
 The fonts are self-hosted, so the theme makes no requests to Google Fonts or any other third party. Geist (headings and text), Geist Mono (code) and Instrument Serif (optional headings) ship as `.woff2` files in `assets/`, declared in `styles/_fonts.scss`. Each language subset loads only when a page uses it.
 
@@ -89,6 +104,10 @@ To add a font:
 2. Reference each file as `$assets-<name>-woff2`, with dots in the name replaced by dashes, in an `@font-face` rule.
 3. Add the font to the `heading_font` and `text_font` options in `manifest.json`.
 4. Add its license to `assets/font-licenses.txt`.
+
+## Support and bug reports
+
+Questions about setting Monora up: [support.addictedtoweb.com](https://support.addictedtoweb.com). Bugs in the theme: open an issue in this repository, with the page, the browser and what you expected to see.
 
 ## License
 
