@@ -51,21 +51,14 @@ The test copy is updated in place with `yarn zcli themes:update . --themeId <id>
 
 ## Public repository
 
-The public repository (`origin`) holds one commit per release, built from this repository's tree, and none of the history that came from the upstream project. Keep the full history here, locally, because taking in a new Zendesk release needs it.
+The public repository (`origin`) has the same commits as `main` from the point where Monora no longer contained anything of the upstream project's name, on top of one starting commit. None of the upstream history is in it. Keep the full history here, locally, because taking in a new Zendesk release needs it.
 
 - Never push `main` to `origin`: it carries the upstream history. Push the `public` branch instead.
-- First publication, after committing the release on `main`:
+- After committing on `main`, copy the new commits and push:
 
   ```bash
-  git branch public "$(git commit-tree 'main^{tree}' -m 'feat: Monora 1.0.0')"
+  sh bin/publish-public.sh
   git push origin public:main
   ```
 
-- Each later release, after committing it on `main`:
-
-  ```bash
-  git branch -f public "$(git commit-tree 'main^{tree}' -p public -m 'feat: Monora <version>')"
-  git push origin public:main
-  ```
-
-`commit-tree` copies the files exactly as they are in `main`'s last commit; uncommitted changes are left out.
+The script copies each commit made since the last publication (the local `published-main` branch marks it) with its message, author and dates, then checks that `public` has exactly `main`'s files. It stops on merge commits, which a new Zendesk release brings: copy those by hand as one commit, for example with `git commit-tree 'main^{tree}' -p public -m '<message>'`, then move `published-main` to `main`.
