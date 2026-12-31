@@ -8675,7 +8675,8 @@ input:not([type=checkbox],
 .mn-doc__author,
 .mn-result__path,
 .mn-more) a,
-.comment-sorter .dropdown-toggle {
+.comment-sorter .dropdown-toggle,
+.my-activities-following-header .dropdown-toggle {
   display: inline-flex;
   align-items: center;
   min-height: 1.5rem;

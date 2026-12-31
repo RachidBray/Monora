@@ -2,6 +2,16 @@
 
 Notable changes to the theme. Versions follow semantic versioning and match `version` in `manifest.json`.
 
+## 1.0.3
+
+1.0.1 and 1.0.2 were test uploads to the demo; their changes are part of this release.
+
+- Approval requests: a tooltip on each attachment says who added it and when (from the upstream 4.60.0 release).
+- The list cache tells visitors apart with the role and ID the page template provides, instead of a Zendesk global.
+- A clean browser console: no debug message from the collapsible menus, and the request list no longer asks the users API for an empty list of people.
+- The request list's sort buttons and the Following page's filter are at least 24 px tall.
+- Updated libraries: DOMPurify 3.5.3, i18next 26 and react-i18next 17, which clear the security advisories on the older versions.
+
 ## 1.0.0 (first Marketplace release, free)
 
 The development versions 0.1.1 to 0.1.30 are folded into this release.
