@@ -2,7 +2,9 @@
 
 Notable changes to the theme. Versions follow semantic versioning and match `version` in `manifest.json`.
 
-## Unreleased (0.1.x test uploads)
+## 1.0.0 (first Marketplace release, free)
+
+The development versions 0.1.1 to 0.1.30 are folded into this release.
 
 - First development version, on Templating API v4.
 - Self-hosted fonts: Geist (default for headings and text), Instrument Serif (optional for headings) and Geist Mono. No requests to third-party font services.
