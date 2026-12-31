@@ -90,7 +90,8 @@ function ApprovalRequestDetails({
       ? getDecisionOriginLabel(
           approvalRequest.decisions[0]?.origination_type,
           formattedDecidedAt,
-          t
+          // i18next 26 types t() more strictly than the helper's parameter
+          (key, defaultValue, options) => t(key, defaultValue, options ?? {})
         )
       : "";
 
