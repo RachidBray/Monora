@@ -160,6 +160,7 @@ function ApprovalRequestPage({
             <ApprovalTicketDetails
               ticket={approvalRequest.ticket_details}
               attachments={approvalRequest.attachments}
+              locale={baseLocale}
             />
           )}
         </LeftColumn>
